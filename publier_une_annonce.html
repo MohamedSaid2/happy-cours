@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
 <head>
   <!-- FAVICON / LOGO CL DANS L'ONGLET DU NAVIGATEUR -->
   <link rel="icon" type="image/png" href="Logo_Cours_Live.png">
@@ -9,6 +9,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Publier une annonce - Cours Live</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
   <style>
     :root {
@@ -31,6 +34,122 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body { background-color: var(--happy-gray-bg); color: var(--happy-text-main); line-height: 1.6; }
+
+    /* POLICE ARABE / DARIJA QUAND RTL ACTIF */
+    html[dir="rtl"] body,
+    html[dir="rtl"] h1,
+    html[dir="rtl"] h2,
+    html[dir="rtl"] h3,
+    html[dir="rtl"] h4,
+    html[dir="rtl"] p,
+    html[dir="rtl"] a,
+    html[dir="rtl"] span,
+    html[dir="rtl"] label,
+    html[dir="rtl"] input,
+    html[dir="rtl"] select,
+    html[dir="rtl"] textarea,
+    html[dir="rtl"] button {
+      font-family: 'Cairo', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    html[dir="rtl"] .btn-remove {
+      right: auto;
+      left: 12px;
+    }
+
+    html[dir="rtl"] .filter-dropdown-menu {
+      right: auto;
+      left: 0;
+    }
+
+    html[dir="rtl"] .added-slot-badge {
+      margin-right: 0;
+      margin-left: 8px;
+    }
+
+    /* SÉLECTEUR DE LANGUE DANS LA BARRE DE NAVIGATION */
+    .lang-switcher {
+      appearance: none;
+      -webkit-appearance: none;
+      background: #F8FAFC;
+      border: 1px solid rgba(124, 92, 252, 0.35);
+      color: var(--happy-text-dark);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      width: auto;
+    }
+
+    .lang-switcher:hover,
+    .lang-switcher:focus {
+      border-color: var(--happy-purple);
+      background: var(--happy-purple-light);
+      outline: none;
+    }
+
+    /* BANDEAU DE PROPOSITION DARIJA POUR LES VISITEURS AU MAROC */
+    .morocco-darija-banner {
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      max-width: 540px;
+      background: linear-gradient(135deg, #1e0e3e 0%, #2e1065 100%);
+      color: #ffffff;
+      border: 1px solid rgba(192, 132, 252, 0.55);
+      border-radius: 14px;
+      padding: 12px 16px;
+      box-shadow: 0 14px 30px rgba(18, 8, 38, 0.35);
+      z-index: 99998;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .morocco-darija-banner.active {
+      display: flex !important;
+    }
+
+    .morocco-darija-banner span {
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .morocco-darija-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-darija-yes {
+      background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .btn-darija-close {
+      background: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
 
     .happy-header {
       background: white;
@@ -76,7 +195,13 @@
     .header-nav {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 24px;
+    }
+
+    .header-actions-mobile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .nav-link {
@@ -469,7 +594,7 @@
     .footer-bottom .rights { color: #A78BFA; }
 
     @media (max-width: 900px) {
-      .header-nav { display: none; }
+      .header-nav .nav-link, .header-nav .btn-header-reserve { display: none; }
       .footer-top { grid-template-columns: 1fr 1fr; }
       .form-row, .form-row-3 { grid-template-columns: 1fr; }
     }
@@ -480,72 +605,87 @@
 </head>
 <body>
 
+  <!-- BANDEAU PROPOSITION DARIJA POUR LES VISITEURS AU MAROC -->
+  <div class="morocco-darija-banner" id="moroccoDarijaBanner" role="region" aria-label="Option dialecte marocain">
+    <span>🇲🇦 مرحبا بيك من المغرب! واش بغيتي تقرا الموقع بالدارجة المغربية؟</span>
+    <div class="morocco-darija-actions">
+      <button type="button" class="btn-darija-yes" id="switchToDarijaBtn">نعم، بالدارجة</button>
+      <button type="button" class="btn-darija-close" id="dismissDarijaBtn" aria-label="Fermer">✕</button>
+    </div>
+  </div>
+
   <header class="happy-header">
     <div class="header-container">
-      <a href="#" class="header-logo">
+      <a href="index.html" class="header-logo">
         <span class="logo-badge">H</span>
         <span>Cours Live</span>
       </a>
 
       <nav class="header-nav">
-        <a href="index.html#cours" class="nav-link">Cours particuliers</a>
-        <a href="trouver-un-prof.html" class="nav-link">Trouver un professeur</a>
-        <a href="formations.html" class="nav-link">Tutos vidéo</a>
-        <a href="index.html#avis" class="nav-link">Avis</a>
-        <a href="index.html#contact" class="nav-link">Contact</a>
-        <a href="index.html#reserver" class="btn-header-reserve">Réserver</a>
+        <a href="index.html#cours" class="nav-link" data-i18n="nav_courses">Cours particuliers</a>
+        <a href="trouver-un-prof.html" class="nav-link" data-i18n="nav_find_tutor">Trouver un professeur</a>
+        <a href="formations.html" class="nav-link" data-i18n="nav_videos">Tutos vidéo</a>
+        <a href="index.html#avis" class="nav-link" data-i18n="nav_reviews">Avis</a>
+        <a href="index.html#contact" class="nav-link" data-i18n="nav_contact">Contact</a>
+        <select id="languageSelector" class="lang-switcher" aria-label="Choisir la langue">
+          <option value="fr">🇫🇷 FR</option>
+          <option value="en">🇬🇧 EN</option>
+          <option value="es">🇪🇸 ES</option>
+          <option value="ary">🇲🇦 الدارجة</option>
+        </select>
+        <a href="index.html#reserver" class="btn-header-reserve" data-i18n="nav_book">Réserver</a>
       </nav>
     </div>
   </header>
 
   <div class="form-container">
-    <h1 class="form-title-main">Déposer une annonce de professeur</h1>
+    <h1 class="form-title-main" data-i18n="page_title">Déposer une annonce de professeur</h1>
 
     <form id="formAnnonce">
 
       <!-- SECTION 1 : INFORMATIONS PERSONNELLES -->
       <div class="form-section">
-        <h2><i class="fa-solid fa-user"></i> Informations Personnelles</h2>
+        <h2><i class="fa-solid fa-user"></i> <span data-i18n="sec1_title">Informations Personnelles</span></h2>
         <div class="form-row">
           <div class="form-group">
-            <label for="prenom">Prénom *</label>
-            <input type="text" id="prenom" required placeholder="ex: Abdel Majid">
+            <label for="prenom" data-i18n="lbl_firstname">Prénom *</label>
+            <input type="text" id="prenom" required placeholder="ex: Abdel Majid" data-i18n-placeholder="ph_firstname">
           </div>
           <div class="form-group">
-            <label for="nom">Nom *</label>
-            <input type="text" id="nom" required placeholder="ex: B.">
+            <label for="nom" data-i18n="lbl_lastname">Nom *</label>
+            <input type="text" id="nom" required placeholder="ex: B." data-i18n-placeholder="ph_lastname">
           </div>
         </div>
 
         <div class="form-row">
           <div class="form-group">
-            <label for="email">Adresse email *</label>
-            <input type="email" id="email" required placeholder="ex: exemple@email.com">
+            <label for="email" data-i18n="lbl_email">Adresse email *</label>
+            <input type="email" id="email" required placeholder="ex: exemple@email.com" data-i18n-placeholder="ph_email">
           </div>
           <div class="form-group">
-            <label for="phone">Numéro de téléphone *</label>
-            <input type="tel" id="phone" required placeholder="ex: 06 12 34 56 78">
+            <label for="phone" data-i18n="lbl_phone">Numéro de téléphone *</label>
+            <input type="tel" id="phone" required placeholder="ex: 06 12 34 56 78" data-i18n-placeholder="ph_phone">
           </div>
         </div>
 
         <div class="form-row">
           <div class="form-group">
-            <label for="ville">Ville *</label>
-            <input type="text" id="ville" required placeholder="ex: Toulouse">
+            <label for="ville" data-i18n="lbl_city">Ville *</label>
+            <input type="text" id="ville" required placeholder="ex: Toulouse" data-i18n-placeholder="ph_city">
           </div>
           <div class="form-group">
-            <label for="etablissement">Université / Établissement *</label>
-            <input type="text" id="etablissement" required placeholder="ex: UBO Brest">
+            <label for="etablissement" data-i18n="lbl_school">Université / Établissement *</label>
+            <input type="text" id="etablissement" required placeholder="ex: UBO Brest" data-i18n-placeholder="ph_school">
           </div>
         </div>
 
         <div class="form-group">
-          <label>Photo de profil *</label>
+          <label data-i18n="lbl_photo">Photo de profil *</label>
           <div class="file-upload-box" onclick="document.getElementById('photo_file').click()">
             <input type="file" id="photo_file" accept="image/*" required onchange="previewImage(event)">
             <div class="upload-label" id="photo_label">
               <i class="fa-solid fa-cloud-arrow-up"></i>
-              <span>Cliquez ici pour charger votre photo de profil</span>
+              <span data-i18n="photo_upload_cta">Cliquez ici pour charger votre photo de profil</span>
             </div>
             <img id="imagePreview" class="image-preview" alt="Aperçu photo">
             <div id="photoInfo" class="file-info"></div>
@@ -555,74 +695,74 @@
 
       <!-- SECTION 2 : OFFRE -->
       <div class="form-section">
-        <h2><i class="fa-solid fa-book-open"></i> Votre Offre de Cours</h2>
+        <h2><i class="fa-solid fa-book-open"></i> <span data-i18n="sec2_title">Votre Offre de Cours</span></h2>
         <div class="form-group">
-          <label for="matieres">Matière(s) enseignée(s) *</label>
-          <input type="text" id="matieres" required placeholder="ex: Maths & Physique">
+          <label for="matieres" data-i18n="lbl_subjects">Matière(s) enseignée(s) *</label>
+          <input type="text" id="matieres" required placeholder="ex: Maths & Physique" data-i18n-placeholder="ph_subjects">
         </div>
         <div class="form-group">
-          <label for="titre_accroche">Titre de l'annonce (Accroche) *</label>
-          <input type="text" id="titre_accroche" required placeholder="ex: Docteur en Physique propose des cours particuliers sur mesure.">
+          <label for="titre_accroche" data-i18n="lbl_headline">Titre de l'annonce (Accroche) *</label>
+          <input type="text" id="titre_accroche" required placeholder="ex: Docteur en Physique propose des cours particuliers sur mesure." data-i18n-placeholder="ph_headline">
         </div>
         <div class="form-group">
-          <label>Mode de cours dispensé *</label>
+          <label data-i18n="lbl_modes">Mode de cours dispensé *</label>
           <div class="checkbox-group">
-            <label class="checkbox-item"><input type="checkbox" name="modes" value="En ligne" checked id="mode_enligne"> En ligne</label>
-            <label class="checkbox-item"><input type="checkbox" name="modes" value="À domicile" id="mode_domicile"> À domicile</label>
+            <label class="checkbox-item"><input type="checkbox" name="modes" value="En ligne" checked id="mode_enligne"> <span data-i18n="mode_online">En ligne</span></label>
+            <label class="checkbox-item"><input type="checkbox" name="modes" value="À domicile" id="mode_domicile"> <span data-i18n="mode_home">À domicile</span></label>
           </div>
         </div>
         <div class="form-group">
-          <label>Niveaux enseignés *</label>
+          <label data-i18n="lbl_levels">Niveaux enseignés *</label>
           <div class="checkbox-group">
-            <label class="checkbox-item"><input type="checkbox" name="niveaux" value="Primaire" checked> Primaire</label>
-            <label class="checkbox-item"><input type="checkbox" name="niveaux" value="Collège" checked> Collège</label>
-            <label class="checkbox-item"><input type="checkbox" name="niveaux" value="Lycée" checked> Lycée</label>
+            <label class="checkbox-item"><input type="checkbox" name="niveaux" value="Primaire" checked> <span data-i18n="lvl_primary">Primaire</span></label>
+            <label class="checkbox-item"><input type="checkbox" name="niveaux" value="Collège" checked> <span data-i18n="lvl_middle">Collège</span></label>
+            <label class="checkbox-item"><input type="checkbox" name="niveaux" value="Lycée" checked> <span data-i18n="lvl_high">Lycée</span></label>
           </div>
         </div>
         <div class="form-group">
-          <label for="methodologie">Méthodologie & Présentation *</label>
-          <textarea id="methodologie" rows="4" required placeholder="Décrivez votre méthode d'enseignement, le déroulé d'un cours..."></textarea>
+          <label for="methodologie" data-i18n="lbl_methodology">Méthodologie & Présentation *</label>
+          <textarea id="methodologie" rows="4" required placeholder="Décrivez votre méthode d'enseignement, le déroulé d'un cours..." data-i18n-placeholder="ph_methodology"></textarea>
         </div>
       </div>
 
       <!-- SECTION 3 : DISPONIBILITÉS HEBDOMADAIRES RÉCURRENTE AVEC FILTRE -->
       <div class="form-section">
-        <h2><i class="fa-solid fa-calendar-days"></i> Disponibilités Hebdomadaires Récurrentes</h2>
-        <p style="font-size:0.88rem; color:var(--happy-text-muted); margin-bottom:15px;">
+        <h2><i class="fa-solid fa-calendar-days"></i> <span data-i18n="sec3_title">Disponibilités Hebdomadaires Récurrentes</span></h2>
+        <p style="font-size:0.88rem; color:var(--happy-text-muted); margin-bottom:15px;" data-i18n="sec3_sub">
           Configurez votre semaine type. Les créneaux ajoutés s'appliqueront chaque semaine.
         </p>
         
         <div class="form-row">
           <div class="form-group">
-            <label for="dispo-jour-select">Choisir un jour de la semaine</label>
+            <label for="dispo-jour-select" data-i18n="lbl_select_day">Choisir un jour de la semaine</label>
             <select id="dispo-jour-select">
-              <option value="Lundi">Lundi</option>
-              <option value="Mardi">Mardi</option>
-              <option value="Mercredi">Mercredi</option>
-              <option value="Jeudi">Jeudi</option>
-              <option value="Vendredi">Vendredi</option>
-              <option value="Samedi">Samedi</option>
-              <option value="Dimanche">Dimanche</option>
+              <option value="Lundi" data-i18n="day_mon">Lundi</option>
+              <option value="Mardi" data-i18n="day_tue">Mardi</option>
+              <option value="Mercredi" data-i18n="day_wed">Mercredi</option>
+              <option value="Jeudi" data-i18n="day_thu">Jeudi</option>
+              <option value="Vendredi" data-i18n="day_fri">Vendredi</option>
+              <option value="Samedi" data-i18n="day_sat">Samedi</option>
+              <option value="Dimanche" data-i18n="day_sun">Dimanche</option>
             </select>
           </div>
         </div>
 
         <div class="filter-toolbar">
-          <label style="margin-bottom:0;">Sélectionner les heures disponibles :</label>
+          <label style="margin-bottom:0;" data-i18n="lbl_select_hours">Sélectionner les heures disponibles :</label>
           
           <div class="filter-dropdown-wrapper">
             <button type="button" class="btn-filter-toggle" onclick="toggleFilterMenu()">
-              <i class="fa-solid fa-sliders"></i> Filtrer
+              <i class="fa-solid fa-sliders"></i> <span data-i18n="btn_filter">Filtrer</span>
             </button>
             <div class="filter-dropdown-menu" id="filterMenu">
               <label class="filter-option">
-                <input type="checkbox" id="filter-matin" checked onchange="applyFilters()"> Matin
+                <input type="checkbox" id="filter-matin" checked onchange="applyFilters()"> <span data-i18n="filter_morning">Matin</span>
               </label>
               <label class="filter-option">
-                <input type="checkbox" id="filter-apres-midi" checked onchange="applyFilters()"> Après-midi
+                <input type="checkbox" id="filter-apres-midi" checked onchange="applyFilters()"> <span data-i18n="filter_afternoon">Après-midi</span>
               </label>
               <label class="filter-option">
-                <input type="checkbox" id="filter-soir" checked onchange="applyFilters()"> Soir
+                <input type="checkbox" id="filter-soir" checked onchange="applyFilters()"> <span data-i18n="filter_evening">Soir</span>
               </label>
             </div>
           </div>
@@ -630,48 +770,48 @@
 
         <div class="time-slots-grid" id="timeSlotsGrid"></div>
 
-        <button type="button" class="btn-add" style="margin-top:15px;" onclick="validerCreneauxJour()"><i class="fa-solid fa-plus"></i> Ajouter ces créneaux à la semaine type</button>
+        <button type="button" class="btn-add" style="margin-top:15px;" onclick="validerCreneauxJour()"><i class="fa-solid fa-plus"></i> <span data-i18n="btn_add_slots">Ajouter ces créneaux à la semaine type</span></button>
 
         <div style="margin-top: 20px;">
-          <label>Planning hebdomadaire défini :</label>
+          <label data-i18n="lbl_weekly_plan">Planning hebdomadaire défini :</label>
           <div id="selectedSlotsContainer" style="margin-top: 10px;">
-            <p id="noSlotsText" style="font-size: 0.85rem; color: var(--happy-text-muted);">Aucun créneau sélectionné pour le moment.</p>
+            <p id="noSlotsText" style="font-size: 0.85rem; color: var(--happy-text-muted);" data-i18n="no_slots_text">Aucun créneau sélectionné pour le moment.</p>
           </div>
         </div>
       </div>
 
       <!-- SECTION 4 : TARIFS EN LIGNE & À DOMICILE -->
       <div class="form-section">
-        <h2><i class="fa-solid fa-euro-sign"></i> Tarifs Horaires (€/h)</h2>
+        <h2><i class="fa-solid fa-euro-sign"></i> <span data-i18n="sec4_title">Tarifs Horaires (€/h)</span></h2>
         
-        <h3 style="font-size:1rem; color:var(--happy-purple); margin-bottom:10px;"><i class="fa-solid fa-video"></i> Tarifs En Ligne</h3>
+        <h3 style="font-size:1rem; color:var(--happy-purple); margin-bottom:10px;"><i class="fa-solid fa-video"></i> <span data-i18n="sub_online_rates">Tarifs En Ligne</span></h3>
         <div class="form-row-3" style="margin-bottom:20px;">
           <div class="form-group">
-            <label for="tarif_primaire">Primaire (€)</label>
+            <label for="tarif_primaire" data-i18n="rate_primary">Primaire (€)</label>
             <input type="number" step="0.1" id="tarif_primaire" placeholder="20.90" required>
           </div>
           <div class="form-group">
-            <label for="tarif_college">Collège (€)</label>
+            <label for="tarif_college" data-i18n="rate_middle">Collège (€)</label>
             <input type="number" step="0.1" id="tarif_college" placeholder="26.60" required>
           </div>
           <div class="form-group">
-            <label for="tarif_lycee">Lycée (€)</label>
+            <label for="tarif_lycee" data-i18n="rate_high">Lycée (€)</label>
             <input type="number" step="0.1" id="tarif_lycee" placeholder="32.30" required>
           </div>
         </div>
 
-        <h3 style="font-size:1rem; color:var(--happy-purple); margin-bottom:10px;"><i class="fa-solid fa-house"></i> Tarifs À Domicile</h3>
+        <h3 style="font-size:1rem; color:var(--happy-purple); margin-bottom:10px;"><i class="fa-solid fa-house"></i> <span data-i18n="sub_home_rates">Tarifs À Domicile</span></h3>
         <div class="form-row-3">
           <div class="form-group">
-            <label for="tarif_domicile_primaire">Primaire (€)</label>
+            <label for="tarif_domicile_primaire" data-i18n="rate_primary">Primaire (€)</label>
             <input type="number" step="0.1" id="tarif_domicile_primaire" placeholder="25.00">
           </div>
           <div class="form-group">
-            <label for="tarif_domicile_college">Collège (€)</label>
+            <label for="tarif_domicile_college" data-i18n="rate_middle">Collège (€)</label>
             <input type="number" step="0.1" id="tarif_domicile_college" placeholder="30.00">
           </div>
           <div class="form-group">
-            <label for="tarif_domicile_lycee">Lycée (€)</label>
+            <label for="tarif_domicile_lycee" data-i18n="rate_high">Lycée (€)</label>
             <input type="number" step="0.1" id="tarif_domicile_lycee" placeholder="35.00">
           </div>
         </div>
@@ -679,19 +819,19 @@
 
       <!-- SECTION 5 : DIPLÔMES -->
       <div class="form-section">
-        <h2><i class="fa-solid fa-graduation-cap"></i> Diplômes & Justificatifs</h2>
+        <h2><i class="fa-solid fa-graduation-cap"></i> <span data-i18n="sec5_title">Diplômes & Justificatifs</span></h2>
         <div id="diplomesContainer"></div>
-        <button type="button" class="btn-add" onclick="addDiplome()"><i class="fa-solid fa-plus"></i> Ajouter un diplôme</button>
+        <button type="button" class="btn-add" onclick="addDiplome()"><i class="fa-solid fa-plus"></i> <span data-i18n="btn_add_diploma">Ajouter un diplôme</span></button>
       </div>
 
       <!-- SECTION 6 : EXPÉRIENCES -->
       <div class="form-section">
-        <h2><i class="fa-solid fa-briefcase"></i> Expériences Professionnelles</h2>
+        <h2><i class="fa-solid fa-briefcase"></i> <span data-i18n="sec6_title">Expériences Professionnelles</span></h2>
         <div id="experiencesContainer"></div>
-        <button type="button" class="btn-add" onclick="addExperience()"><i class="fa-solid fa-plus"></i> Ajouter une expérience</button>
+        <button type="button" class="btn-add" onclick="addExperience()"><i class="fa-solid fa-plus"></i> <span data-i18n="btn_add_exp">Ajouter une expérience</span></button>
       </div>
 
-      <button type="submit" class="btn-submit">Publier mon annonce</button>
+      <button type="submit" class="btn-submit" data-i18n="btn_submit">Publier mon annonce</button>
     </form>
   </div>
 
@@ -699,11 +839,11 @@
     <div class="footer-top">
       <div class="footer-col">
         <h3>Cours Live</h3>
-        <p>Réfléchir, Comprendre, Réussir.</p>
+        <p data-i18n="footer_slogan">Réfléchir, Comprendre, Réussir.</p>
       </div>
 
       <div class="footer-col">
-        <h4>CONTACT</h4>
+        <h4 data-i18n="footer_contact">CONTACT</h4>
         <ul>
           <li>+33 7 59 04 77 64</li>
           <li><a href="mailto:information@courslive.com">information@courslive.com</a></li>
@@ -711,16 +851,16 @@
       </div>
 
       <div class="footer-col">
-        <h4>INFORMATIONS</h4>
+        <h4 data-i18n="footer_info">INFORMATIONS</h4>
         <ul>
-          <li><a href="#">Mentions légales</a></li>
-          <li><a href="#">Politique de confidentialité</a></li>
-          <li><a href="#">Gérer les cookies</a></li>
+          <li><a href="mentions-legales.html" data-i18n="footer_legal">Mentions légales</a></li>
+          <li><a href="politique-confidentialite.html" data-i18n="footer_privacy">Politique de confidentialité</a></li>
+          <li><a href="#" data-i18n="footer_cookies">Gérer les cookies</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>SUIVEZ-NOUS</h4>
+        <h4 data-i18n="footer_follow">SUIVEZ-NOUS</h4>
         <div class="social-links">
           <a href="https://www.facebook.com/CoursliveFr/" class="social-icon" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
           <a href="https://www.instagram.com/cours.live/" class="social-icon" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
@@ -732,11 +872,512 @@
 
     <div class="footer-bottom">
       <div class="brand-purple">© 2026 Cours Live</div>
-      <div class="rights">Tous droits réservés</div>
+      <div class="rights" data-i18n="footer_rights">Tous droits réservés</div>
     </div>
   </footer>
 
   <script>
+    // 0. SYSTÈME DE TRADUCTION AUTOMATIQUE (OS + OPTION DARIJA MAROCAINE + VILLES DYNAMIQUES)
+    const CITY_TRANSLATIONS = {
+      'toulouse': { fr: 'Toulouse', en: 'Toulouse', es: 'Toulouse', ary: 'تولوز' },
+      'paris': { fr: 'Paris', en: 'Paris', es: 'París', ary: 'باريس' },
+      'lyon': { fr: 'Lyon', en: 'Lyon', es: 'Lyon', ary: 'ليون' },
+      'marseille': { fr: 'Marseille', en: 'Marseille', es: 'Marsella', ary: 'مارسيليا' },
+      'bordeaux': { fr: 'Bordeaux', en: 'Bordeaux', es: 'Burdeos', ary: 'بوردو' },
+      'nice': { fr: 'Nice', en: 'Nice', es: 'Niza', ary: 'نيس' },
+      'nantes': { fr: 'Nantes', en: 'Nantes', es: 'Nantes', ary: 'نانت' },
+      'strasbourg': { fr: 'Strasbourg', en: 'Strasbourg', es: 'Estrasburgo', ary: 'ستراسبورغ' },
+      'montpellier': { fr: 'Montpellier', en: 'Montpellier', es: 'Montpellier', ary: 'مونبلييه' },
+      'rennes': { fr: 'Rennes', en: 'Rennes', es: 'Rennes', ary: 'رين' },
+      'lille': { fr: 'Lille', en: 'Lille', es: 'Lille', ary: 'ليل' },
+      'casablanca': { fr: 'Casablanca', en: 'Casablanca', es: 'Casablanca', ary: 'الدار البيضاء' },
+      'rabat': { fr: 'Rabat', en: 'Rabat', es: 'Rabat', ary: 'الرباط' },
+      'marrakech': { fr: 'Marrakech', en: 'Marrakech', es: 'Marrakech', ary: 'مراكش' },
+      'fes': { fr: 'Fès', en: 'Fez', es: 'Fez', ary: 'فاس' },
+      'fès': { fr: 'Fès', en: 'Fez', es: 'Fez', ary: 'فاس' },
+      'tanger': { fr: 'Tanger', en: 'Tangier', es: 'Tánger', ary: 'طنجة' },
+      'agadir': { fr: 'Agadir', en: 'Agadir', es: 'Agadir', ary: 'أكادير' },
+      'meknes': { fr: 'Meknès', en: 'Meknes', es: 'Mequinez', ary: 'مكناس' },
+      'meknès': { fr: 'Meknès', en: 'Meknes', es: 'Mequinez', ary: 'مكناس' },
+      'oujda': { fr: 'Oujda', en: 'Oujda', es: 'Uchda', ary: 'وجدة' }
+    };
+
+    const DAY_TRANSLATIONS = {
+      'Lundi': { fr: 'Lundi', en: 'Monday', es: 'Lunes', ary: 'الإثنين' },
+      'Mardi': { fr: 'Mardi', en: 'Tuesday', es: 'Martes', ary: 'الثلاثاء' },
+      'Mercredi': { fr: 'Mercredi', en: 'Wednesday', es: 'Miércoles', ary: 'الأربعاء' },
+      'Jeudi': { fr: 'Jeudi', en: 'Thursday', es: 'Jueves', ary: 'الخميس' },
+      'Vendredi': { fr: 'Vendredi', en: 'Friday', es: 'Viernes', ary: 'الجمعة' },
+      'Samedi': { fr: 'Samedi', en: 'Saturday', es: 'Sábado', ary: 'السبت' },
+      'Dimanche': { fr: 'Dimanche', en: 'Sunday', es: 'Domingo', ary: 'الأحد' }
+    };
+
+    function getLocalizedCityName(rawCity, lang) {
+      if (!rawCity || !rawCity.trim()) {
+        return lang === 'ary' ? 'تولوز' : 'Toulouse';
+      }
+      const trimmed = rawCity.trim();
+      const normalized = trimmed.toLowerCase();
+      if (CITY_TRANSLATIONS[normalized] && CITY_TRANSLATIONS[normalized][lang]) {
+        return CITY_TRANSLATIONS[normalized][lang];
+      }
+      return trimmed;
+    }
+
+    function detectCityName(lang) {
+      const urlParams = new URLSearchParams(window.location.search);
+      const paramCity = urlParams.get('city');
+      if (paramCity && paramCity.trim()) {
+        const cleanCity = decodeURIComponent(paramCity.trim());
+        localStorage.setItem('courslive_city', cleanCity);
+        return getLocalizedCityName(cleanCity, lang);
+      }
+
+      const savedCity = localStorage.getItem('courslive_city');
+      if (savedCity && savedCity.trim()) {
+        return getLocalizedCityName(savedCity.trim(), lang);
+      }
+
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        if (tz.includes('Casablanca') || tz.includes('El_Aaiun')) {
+          return getLocalizedCityName('Casablanca', lang);
+        }
+        if (tz.includes('Europe/')) {
+          const parts = tz.split('/');
+          const tzCity = parts[parts.length - 1].replace(/_/g, ' ');
+          if (CITY_TRANSLATIONS[tzCity.toLowerCase()]) {
+            return getLocalizedCityName(tzCity, lang);
+          }
+        }
+      } catch (e) {}
+
+      return getLocalizedCityName('Toulouse', lang);
+    }
+
+    const TRANSLATIONS = {
+      fr: {
+        dir: 'ltr',
+        doc_title: 'Publier une annonce ({city}) - Cours Live',
+        nav_courses: 'Cours particuliers',
+        nav_find_tutor: 'Trouver un professeur',
+        nav_videos: 'Tutos vidéo',
+        nav_reviews: 'Avis',
+        nav_contact: 'Contact',
+        nav_book: 'Réserver',
+        page_title: 'Déposer une annonce de professeur',
+        sec1_title: 'Informations Personnelles',
+        lbl_firstname: 'Prénom *',
+        ph_firstname: 'ex: Abdel Majid',
+        lbl_lastname: 'Nom *',
+        ph_lastname: 'ex: B.',
+        lbl_email: 'Adresse email *',
+        ph_email: 'ex: exemple@email.com',
+        lbl_phone: 'Numéro de téléphone *',
+        ph_phone: 'ex: 06 12 34 56 78',
+        lbl_city: 'Ville *',
+        ph_city: 'ex: {city}',
+        lbl_school: 'Université / Établissement *',
+        ph_school: 'ex: UBO Brest',
+        lbl_photo: 'Photo de profil *',
+        photo_upload_cta: 'Cliquez ici pour charger votre photo de profil',
+        photo_selected: 'Photo sélectionnée :',
+        sec2_title: 'Votre Offre de Cours',
+        lbl_subjects: 'Matière(s) enseignée(s) *',
+        ph_subjects: 'ex: Maths & Physique',
+        lbl_headline: "Titre de l'annonce (Accroche) *",
+        ph_headline: 'ex: Docteur en Physique propose des cours particuliers sur mesure.',
+        lbl_modes: 'Mode de cours dispensé *',
+        mode_online: 'En ligne',
+        mode_home: 'À domicile',
+        lbl_levels: 'Niveaux enseignés *',
+        lvl_primary: 'Primaire',
+        lvl_middle: 'Collège',
+        lvl_high: 'Lycée',
+        lbl_methodology: 'Méthodologie & Présentation *',
+        ph_methodology: "Décrivez votre méthode d'enseignement, le déroulé d'un cours...",
+        sec3_title: 'Disponibilités Hebdomadaires Récurrentes',
+        sec3_sub: "Configurez votre semaine type. Les créneaux ajoutés s'appliqueront chaque semaine.",
+        lbl_select_day: 'Choisir un jour de la semaine',
+        day_mon: 'Lundi',
+        day_tue: 'Mardi',
+        day_wed: 'Mercredi',
+        day_thu: 'Jeudi',
+        day_fri: 'Vendredi',
+        day_sat: 'Samedi',
+        day_sun: 'Dimanche',
+        lbl_select_hours: 'Sélectionner les heures disponibles :',
+        btn_filter: 'Filtrer',
+        filter_morning: 'Matin',
+        filter_afternoon: 'Après-midi',
+        filter_evening: 'Soir',
+        btn_add_slots: 'Ajouter ces créneaux à la semaine type',
+        lbl_weekly_plan: 'Planning hebdomadaire défini :',
+        no_slots_text: 'Aucun créneau sélectionné pour le moment.',
+        slot_at: '{day} à {hour}',
+        sec4_title: 'Tarifs Horaires (€/h)',
+        sub_online_rates: 'Tarifs En Ligne',
+        sub_home_rates: 'Tarifs À Domicile',
+        rate_primary: 'Primaire (€)',
+        rate_middle: 'Collège (€)',
+        rate_high: 'Lycée (€)',
+        sec5_title: 'Diplômes & Justificatifs',
+        btn_add_diploma: 'Ajouter un diplôme',
+        ph_dip_title: 'Intitulé du diplôme (ex: Master en Physique)',
+        ph_dip_school: 'Université / Établissement',
+        ph_dip_dates: 'Dates (ex: Sept 2015 - Juin 2016)',
+        ph_dip_desc: 'Description de la formation...',
+        dip_upload_cta: 'Joindre un justificatif (PDF ou Image)',
+        dip_file_selected: 'Fichier sélectionné :',
+        sec6_title: 'Expériences Professionnelles',
+        btn_add_exp: 'Ajouter une expérience',
+        ph_exp_title: 'Intitulé du poste',
+        ph_exp_org: 'Structure / Établissement',
+        ph_exp_dates: 'Dates',
+        ph_exp_desc: 'Missions et compétences...',
+        btn_submit: 'Publier mon annonce',
+        footer_slogan: 'Réfléchir, Comprendre, Réussir.',
+        footer_contact: 'CONTACT',
+        footer_info: 'INFORMATIONS',
+        footer_legal: 'Mentions légales',
+        footer_privacy: 'Politique de confidentialité',
+        footer_cookies: 'Gérer les cookies',
+        footer_follow: 'SUIVEZ-NOUS',
+        footer_rights: 'Tous droits réservés',
+        alert_select_slot: 'Veuillez sélectionner au moins un créneau horaire.',
+        confirm_no_slots: "Vous n'avez configuré aucun créneau de disponibilité. Les élèves ne pourront pas réserver de cours d'essai directement depuis votre profil. Voulez-vous quand même publier l'annonce sans disponibilités ?",
+        alert_dispo_fail: "Votre annonce a été créée, mais l'enregistrement de vos disponibilités a échoué. Vous pourrez les configurer à nouveau depuis votre profil.",
+        alert_dispo_conn_fail: "Votre annonce a été créée, mais vos disponibilités n'ont pas pu être enregistrées (problème de connexion). Vous pourrez les configurer à nouveau depuis votre profil.",
+        alert_success: 'Annonce créée avec succès !',
+        alert_create_err: "Erreur lors de la création de l'annonce.",
+        alert_server_err: 'Erreur de connexion au serveur.'
+      },
+      en: {
+        dir: 'ltr',
+        doc_title: 'Post a Tutor Listing ({city}) - Cours Live',
+        nav_courses: 'Private Tutoring',
+        nav_find_tutor: 'Find a Tutor',
+        nav_videos: 'Video Tutorials',
+        nav_reviews: 'Reviews',
+        nav_contact: 'Contact',
+        nav_book: 'Book Now',
+        page_title: 'Post a Tutor Listing',
+        sec1_title: 'Personal Information',
+        lbl_firstname: 'First Name *',
+        ph_firstname: 'e.g. Abdel Majid',
+        lbl_lastname: 'Last Name *',
+        ph_lastname: 'e.g. B.',
+        lbl_email: 'Email address *',
+        ph_email: 'e.g. example@email.com',
+        lbl_phone: 'Phone number *',
+        ph_phone: 'e.g. +33 6 12 34 56 78',
+        lbl_city: 'City *',
+        ph_city: 'e.g. {city}',
+        lbl_school: 'University / Institution *',
+        ph_school: 'e.g. UBO Brest',
+        lbl_photo: 'Profile picture *',
+        photo_upload_cta: 'Click here to upload your profile picture',
+        photo_selected: 'Selected photo:',
+        sec2_title: 'Your Tutoring Offer',
+        lbl_subjects: 'Subject(s) taught *',
+        ph_subjects: 'e.g. Maths & Physics',
+        lbl_headline: 'Listing Headline *',
+        ph_headline: 'e.g. Physics PhD offering tailored private tutoring.',
+        lbl_modes: 'Teaching mode *',
+        mode_online: 'Online',
+        mode_home: 'In-person / Home',
+        lbl_levels: 'Levels taught *',
+        lvl_primary: 'Primary School',
+        lvl_middle: 'Middle School',
+        lvl_high: 'High School',
+        lbl_methodology: 'Methodology & Presentation *',
+        ph_methodology: 'Describe your teaching method, how a lesson unfolds...',
+        sec3_title: 'Recurring Weekly Availability',
+        sec3_sub: 'Set up your standard week. Added time slots will repeat every week.',
+        lbl_select_day: 'Choose a day of the week',
+        day_mon: 'Monday',
+        day_tue: 'Tuesday',
+        day_wed: 'Wednesday',
+        day_thu: 'Thursday',
+        day_fri: 'Friday',
+        day_sat: 'Saturday',
+        day_sun: 'Sunday',
+        lbl_select_hours: 'Select available hours:',
+        btn_filter: 'Filter',
+        filter_morning: 'Morning',
+        filter_afternoon: 'Afternoon',
+        filter_evening: 'Evening',
+        btn_add_slots: 'Add these slots to weekly schedule',
+        lbl_weekly_plan: 'Defined weekly schedule:',
+        no_slots_text: 'No time slots selected yet.',
+        slot_at: '{day} at {hour}',
+        sec4_title: 'Hourly Rates (€/h)',
+        sub_online_rates: 'Online Rates',
+        sub_home_rates: 'In-person Rates',
+        rate_primary: 'Primary (€)',
+        rate_middle: 'Middle School (€)',
+        rate_high: 'High School (€)',
+        sec5_title: 'Degrees & Supporting Documents',
+        btn_add_diploma: 'Add a degree',
+        ph_dip_title: 'Degree title (e.g. Master in Physics)',
+        ph_dip_school: 'University / Institution',
+        ph_dip_dates: 'Dates (e.g. Sept 2015 - June 2016)',
+        ph_dip_desc: 'Program description...',
+        dip_upload_cta: 'Attach proof (PDF or Image)',
+        dip_file_selected: 'Selected file:',
+        sec6_title: 'Work Experience',
+        btn_add_exp: 'Add an experience',
+        ph_exp_title: 'Job title',
+        ph_exp_org: 'Organization / Institution',
+        ph_exp_dates: 'Dates',
+        ph_exp_desc: 'Responsibilities and skills...',
+        btn_submit: 'Publish my listing',
+        footer_slogan: 'Think, Understand, Succeed.',
+        footer_contact: 'CONTACT',
+        footer_info: 'INFORMATION',
+        footer_legal: 'Legal notice',
+        footer_privacy: 'Privacy policy',
+        footer_cookies: 'Manage cookies',
+        footer_follow: 'FOLLOW US',
+        footer_rights: 'All rights reserved',
+        alert_select_slot: 'Please select at least one time slot.',
+        confirm_no_slots: 'You have not set any availability slots. Students will not be able to book a trial lesson directly from your profile. Do you still want to publish without availability?',
+        alert_dispo_fail: 'Your listing was created, but saving your availability failed. You can set it again from your profile.',
+        alert_dispo_conn_fail: 'Your listing was created, but your availability could not be saved (connection issue). You can set it again from your profile.',
+        alert_success: 'Listing created successfully!',
+        alert_create_err: 'Error creating the listing.',
+        alert_server_err: 'Server connection error.'
+      },
+      es: {
+        dir: 'ltr',
+        doc_title: 'Publicar un anuncio ({city}) - Cours Live',
+        nav_courses: 'Clases particulares',
+        nav_find_tutor: 'Buscar profesor',
+        nav_videos: 'Tutoriales en vídeo',
+        nav_reviews: 'Opiniones',
+        nav_contact: 'Contacto',
+        nav_book: 'Reservar',
+        page_title: 'Publicar un anuncio de profesor',
+        sec1_title: 'Información Personal',
+        lbl_firstname: 'Nombre *',
+        ph_firstname: 'ej: Abdel Majid',
+        lbl_lastname: 'Apellidos *',
+        ph_lastname: 'ej: B.',
+        lbl_email: 'Correo electrónico *',
+        ph_email: 'ej: ejemplo@email.com',
+        lbl_phone: 'Número de teléfono *',
+        ph_phone: 'ej: 612 34 56 78',
+        lbl_city: 'Ciudad *',
+        ph_city: 'ej: {city}',
+        lbl_school: 'Universidad / Centro *',
+        ph_school: 'ej: UBO Brest',
+        lbl_photo: 'Foto de perfil *',
+        photo_upload_cta: 'Haz clic aquí para subir tu foto de perfil',
+        photo_selected: 'Foto seleccionada:',
+        sec2_title: 'Tu Oferta de Clases',
+        lbl_subjects: 'Asignatura(s) impartida(s) *',
+        ph_subjects: 'ej: Matemáticas y Física',
+        lbl_headline: 'Título del anuncio *',
+        ph_headline: 'ej: Doctor en Física ofrece clases particulares a medida.',
+        lbl_modes: 'Modalidad de clase *',
+        mode_online: 'En línea',
+        mode_home: 'A domicilio',
+        lbl_levels: 'Niveles impartidos *',
+        lvl_primary: 'Primaria',
+        lvl_middle: 'Secundaria (ESO)',
+        lvl_high: 'Bachillerato',
+        lbl_methodology: 'Metodología y Presentación *',
+        ph_methodology: 'Describe tu método de enseñanza y cómo es una clase...',
+        sec3_title: 'Disponibilidad Semanal Recurrente',
+        sec3_sub: 'Configura tu semana tipo. Las franjas añadidas se repetirán cada semana.',
+        lbl_select_day: 'Elegir un día de la semana',
+        day_mon: 'Lunes',
+        day_tue: 'Martes',
+        day_wed: 'Miércoles',
+        day_thu: 'Jueves',
+        day_fri: 'Viernes',
+        day_sat: 'Sábado',
+        day_sun: 'Domingo',
+        lbl_select_hours: 'Seleccionar horas disponibles:',
+        btn_filter: 'Filtrar',
+        filter_morning: 'Mañana',
+        filter_afternoon: 'Tarde',
+        filter_evening: 'Noche',
+        btn_add_slots: 'Añadir estas franjas a la semana tipo',
+        lbl_weekly_plan: 'Horario semanal definido:',
+        no_slots_text: 'Aún no hay franjas seleccionadas.',
+        slot_at: '{day} a las {hour}',
+        sec4_title: 'Tarifas por Hora (€/h)',
+        sub_online_rates: 'Tarifas En Línea',
+        sub_home_rates: 'Tarifas A Domicilio',
+        rate_primary: 'Primaria (€)',
+        rate_middle: 'Secundaria (€)',
+        rate_high: 'Bachillerato (€)',
+        sec5_title: 'Títulos y Justificantes',
+        btn_add_diploma: 'Añadir un título',
+        ph_dip_title: 'Nombre del título (ej: Máster en Física)',
+        ph_dip_school: 'Universidad / Centro',
+        ph_dip_dates: 'Fechas (ej: Sept 2015 - Junio 2016)',
+        ph_dip_desc: 'Descripción de la formación...',
+        dip_upload_cta: 'Adjuntar justificante (PDF o Imagen)',
+        dip_file_selected: 'Archivo seleccionado:',
+        sec6_title: 'Experiencia Profesional',
+        btn_add_exp: 'Añadir una experiencia',
+        ph_exp_title: 'Puesto ocupado',
+        ph_exp_org: 'Centro / Empresa',
+        ph_exp_dates: 'Fechas',
+        ph_exp_desc: 'Funciones y competencias...',
+        btn_submit: 'Publicar mi anuncio',
+        footer_slogan: 'Reflexionar, Comprender, Triunfar.',
+        footer_contact: 'CONTACTO',
+        footer_info: 'INFORMACIÓN',
+        footer_legal: 'Aviso legal',
+        footer_privacy: 'Política de privacidad',
+        footer_cookies: 'Gestionar cookies',
+        footer_follow: 'SÍGUENOS',
+        footer_rights: 'Todos los derechos reservados',
+        alert_select_slot: 'Por favor, selecciona al menos una franja horaria.',
+        confirm_no_slots: 'No has configurado ninguna franja de disponibilidad. Los alumnos no podrán reservar una clase de prueba directamente desde tu perfil. ¿Quieres publicar el anuncio igualmente?',
+        alert_dispo_fail: 'Tu anuncio fue creado, pero falló el guardado de tu disponibilidad. Podrás configurarla de nuevo desde tu perfil.',
+        alert_dispo_conn_fail: 'Tu anuncio fue creado, pero tu disponibilidad no pudo guardarse (problema de conexión). Podrás configurarla de nuevo desde tu perfil.',
+        alert_success: '¡Anuncio creado con éxito!',
+        alert_create_err: 'Error al crear el anuncio.',
+        alert_server_err: 'Error de conexión con el servidor.'
+      },
+      ary: {
+        dir: 'rtl',
+        doc_title: 'نشر إعلان أستاذ ({city}) - Cours Live',
+        nav_courses: 'الدروس الخصوصية',
+        nav_find_tutor: 'قلب على أستاذ',
+        nav_videos: 'فيديوهات الشرح',
+        nav_reviews: 'آراء التلاميذ',
+        nav_contact: 'تواصل معنا',
+        nav_book: 'حجز حصة',
+        page_title: 'حط إعلان ديالك كأستاذ للدروس الخصوصية',
+        sec1_title: 'المعلومات الشخصية',
+        lbl_firstname: 'الاسم الشخصي *',
+        ph_firstname: 'مثال: عبد المجيد',
+        lbl_lastname: 'الاسم العائلي (الكنية) *',
+        ph_lastname: 'مثال: ب.',
+        lbl_email: 'البريد الإلكتروني *',
+        ph_email: 'مثال: exemple@email.com',
+        lbl_phone: 'رقم الهاتف / واتساب *',
+        ph_phone: 'مثال: 06 12 34 56 78',
+        lbl_city: 'المدينة *',
+        ph_city: 'مثال: {city}',
+        lbl_school: 'الجامعة / المؤسسة *',
+        ph_school: 'مثال: جامعة العلوم',
+        lbl_photo: 'الصورة الشخصية *',
+        photo_upload_cta: 'كليكي هنا باش ترفع الصورة الشخصية ديالك',
+        photo_selected: 'تم اختيار الصورة:',
+        sec2_title: 'العرض الدراسي ديالك',
+        lbl_subjects: 'المادة (أو المواد) اللي كتقري *',
+        ph_subjects: 'مثال: الرياضيات والفيزياء',
+        lbl_headline: 'عنوان الإعلان (جملة جذابة) *',
+        ph_headline: 'مثال: دكتور في الفيزياء كيقدم دروس خصوصية حسب مستوى كل تلميذ.',
+        lbl_modes: 'طريقة التدريس *',
+        mode_online: 'أونلاين (عن بعد)',
+        mode_home: 'حضوري / فـ الدار',
+        lbl_levels: 'المستويات اللي كتقري *',
+        lvl_primary: 'الابتدائي',
+        lvl_middle: 'الإعدادي',
+        lvl_high: 'الثانوي (الباك)',
+        lbl_methodology: 'المنهجية والتقديم *',
+        ph_methodology: 'شرح الطريقة ديالك فـ التدريس وكيفاش كتدوز الحصة...',
+        sec3_title: 'الأوقات المتاحة فـ السيمانة',
+        sec3_sub: 'حدد الأوقات اللي كتكون مسالي فيها فـ السيمانة. هاد الأوقات غادي تبقى متاحة كل أسبوع.',
+        lbl_select_day: 'اختار نهار من السيمانة',
+        day_mon: 'الإثنين',
+        day_tue: 'الثلاثاء',
+        day_wed: 'الأربعاء',
+        day_thu: 'الخميس',
+        day_fri: 'الجمعة',
+        day_sat: 'السبت',
+        day_sun: 'الأحد',
+        lbl_select_hours: 'اختار السوايع اللي مسالي فيهم:',
+        btn_filter: 'تصفية',
+        filter_morning: 'الصباح',
+        filter_afternoon: 'العشية',
+        filter_evening: 'الليل',
+        btn_add_slots: 'زيد هاد الأوقات لبرنامج السيمانة',
+        lbl_weekly_plan: 'البرنامج الأسبوعي المحدد:',
+        no_slots_text: 'مازال ما اختاريتي حتى توقيت دابا.',
+        slot_at: '{day} مع {hour}',
+        sec4_title: 'الثمن للساعة (€/h)',
+        sub_online_rates: 'أثمنة الأونلاين (عن بعد)',
+        sub_home_rates: 'أثمنة الحضوري (فـ الدار)',
+        rate_primary: 'الابتدائي (€)',
+        rate_middle: 'الإعدادي (€)',
+        rate_high: 'الثانوي (€)',
+        sec5_title: 'الدبلومات والشواهد',
+        btn_add_diploma: 'زيد دبلوم',
+        ph_dip_title: 'اسم الدبلوم (مثال: ماستر في الفيزياء)',
+        ph_dip_school: 'الجامعة / المدرسة العليا',
+        ph_dip_dates: 'التواريخ (مثال: 2015 - 2016)',
+        ph_dip_desc: 'وصف التكوين...',
+        dip_upload_cta: 'أرفق نسخة من الدبلوم (PDF أو صورة)',
+        dip_file_selected: 'تم اختيار الملف:',
+        sec6_title: 'التجارب المهنية',
+        btn_add_exp: 'زيد تجربة مهنية',
+        ph_exp_title: 'المنصب / المهمة',
+        ph_exp_org: 'المؤسسة / الشركة',
+        ph_exp_dates: 'التواريخ',
+        ph_exp_desc: 'المهام والمهارات...',
+        btn_submit: 'نشر الإعلان ديالي',
+        footer_slogan: 'فكّر، افهم، وانجح.',
+        footer_contact: 'تواصل معنا',
+        footer_info: 'معلومات',
+        footer_legal: 'إشعارات قانونية',
+        footer_privacy: 'سياسة الخصوصية',
+        footer_cookies: 'إعدادات الكوكيز',
+        footer_follow: 'تابعنا',
+        footer_rights: 'جميع الحقوق محفوظة',
+        alert_select_slot: 'عفاك اختار على الأقل ساعة وحدة.',
+        confirm_no_slots: 'ما حددتي حتى توقيت متاح. التلاميذ ما غاديش يقدرو يحجزو حصة تجريبية مباشرة من البروفيل ديالك. واش بغيتي تنشر الإعلان واخا هكاك؟',
+        alert_dispo_fail: 'تم نشر الإعلان ديالك، ولكن وقع مشكل فـ تسجيل الأوقات المتاحة. تقدر تعدلهم من بعد فـ البروفيل ديالك.',
+        alert_dispo_conn_fail: 'تم نشر الإعلان ديالك، ولكن الأوقات المتاحة ما تسجلاتش بسبب مشكل فـ الكونيكسيون. تقدر تعدلهم من البروفيل ديالك.',
+        alert_success: 'تم نشر الإعلان بنجاح!',
+        alert_create_err: 'وقع خطأ أثناء إنشاء الإعلان.',
+        alert_server_err: 'وقع مشكل فـ الاتصال بالسيرفر.'
+      }
+    };
+
+    let currentLang = 'fr';
+
+    function t(key, vars = {}) {
+      const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.fr;
+      let str = dict[key] || TRANSLATIONS.fr[key] || key;
+      Object.keys(vars).forEach(k => {
+        str = str.replace(new RegExp(`\\{${k}\\}`, 'g'), vars[k]);
+      });
+      return str;
+    }
+
+    function isVisitorInMorocco() {
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        const langs = (navigator.languages || [navigator.language || '']).join(',').toLowerCase();
+        return tz.includes('Casablanca') || tz.includes('El_Aaiun') || langs.includes('-ma') || langs.startsWith('ar');
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function detectInitialLanguage() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const paramLang = urlParams.get('lang');
+      if (paramLang && TRANSLATIONS[paramLang]) return paramLang;
+
+      const saved = localStorage.getItem('courslive_lang');
+      if (saved && TRANSLATIONS[saved]) return saved;
+
+      const rawLang = (navigator.languages && navigator.languages[0]) || navigator.language || 'fr';
+      const lower = rawLang.toLowerCase();
+      if (lower.startsWith('ary') || lower === 'ar-ma') return 'ary';
+      const shortLang = lower.slice(0, 2);
+      return TRANSLATIONS[shortLang] ? shortLang : 'fr';
+    }
+
     const defaultHoursList = [
       "08:00", "08:30", "09:00", "09:30", "10:00", "10:30", "11:00", "11:30",
       "12:00", "12:30", "13:00", "13:30", "14:00", "14:30", "15:00", "15:30", 
@@ -797,7 +1438,7 @@
       const selectedPills = document.querySelectorAll('.time-slot-pill.selected');
       
       if (selectedPills.length === 0) {
-        alert("Veuillez sélectionner au moins un créneau horaire.");
+        alert(t('alert_select_slot'));
         return;
       }
 
@@ -816,19 +1457,22 @@
     function renderRegisteredSlots() {
       const container = document.getElementById('selectedSlotsContainer');
       if (registeredSlots.length === 0) {
-        container.innerHTML = '<p id="noSlotsText" style="font-size: 0.85rem; color: var(--happy-text-muted);">Aucun créneau sélectionné pour le moment.</p>';
+        container.innerHTML = `<p id="noSlotsText" style="font-size: 0.85rem; color: var(--happy-text-muted);" data-i18n="no_slots_text">${t('no_slots_text')}</p>`;
         return;
       }
 
       const ordreJours = { "Lundi": 1, "Mardi": 2, "Mercredi": 3, "Jeudi": 4, "Vendredi": 5, "Samedi": 6, "Dimanche": 7 };
       registeredSlots.sort((a, b) => ordreJours[a.jour] - ordreJours[b.jour] || a.heure.localeCompare(b.heure));
 
-      container.innerHTML = registeredSlots.map((s, index) => `
-        <span class="added-slot-badge">
-          ${s.jour} à ${s.heure}
-          <i class="fa-solid fa-xmark" onclick="removeSlot(${index})"></i>
-        </span>
-      `).join('');
+      container.innerHTML = registeredSlots.map((s, index) => {
+        const localizedDay = (DAY_TRANSLATIONS[s.jour] && DAY_TRANSLATIONS[s.jour][currentLang]) || s.jour;
+        return `
+          <span class="added-slot-badge">
+            ${t('slot_at', { day: localizedDay, hour: s.heure })}
+            <i class="fa-solid fa-xmark" onclick="removeSlot(${index})"></i>
+          </span>
+        `;
+      }).join('');
     }
 
     function removeSlot(index) {
@@ -844,20 +1488,20 @@
         div.innerHTML = `
         <button type="button" class="btn-remove" onclick="this.parentElement.remove()">×</button>
         <div class="form-group">
-            <input type="text" class="dip-titre" placeholder="Intitulé du diplôme (ex: Master en Physique)" required>
+            <input type="text" class="dip-titre" data-i18n-placeholder="ph_dip_title" placeholder="${t('ph_dip_title')}" required>
         </div>
         <div class="form-row">
-            <input type="text" class="dip-ecole" placeholder="Université / Établissement" required>
-            <input type="text" class="dip-dates" placeholder="Dates (ex: Sept 2015 - Juin 2016)" required>
+            <input type="text" class="dip-ecole" data-i18n-placeholder="ph_dip_school" placeholder="${t('ph_dip_school')}" required>
+            <input type="text" class="dip-dates" data-i18n-placeholder="ph_dip_dates" placeholder="${t('ph_dip_dates')}" required>
         </div>
         <div class="form-group" style="margin-top:10px;">
-            <textarea class="dip-desc" rows="2" placeholder="Description de la formation..."></textarea>
+            <textarea class="dip-desc" rows="2" data-i18n-placeholder="ph_dip_desc" placeholder="${t('ph_dip_desc')}"></textarea>
         </div>
         <div class="diploma-file-box" id="box_${uniqueId}" onclick="document.getElementById('${uniqueId}').click()">
             <input type="file" id="${uniqueId}" class="dip-file-input" accept=".pdf, image/*" onchange="handleDiplomaFileChange(event, '${uniqueId}')">
             <div class="diploma-file-label" id="label_${uniqueId}">
               <i class="fa-solid fa-file-arrow-up"></i>
-              <span>Joindre un justificatif (PDF ou Image)</span>
+              <span data-i18n="dip_upload_cta">${t('dip_upload_cta')}</span>
             </div>
         </div>
         `;
@@ -871,7 +1515,8 @@
 
         if (file) {
             box.classList.add('file-uploaded');
-            label.innerHTML = `<i class="fa-solid fa-circle-check"></i> <span>Fichier sélectionné : <strong>${file.name}</strong></span>`;
+            label.setAttribute('data-selected-filename', file.name);
+            label.innerHTML = `<i class="fa-solid fa-circle-check"></i> <span>${t('dip_file_selected')} <strong>${file.name}</strong></span>`;
         }
     }
 
@@ -882,22 +1527,95 @@
         div.innerHTML = `
         <button type="button" class="btn-remove" onclick="this.parentElement.remove()">×</button>
         <div class="form-group">
-            <input type="text" class="exp-titre" placeholder="Intitulé du poste" required>
+            <input type="text" class="exp-titre" data-i18n-placeholder="ph_exp_title" placeholder="${t('ph_exp_title')}" required>
         </div>
         <div class="form-row">
-            <input type="text" class="exp-structure" placeholder="Structure / Établissement" required>
-            <input type="text" class="exp-dates" placeholder="Dates" required>
+            <input type="text" class="exp-structure" data-i18n-placeholder="ph_exp_org" placeholder="${t('ph_exp_org')}" required>
+            <input type="text" class="exp-dates" data-i18n-placeholder="ph_exp_dates" placeholder="${t('ph_exp_dates')}" required>
         </div>
         <div class="form-group" style="margin-top:10px;">
-            <textarea class="exp-desc" rows="2" placeholder="Missions et compétences..."></textarea>
+            <textarea class="exp-desc" rows="2" data-i18n-placeholder="ph_exp_desc" placeholder="${t('ph_exp_desc')}"></textarea>
         </div>
         `;
         container.appendChild(div);
     }
 
+    function applyLanguage(lang, saveChoice = false) {
+      currentLang = TRANSLATIONS[lang] ? lang : 'fr';
+      const dict = TRANSLATIONS[currentLang];
+      const activeCity = detectCityName(currentLang);
+      const languageSelector = document.getElementById('languageSelector');
+      const moroccoDarijaBanner = document.getElementById('moroccoDarijaBanner');
+
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = dict.dir || 'ltr';
+      document.title = t('doc_title', { city: activeCity });
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = t(key, { city: activeCity });
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) el.setAttribute('placeholder', t(key, { city: activeCity }));
+      });
+
+      // Met à jour les éléments dynamiques déjà rendus (créneaux, aperçu photo, justificatifs)
+      renderRegisteredSlots();
+
+      const photoInfo = document.getElementById('photoInfo');
+      if (photoInfo && photoInfo.dataset.filename) {
+        photoInfo.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${t('photo_selected')} ${photoInfo.dataset.filename}`;
+      }
+
+      document.querySelectorAll('.diploma-file-label[data-selected-filename]').forEach(lbl => {
+        const fname = lbl.getAttribute('data-selected-filename');
+        lbl.innerHTML = `<i class="fa-solid fa-circle-check"></i> <span>${t('dip_file_selected')} <strong>${fname}</strong></span>`;
+      });
+
+      if (languageSelector) languageSelector.value = currentLang;
+      if (saveChoice) localStorage.setItem('courslive_lang', currentLang);
+      if (currentLang === 'ary' && moroccoDarijaBanner) {
+        moroccoDarijaBanner.classList.remove('active');
+      }
+    }
+
+    // Initialisation langue + composants
+    const initialLang = detectInitialLanguage();
+    currentLang = initialLang;
     addDiplome();
     addExperience();
     initDispoSection();
+    applyLanguage(initialLang, false);
+
+    const languageSelector = document.getElementById('languageSelector');
+    const moroccoDarijaBanner = document.getElementById('moroccoDarijaBanner');
+    const switchToDarijaBtn = document.getElementById('switchToDarijaBtn');
+    const dismissDarijaBtn = document.getElementById('dismissDarijaBtn');
+
+    if (isVisitorInMorocco() && initialLang !== 'ary' && !localStorage.getItem('courslive_darija_dismissed') && moroccoDarijaBanner) {
+      moroccoDarijaBanner.classList.add('active');
+    }
+
+    if (languageSelector) {
+      languageSelector.addEventListener('change', (e) => {
+        applyLanguage(e.target.value, true);
+      });
+    }
+
+    if (switchToDarijaBtn) {
+      switchToDarijaBtn.addEventListener('click', () => {
+        applyLanguage('ary', true);
+      });
+    }
+
+    if (dismissDarijaBtn && moroccoDarijaBanner) {
+      dismissDarijaBtn.addEventListener('click', () => {
+        moroccoDarijaBanner.classList.remove('active');
+        localStorage.setItem('courslive_darija_dismissed', 'true');
+      });
+    }
 
     function previewImage(event) {
         const file = event.target.files[0];
@@ -908,7 +1626,8 @@
               const info = document.getElementById('photoInfo');
               img.src = e.target.result;
               img.style.display = 'block';
-              info.innerHTML = `<i class="fa-solid fa-circle-check"></i> Photo sélectionnée : ${file.name}`;
+              info.dataset.filename = file.name;
+              info.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${t('photo_selected')} ${file.name}`;
               info.style.display = 'block';
           };
           reader.readAsDataURL(file);
@@ -934,11 +1653,7 @@
         }
 
         if (registeredSlots.length === 0) {
-          const continuer = confirm(
-            "Vous n'avez configuré aucun créneau de disponibilité. " +
-            "Les élèves ne pourront pas réserver de cours d'essai directement depuis votre profil. " +
-            "Voulez-vous quand même publier l'annonce sans disponibilités ?"
-          );
+          const continuer = confirm(t('confirm_no_slots'));
           if (!continuer) return;
         }
 
@@ -1011,28 +1726,22 @@
                   });
 
                   if (!dispoResponse.ok) {
-                    alert(
-                      "Votre annonce a été créée, mais l'enregistrement de vos disponibilités a échoué. " +
-                      "Vous pourrez les configurer à nouveau depuis votre profil."
-                    );
+                    alert(t('alert_dispo_fail'));
                   }
                 } catch (dispoErr) {
                   console.error('Erreur enregistrement disponibilités:', dispoErr);
-                  alert(
-                    "Votre annonce a été créée, mais vos disponibilités n'ont pas pu être enregistrées " +
-                    "(problème de connexion). Vous pourrez les configurer à nouveau depuis votre profil."
-                  );
+                  alert(t('alert_dispo_conn_fail'));
                 }
               }
 
-              alert('Annonce créée avec succès !');
+              alert(t('alert_success'));
               window.location.href = `template-professeur.html?id=${result.id}`;
           } else {
-              alert('Erreur lors de la création de l\'annonce.');
+              alert(t('alert_create_err'));
           }
         } catch (err) {
           console.error(err);
-          alert('Erreur de connexion au serveur.');
+          alert(t('alert_server_err'));
         }
     });
   </script>

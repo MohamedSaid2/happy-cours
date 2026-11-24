@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -52,6 +52,101 @@
       flex-direction: column;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
+    }
+
+    html[dir="rtl"] body,
+    html[dir="rtl"] h1,
+    html[dir="rtl"] h2,
+    html[dir="rtl"] p,
+    html[dir="rtl"] a,
+    html[dir="rtl"] label,
+    html[dir="rtl"] input,
+    html[dir="rtl"] textarea,
+    html[dir="rtl"] select,
+    html[dir="rtl"] button {
+      font-family: 'Cairo', 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    .lang-switcher {
+      appearance: none;
+      -webkit-appearance: none;
+      background: #F8FAFC;
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      color: #1E1B4B;
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-switcher:hover,
+    .lang-switcher:focus {
+      border-color: #8B5CF6;
+      background: #F3E8FF;
+      outline: none;
+    }
+
+    .morocco-darija-banner {
+      position: fixed;
+      top: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      max-width: 540px;
+      background: linear-gradient(135deg, #1e0e3e 0%, #2e1065 100%);
+      color: #ffffff;
+      border: 1px solid rgba(192, 132, 252, 0.55);
+      border-radius: 14px;
+      padding: 12px 16px;
+      box-shadow: 0 14px 30px rgba(18, 8, 38, 0.35);
+      z-index: 99998;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: 'Cairo', 'Inter', sans-serif;
+    }
+
+    .morocco-darija-banner.active {
+      display: flex !important;
+    }
+
+    .morocco-darija-banner span {
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .morocco-darija-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-darija-yes {
+      background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .btn-darija-close {
+      background: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      cursor: pointer;
     }
 
     a {
@@ -160,7 +255,7 @@
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
     }
 
     .menu-toggle {
@@ -467,6 +562,15 @@
 
 <body>
 
+  <!-- BANDEAU PROPOSITION DARIJA POUR LES VISITEURS AU MAROC -->
+  <div class="morocco-darija-banner" id="moroccoDarijaBanner" role="region" aria-label="Option dialecte marocain">
+    <span>🇲🇦 مرحبا بيك من المغرب! واش بغيتي تقرا الموقع بالدارجة المغربية؟</span>
+    <div class="morocco-darija-actions">
+      <button type="button" class="btn-darija-yes" id="switchToDarijaBtn">نعم، بالدارجة</button>
+      <button type="button" class="btn-darija-close" id="dismissDarijaBtn" aria-label="Fermer">✕</button>
+    </div>
+  </div>
+
   <header>
     <div class="wrap nav">
       <a href="index.html" class="logo" aria-label="Retour à l'accueil Cours Live">
@@ -475,16 +579,22 @@
       </a>
       <nav aria-label="Navigation principale">
         <ul id="navList">
-          <li><a href="index.html#cours">Cours particuliers</a></li>
-          <li><a href="formations.html">Tutos vidéo</a></li>
-          <li><a href="index.html#apropos">À propos</a></li>
-          <li><a href="index.html#tarif">Tarif</a></li>
-          <li><a href="index.html#avis" class="nav-active">Avis</a></li>
-          <li><a href="index.html#contact">Contact</a></li>
+          <li><a href="index.html#cours" data-i18n="nav_courses">Cours particuliers</a></li>
+          <li><a href="formations.html" data-i18n="nav_videos">Tutos vidéo</a></li>
+          <li><a href="index.html#apropos" data-i18n="nav_about">À propos</a></li>
+          <li><a href="index.html#tarif" data-i18n="nav_pricing">Tarif</a></li>
+          <li><a href="index.html#avis" class="nav-active" data-i18n="nav_reviews">Avis</a></li>
+          <li><a href="index.html#contact" data-i18n="nav_contact">Contact</a></li>
         </ul>
       </nav>
       <div class="nav-actions">
-        <a href="reservation.html" class="btn btn-solid">Réserver</a>
+        <select id="languageSelector" class="lang-switcher" aria-label="Choisir la langue">
+          <option value="fr">🇫🇷 FR</option>
+          <option value="en">🇬🇧 EN</option>
+          <option value="es">🇪🇸 ES</option>
+          <option value="ary">🇲🇦 الدارجة</option>
+        </select>
+        <a href="reservation.html" class="btn btn-solid" data-i18n="nav_book">Réserver</a>
         <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu mobile">☰</button>
       </div>
     </div>
@@ -494,52 +604,52 @@
     <div class="review-page-card">
       
       <div class="review-header" id="headerContent">
-        <h1>Avis clients</h1>
-        <p>Nous serions ravis de connaître votre avis sur Cours Live.</p>
+        <h1 data-i18n="page_title">Avis clients</h1>
+        <p data-i18n="page_sub">Nous serions ravis de connaître votre avis sur Cours Live.</p>
       </div>
 
       <form id="reviewForm" onsubmit="submitReviewToInternal(event)">
         
         <div class="form-group">
-          <label>Note globale *</label>
+          <label data-i18n="lbl_rating">Note globale *</label>
           <div class="star-rating">
-            <input type="radio" id="star5" name="rating" value="5" required><label for="star5" title="5 étoiles">★</label>
-            <input type="radio" id="star4" name="rating" value="4"><label for="star4" title="4 étoiles">★</label>
-            <input type="radio" id="star3" name="rating" value="3"><label for="star3" title="3 étoiles">★</label>
-            <input type="radio" id="star2" name="rating" value="2"><label for="star2" title="2 étoiles">★</label>
-            <input type="radio" id="star1" name="rating" value="1"><label for="star1" title="1 étoile">★</label>
+            <input type="radio" id="star5" name="rating" value="5" required><label for="star5" title="5 étoiles" data-i18n-title="star_5">★</label>
+            <input type="radio" id="star4" name="rating" value="4"><label for="star4" title="4 étoiles" data-i18n-title="star_4">★</label>
+            <input type="radio" id="star3" name="rating" value="3"><label for="star3" title="3 étoiles" data-i18n-title="star_3">★</label>
+            <input type="radio" id="star2" name="rating" value="2"><label for="star2" title="2 étoiles" data-i18n-title="star_2">★</label>
+            <input type="radio" id="star1" name="rating" value="1"><label for="star1" title="1 étoile" data-i18n-title="star_1">★</label>
           </div>
         </div>
 
         <div class="form-group">
-          <label for="comment">Votre commentaire *</label>
-          <textarea id="comment" name="comment" class="form-control" rows="4" placeholder="Racontez-nous votre expérience..." required></textarea>
+          <label for="comment" data-i18n="lbl_comment">Votre commentaire *</label>
+          <textarea id="comment" name="comment" class="form-control" rows="4" placeholder="Racontez-nous votre expérience..." data-i18n-placeholder="ph_comment" required></textarea>
         </div>
 
         <div class="form-group">
-          <label for="fullName">Nom et/ou prénom *</label>
-          <input type="text" id="fullName" name="fullName" class="form-control" placeholder="Votre nom" required>
+          <label for="fullName" data-i18n="lbl_fullname">Nom et/ou prénom *</label>
+          <input type="text" id="fullName" name="fullName" class="form-control" placeholder="Votre nom" data-i18n-placeholder="ph_fullname" required>
         </div>
 
         <div class="form-group">
-          <label>J'autorise Cours Live à publier mon prénom, mon avis et mon commentaire sur son site Internet. *</label>
+          <label data-i18n="lbl_auth">J'autorise Cours Live à publier mon prénom, mon avis et mon commentaire sur son site Internet. *</label>
           <div class="radio-group">
             <label class="radio-label">
-              <input type="radio" name="authorization" value="OUI" required> OUI
+              <input type="radio" name="authorization" value="OUI" required> <span data-i18n="opt_yes">OUI</span>
             </label>
             <label class="radio-label">
-              <input type="radio" name="authorization" value="NON"> NON
+              <input type="radio" name="authorization" value="NON"> <span data-i18n="opt_no">NON</span>
             </label>
           </div>
         </div>
 
-        <button type="submit" class="submit-review-btn" id="submitBtn">Envoyer l'avis</button>
+        <button type="submit" class="submit-review-btn" id="submitBtn" data-i18n="btn_submit">Envoyer l'avis</button>
       </form>
 
       <div id="successMessage">
-        <h2>🎉 Merci beaucoup !</h2>
-        <p>Votre avis a bien été enregistré.</p>
-        <a href="index.html" class="submit-review-btn success-btn">Retour à l'accueil</a>
+        <h2 data-i18n="success_title">🎉 Merci beaucoup !</h2>
+        <p data-i18n="success_msg">Votre avis a bien été enregistré.</p>
+        <a href="index.html" class="submit-review-btn success-btn" data-i18n="btn_home">Retour à l'accueil</a>
       </div>
 
     </div>
@@ -550,25 +660,25 @@
       <div class="footer-grid-4">
         <div>
           <div class="footer-brand-title">Cours Live</div>
-          <div class="footer-brand-sub">Réfléchir, Comprendre, Réussir.</div>
+          <div class="footer-brand-sub" data-i18n="footer_slogan">Réfléchir, Comprendre, Réussir.</div>
         </div>
         <div>
-          <div class="footer-col-title">CONTACT</div>
+          <div class="footer-col-title" data-i18n="footer_contact">CONTACT</div>
           <ul class="footer-links">
             <li><a href="tel:+33759047764">+33 7 59 04 77 64</a></li>
             <li><a href="mailto:information@courslive.com">information@courslive.com</a></li>
           </ul>
         </div>
         <div>
-          <div class="footer-col-title">INFORMATIONS</div>
+          <div class="footer-col-title" data-i18n="footer_info">INFORMATIONS</div>
           <ul class="footer-links">
-            <li><a href="mentions-legales.html">Mentions légales</a></li>
-            <li><a href="politique-confidentialite.html">Politique de confidentialité</a></li>
-            <li><a href="#">Gérer les cookies</a></li>
+            <li><a href="mentions-legales.html" data-i18n="footer_legal">Mentions légales</a></li>
+            <li><a href="politique-confidentialite.html" data-i18n="footer_privacy">Politique de confidentialité</a></li>
+            <li><a href="#" data-i18n="footer_cookies">Gérer les cookies</a></li>
           </ul>
         </div>
         <div>
-          <div class="footer-col-title">SUIVEZ-NOUS</div>
+          <div class="footer-col-title" data-i18n="footer_follow">SUIVEZ-NOUS</div>
           <div class="social-circle-list">
             <a href="https://www.facebook.com/CoursliveFr/" class="social-circle" aria-label="Facebook">
               <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
@@ -587,13 +697,337 @@
       </div>
       <div class="footer-bottom-bar">
         <div>© 2026 Cours Live</div>
-        <div>Tous droits réservés</div>
+        <div data-i18n="footer_rights">Tous droits réservés</div>
       </div>
     </div>
   </footer>
 
   <script>
+    // 0. SYSTÈME DE TRADUCTION AUTOMATIQUE (OS + OPTION DARIJA MAROCAINE + VILLES DYNAMIQUES)
+    const CITY_TRANSLATIONS = {
+      'toulouse': { fr: 'Toulouse', en: 'Toulouse', es: 'Toulouse', ary: 'تولوز' },
+      'paris': { fr: 'Paris', en: 'Paris', es: 'París', ary: 'باريس' },
+      'lyon': { fr: 'Lyon', en: 'Lyon', es: 'Lyon', ary: 'ليون' },
+      'marseille': { fr: 'Marseille', en: 'Marseille', es: 'Marsella', ary: 'مارسيليا' },
+      'bordeaux': { fr: 'Bordeaux', en: 'Bordeaux', es: 'Burdeos', ary: 'بوردو' },
+      'nice': { fr: 'Nice', en: 'Nice', es: 'Niza', ary: 'نيس' },
+      'nantes': { fr: 'Nantes', en: 'Nantes', es: 'Nantes', ary: 'نانت' },
+      'strasbourg': { fr: 'Strasbourg', en: 'Strasbourg', es: 'Estrasburgo', ary: 'ستراسبورغ' },
+      'montpellier': { fr: 'Montpellier', en: 'Montpellier', es: 'Montpellier', ary: 'مونبلييه' },
+      'rennes': { fr: 'Rennes', en: 'Rennes', es: 'Rennes', ary: 'رين' },
+      'lille': { fr: 'Lille', en: 'Lille', es: 'Lille', ary: 'ليل' },
+      'casablanca': { fr: 'Casablanca', en: 'Casablanca', es: 'Casablanca', ary: 'الدار البيضاء' },
+      'rabat': { fr: 'Rabat', en: 'Rabat', es: 'Rabat', ary: 'الرباط' },
+      'marrakech': { fr: 'Marrakech', en: 'Marrakech', es: 'Marrakech', ary: 'مراكش' },
+      'fes': { fr: 'Fès', en: 'Fez', es: 'Fez', ary: 'فاس' },
+      'fès': { fr: 'Fès', en: 'Fez', es: 'Fez', ary: 'فاس' },
+      'tanger': { fr: 'Tanger', en: 'Tangier', es: 'Tánger', ary: 'طنجة' },
+      'agadir': { fr: 'Agadir', en: 'Agadir', es: 'Agadir', ary: 'أكادير' },
+      'meknes': { fr: 'Meknès', en: 'Meknes', es: 'Mequinez', ary: 'مكناس' },
+      'meknès': { fr: 'Meknès', en: 'Meknes', es: 'Mequinez', ary: 'مكناس' },
+      'oujda': { fr: 'Oujda', en: 'Oujda', es: 'Uchda', ary: 'وجدة' }
+    };
+
+    function getLocalizedCityName(rawCity, lang) {
+      if (!rawCity || !rawCity.trim()) {
+        return lang === 'ary' ? 'تولوز' : 'Toulouse';
+      }
+      const trimmed = rawCity.trim();
+      const normalized = trimmed.toLowerCase();
+      if (CITY_TRANSLATIONS[normalized] && CITY_TRANSLATIONS[normalized][lang]) {
+        return CITY_TRANSLATIONS[normalized][lang];
+      }
+      return trimmed;
+    }
+
+    function detectCityName(lang) {
+      const urlParams = new URLSearchParams(window.location.search);
+      const paramCity = urlParams.get('city');
+      if (paramCity && paramCity.trim()) {
+        const cleanCity = decodeURIComponent(paramCity.trim());
+        localStorage.setItem('courslive_city', cleanCity);
+        return getLocalizedCityName(cleanCity, lang);
+      }
+
+      const savedCity = localStorage.getItem('courslive_city');
+      if (savedCity && savedCity.trim()) {
+        return getLocalizedCityName(savedCity.trim(), lang);
+      }
+
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        if (tz.includes('Casablanca') || tz.includes('El_Aaiun')) {
+          return getLocalizedCityName('Casablanca', lang);
+        }
+        if (tz.includes('Europe/')) {
+          const parts = tz.split('/');
+          const tzCity = parts[parts.length - 1].replace(/_/g, ' ');
+          if (CITY_TRANSLATIONS[tzCity.toLowerCase()]) {
+            return getLocalizedCityName(tzCity, lang);
+          }
+        }
+      } catch (e) {}
+
+      return getLocalizedCityName('Toulouse', lang);
+    }
+
+    const TRANSLATIONS = {
+      fr: {
+        dir: 'ltr',
+        doc_title: 'Cours Live — Laisser un avis ({city})',
+        nav_courses: 'Cours particuliers',
+        nav_videos: 'Tutos vidéo',
+        nav_about: 'À propos',
+        nav_pricing: 'Tarif',
+        nav_reviews: 'Avis',
+        nav_contact: 'Contact',
+        nav_book: 'Réserver',
+        page_title: 'Avis clients',
+        page_sub: 'Nous serions ravis de connaître votre avis sur Cours Live.',
+        lbl_rating: 'Note globale *',
+        star_5: '5 étoiles',
+        star_4: '4 étoiles',
+        star_3: '3 étoiles',
+        star_2: '2 étoiles',
+        star_1: '1 étoile',
+        lbl_comment: 'Votre commentaire *',
+        ph_comment: 'Racontez-nous votre expérience...',
+        lbl_fullname: 'Nom et/ou prénom *',
+        ph_fullname: 'Votre nom',
+        lbl_auth: "J'autorise Cours Live à publier mon prénom, mon avis et mon commentaire sur son site Internet. *",
+        opt_yes: 'OUI',
+        opt_no: 'NON',
+        btn_submit: "Envoyer l'avis",
+        btn_sending: 'Envoi en cours...',
+        success_title: '🎉 Merci beaucoup !',
+        success_msg: 'Votre avis a bien été enregistré.',
+        btn_home: "Retour à l'accueil",
+        alert_error: "Une erreur est survenue lors de l'envoi.",
+        footer_slogan: 'Réfléchir, Comprendre, Réussir.',
+        footer_contact: 'CONTACT',
+        footer_info: 'INFORMATIONS',
+        footer_legal: 'Mentions légales',
+        footer_privacy: 'Politique de confidentialité',
+        footer_cookies: 'Gérer les cookies',
+        footer_follow: 'SUIVEZ-NOUS',
+        footer_rights: 'Tous droits réservés'
+      },
+      en: {
+        dir: 'ltr',
+        doc_title: 'Cours Live — Leave a Review ({city})',
+        nav_courses: 'Private Tutoring',
+        nav_videos: 'Video Tutorials',
+        nav_about: 'About',
+        nav_pricing: 'Pricing',
+        nav_reviews: 'Reviews',
+        nav_contact: 'Contact',
+        nav_book: 'Book Now',
+        page_title: 'Customer Reviews',
+        page_sub: 'We would love to hear your feedback about Cours Live.',
+        lbl_rating: 'Overall Rating *',
+        star_5: '5 stars',
+        star_4: '4 stars',
+        star_3: '3 stars',
+        star_2: '2 stars',
+        star_1: '1 star',
+        lbl_comment: 'Your comment *',
+        ph_comment: 'Tell us about your experience...',
+        lbl_fullname: 'First and/or last name *',
+        ph_fullname: 'Your name',
+        lbl_auth: 'I authorize Cours Live to publish my first name, rating and comment on its website. *',
+        opt_yes: 'YES',
+        opt_no: 'NO',
+        btn_submit: 'Submit review',
+        btn_sending: 'Sending...',
+        success_title: '🎉 Thank you so much!',
+        success_msg: 'Your review has been recorded.',
+        btn_home: 'Back to home',
+        alert_error: 'An error occurred while sending your review.',
+        footer_slogan: 'Think, Understand, Succeed.',
+        footer_contact: 'CONTACT',
+        footer_info: 'INFORMATION',
+        footer_legal: 'Legal notice',
+        footer_privacy: 'Privacy policy',
+        footer_cookies: 'Manage cookies',
+        footer_follow: 'FOLLOW US',
+        footer_rights: 'All rights reserved'
+      },
+      es: {
+        dir: 'ltr',
+        doc_title: 'Cours Live — Dejar una reseña ({city})',
+        nav_courses: 'Clases particulares',
+        nav_videos: 'Tutoriales en vídeo',
+        nav_about: 'Sobre nosotros',
+        nav_pricing: 'Tarifas',
+        nav_reviews: 'Opiniones',
+        nav_contact: 'Contacto',
+        nav_book: 'Reservar',
+        page_title: 'Opiniones de clientes',
+        page_sub: 'Nos encantaría conocer tu opinión sobre Cours Live.',
+        lbl_rating: 'Valoración general *',
+        star_5: '5 estrellas',
+        star_4: '4 estrellas',
+        star_3: '3 estrellas',
+        star_2: '2 estrellas',
+        star_1: '1 estrella',
+        lbl_comment: 'Tu comentario *',
+        ph_comment: 'Cuéntanos tu experiencia...',
+        lbl_fullname: 'Nombre y/o apellidos *',
+        ph_fullname: 'Tu nombre',
+        lbl_auth: 'Autorizo a Cours Live a publicar mi nombre, valoración y comentario en su sitio web. *',
+        opt_yes: 'SÍ',
+        opt_no: 'NO',
+        btn_submit: 'Enviar reseña',
+        btn_sending: 'Enviando...',
+        success_title: '🎉 ¡Muchas gracias!',
+        success_msg: 'Tu reseña se ha registrado correctamente.',
+        btn_home: 'Volver al inicio',
+        alert_error: 'Ha ocurrido un error al enviar la reseña.',
+        footer_slogan: 'Reflexionar, Comprender, Triunfar.',
+        footer_contact: 'CONTACTO',
+        footer_info: 'INFORMACIÓN',
+        footer_legal: 'Aviso legal',
+        footer_privacy: 'Política de privacidad',
+        footer_cookies: 'Gestionar cookies',
+        footer_follow: 'SÍGUENOS',
+        footer_rights: 'Todos los derechos reservados'
+      },
+      ary: {
+        dir: 'rtl',
+        doc_title: 'Cours Live — خلي الرأي ديالك ({city})',
+        nav_courses: 'الدروس الخصوصية',
+        nav_videos: 'فيديوهات الشرح',
+        nav_about: 'معلومات علينا',
+        nav_pricing: 'الأثمنة',
+        nav_reviews: 'آراء التلاميذ',
+        nav_contact: 'تواصل معنا',
+        nav_book: 'حجز حصة',
+        page_title: 'آراء التلاميذ والآباء',
+        page_sub: 'كيفاش جاتك التجربة مع Cours Live؟ الرأي ديالك مهم بزاف باش نزيدو نطورو.',
+        lbl_rating: 'التنقيط العام *',
+        star_5: '5 نجمات',
+        star_4: '4 نجمات',
+        star_3: '3 نجمات',
+        star_2: 'نجمتان',
+        star_1: 'نجمة وحدة',
+        lbl_comment: 'التعليق ديالك *',
+        ph_comment: 'عاود لينا على التجربة ديالك وكيفاش استفدتي...',
+        lbl_fullname: 'الاسم الكامل أو الاسم الشخصي *',
+        ph_fullname: 'سميتك',
+        lbl_auth: 'كنعطي الإذن لـ Cours Live باش ينشر الاسم ديالي والتقييم والتعليق ديالي فـ الموقع. *',
+        opt_yes: 'إيه',
+        opt_no: 'لا',
+        btn_submit: 'صيفط الرأي',
+        btn_sending: 'جاري الإرسال...',
+        success_title: '🎉 شكرا بزاف!',
+        success_msg: 'تم تسجيل الرأي ديالك بنجاح.',
+        btn_home: 'رجع للصفحة الرئيسية',
+        alert_error: 'وقع شي مشكل أثناء الإرسال.',
+        footer_slogan: 'فكّر، افهم، وانجح.',
+        footer_contact: 'تواصل معنا',
+        footer_info: 'معلومات',
+        footer_legal: 'إشعارات قانونية',
+        footer_privacy: 'سياسة الخصوصية',
+        footer_cookies: 'إعدادات الكوكيز',
+        footer_follow: 'تابعنا',
+        footer_rights: 'جميع الحقوق محفوظة'
+      }
+    };
+
+    let currentLang = 'fr';
+    const languageSelector = document.getElementById('languageSelector');
+    const moroccoDarijaBanner = document.getElementById('moroccoDarijaBanner');
+    const switchToDarijaBtn = document.getElementById('switchToDarijaBtn');
+    const dismissDarijaBtn = document.getElementById('dismissDarijaBtn');
+
+    function t(key) {
+      const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.fr;
+      return dict[key] || TRANSLATIONS.fr[key] || key;
+    }
+
+    function isVisitorInMorocco() {
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        const langs = (navigator.languages || [navigator.language || '']).join(',').toLowerCase();
+        return tz.includes('Casablanca') || tz.includes('El_Aaiun') || langs.includes('-ma') || langs.startsWith('ar');
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function detectInitialLanguage() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const paramLang = urlParams.get('lang');
+      if (paramLang && TRANSLATIONS[paramLang]) return paramLang;
+
+      const saved = localStorage.getItem('courslive_lang');
+      if (saved && TRANSLATIONS[saved]) return saved;
+
+      const rawLang = (navigator.languages && navigator.languages[0]) || navigator.language || 'fr';
+      const lower = rawLang.toLowerCase();
+      if (lower.startsWith('ary') || lower === 'ar-ma') return 'ary';
+      const shortLang = lower.slice(0, 2);
+      return TRANSLATIONS[shortLang] ? shortLang : 'fr';
+    }
+
+    function applyLanguage(lang, saveChoice = false) {
+      currentLang = TRANSLATIONS[lang] ? lang : 'fr';
+      const dict = TRANSLATIONS[currentLang];
+      const activeCity = detectCityName(currentLang);
+
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = dict.dir || 'ltr';
+      document.title = t('doc_title').replace(/\{city\}/g, activeCity);
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) el.setAttribute('placeholder', dict[key]);
+      });
+
+      document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-title');
+        if (dict[key]) el.setAttribute('title', dict[key]);
+      });
+
+      if (languageSelector) languageSelector.value = currentLang;
+      if (saveChoice) localStorage.setItem('courslive_lang', currentLang);
+      if (currentLang === 'ary' && moroccoDarijaBanner) {
+        moroccoDarijaBanner.classList.remove('active');
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
+      const initialLang = detectInitialLanguage();
+      applyLanguage(initialLang, false);
+
+      if (isVisitorInMorocco() && initialLang !== 'ary' && !localStorage.getItem('courslive_darija_dismissed') && moroccoDarijaBanner) {
+        moroccoDarijaBanner.classList.add('active');
+      }
+
+      if (languageSelector) {
+        languageSelector.addEventListener('change', (e) => {
+          applyLanguage(e.target.value, true);
+        });
+      }
+
+      if (switchToDarijaBtn) {
+        switchToDarijaBtn.addEventListener('click', () => {
+          applyLanguage('ary', true);
+        });
+      }
+
+      if (dismissDarijaBtn && moroccoDarijaBanner) {
+        dismissDarijaBtn.addEventListener('click', () => {
+          moroccoDarijaBanner.classList.remove('active');
+          localStorage.setItem('courslive_darija_dismissed', 'true');
+        });
+      }
+
       const menuToggle = document.getElementById('menuToggle');
       const navList = document.getElementById('navList');
       if (menuToggle && navList) {
@@ -607,7 +1041,7 @@
       event.preventDefault();
 
       const btn = document.getElementById('submitBtn');
-      btn.innerText = "Envoi en cours...";
+      btn.innerText = t('btn_sending');
       btn.disabled = true;
 
       const scriptURL = 'https://script.google.com/macros/s/AKfycbzfd3-jM58RS3LdD4TA3-pdR2CgBwq_8nwSIYn_WQwpr4ZYCKeJSksowaTAbmbBsInV/exec';
@@ -634,8 +1068,8 @@
 
       } catch (error) {
         console.error("Erreur d'envoi", error);
-        alert("Une erreur est survenue lors de l'envoi.");
-        btn.innerText = "Envoyer l'avis";
+        alert(t('alert_error'));
+        btn.innerText = t('btn_submit');
         btn.disabled = false;
       }
     }

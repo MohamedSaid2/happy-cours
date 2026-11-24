@@ -21,6 +21,7 @@
   <link rel="alternate" hreflang="fr" href="https://courslive.com/" />
   <link rel="alternate" hreflang="en" href="https://courslive.com/?lang=en" />
   <link rel="alternate" hreflang="es" href="https://courslive.com/?lang=es" />
+  <link rel="alternate" hreflang="ar-MA" href="https://courslive.com/?lang=ary" />
   <link rel="alternate" hreflang="x-default" href="https://courslive.com/" />
 
   <!-- LIAISON DU FICHIER CSS EXTERNE -->
@@ -29,7 +30,7 @@
   <!-- INCLUSION DES POLICES GOOGLE FONTS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- DONNÉES STRUCTURÉES SCHEMA.ORG ENRICHIES (SEO LOCAL TOULOUSE + NATIONAL) -->
   <script type="application/ld+json">
@@ -114,6 +115,105 @@
 
   <!-- STYLES DÉDIÉS AUX POP-UPS, BANNIÈRE, ENGAGEMENTS ET CARTES -->
   <style>
+    /* POLICE ARABE / DARIJA QUAND RTL ACTIF */
+    html[dir="rtl"] body,
+    html[dir="rtl"] h1,
+    html[dir="rtl"] h2,
+    html[dir="rtl"] h3,
+    html[dir="rtl"] h4,
+    html[dir="rtl"] p,
+    html[dir="rtl"] a,
+    html[dir="rtl"] label,
+    html[dir="rtl"] input,
+    html[dir="rtl"] textarea,
+    html[dir="rtl"] button {
+      font-family: 'Cairo', 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    /* SÉLECTEUR DE LANGUE DANS LA BARRE DE NAVIGATION */
+    .lang-switcher {
+      appearance: none;
+      -webkit-appearance: none;
+      background: #f8fafc;
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      color: #1e1b4b;
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-switcher:hover,
+    .lang-switcher:focus {
+      border-color: #8b5cf6;
+      background: #f3e8ff;
+      outline: none;
+    }
+
+    /* BANDEAU DE PROPOSITION DARIJA POUR LES VISITEURS AU MAROC */
+    .morocco-darija-banner {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      max-width: 540px;
+      background: linear-gradient(135deg, #1e0e3e 0%, #2e1065 100%);
+      color: #ffffff;
+      border: 1px solid rgba(192, 132, 252, 0.55);
+      border-radius: 14px;
+      padding: 12px 16px;
+      box-shadow: 0 14px 30px rgba(18, 8, 38, 0.35);
+      z-index: 99998;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: 'Cairo', 'Inter', sans-serif;
+    }
+
+    .morocco-darija-banner.active {
+      display: flex !important;
+    }
+
+    .morocco-darija-banner span {
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .morocco-darija-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-darija-yes {
+      background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .btn-darija-close {
+      background: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
     /* CADRAGE PLEIN FORMAT POUR L'IMAGE (SANS BLANC) */
     .top-banner {
       width: 100%;
@@ -637,10 +737,40 @@
       transform: translateY(-2px);
       box-shadow: 0 10px 25px rgba(168, 85, 247, 0.6);
     }
+
+    /* MASQUAGE RADICAL DES BRANDS CAL.COM ET ELFSIGHT */
+    #my-cal-inline-cours-live iframe {
+      max-height: 680px !important;
+    }
+
+    /* Masque tout lien/badge contenant cal.com ou elfsight */
+    a[href*="cal.com"],
+    a[href*="elfsight.com"],
+    div[class*="cal-brand"],
+    span[class*="cal-brand"],
+    div[class*="eapps-link"],
+    .elfsight-app-15a8b34e-9d12-4e80-a5f9-ce352ae59167 a {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      height: 0 !important;
+      max-height: 0 !important;
+      overflow: hidden !important;
+    }
   </style>
 </head>
 
 <body>
+
+  <!-- BANDEAU PROPOSITION DARIJA POUR LES VISITEURS AU MAROC -->
+  <div class="morocco-darija-banner" id="moroccoDarijaBanner" role="region" aria-label="Option dialecte marocain">
+    <span>🇲🇦 مرحبا بيك من المغرب! واش بغيتي تقرا الموقع بالدارجة المغربية؟</span>
+    <div class="morocco-darija-actions">
+      <button type="button" class="btn-darija-yes" id="switchToDarijaBtn">نعم، بالدارجة</button>
+      <button type="button" class="btn-darija-close" id="dismissDarijaBtn" aria-label="Fermer">✕</button>
+    </div>
+  </div>
 
   <!-- EN-TÊTE / NAVIGATION STICKY -->
   <header>
@@ -652,16 +782,22 @@
 
       <nav aria-label="Navigation principale">
         <ul id="navList">
-          <li><a href="#cours">Cours particuliers</a></li>
-          <li><a href="trouver-un-prof.html">Trouver un professeur</a></li>
-          <li><a href="formations.html" class="nav-highlight">Tutos vidéo</a></li>
-          <li><a href="#avis">Avis</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#cours" data-i18n="nav_courses">Cours particuliers</a></li>
+          <li><a href="trouver-un-prof.html" data-i18n="nav_find_tutor">Trouver un professeur</a></li>
+          <li><a href="formations.html" class="nav-highlight" data-i18n="nav_videos">Tutos vidéo</a></li>
+          <li><a href="#avis" data-i18n="nav_reviews">Avis</a></li>
+          <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <a href="#reserver" class="btn btn-solid">Réserver</a>
+        <select id="languageSelector" class="lang-switcher" aria-label="Choisir la langue">
+          <option value="fr">🇫🇷 FR</option>
+          <option value="en">🇬🇧 EN</option>
+          <option value="es">🇪🇸 ES</option>
+          <option value="ary">🇲🇦 الدارجة</option>
+        </select>
+        <a href="#reserver" class="btn btn-solid" data-i18n="nav_book">Réserver</a>
         <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu mobile">☰</button>
       </div>
     </div>
@@ -684,18 +820,18 @@
       <div class="wrap hero-grid">
         
         <div class="hero-content">
-          <h1>Progresser avec <span class="accent">clarté, </span>et sans stress.</h1>
-          <p class="lede">Soutien scolaire et cours particuliers en mathématiques, physique-chimie, NSI, STI2D et Sciences de l'Ingénieur en présentiel et à distance partout en France. Accompagnement sur-mesure par un professeur expérimenté.</p>
+          <h1 data-i18n-html="hero_title">Progresser avec <span class="accent">clarté, </span>et sans stress.</h1>
+          <p class="lede" data-i18n="hero_lede">Soutien scolaire et cours particuliers en mathématiques, physique-chimie, NSI, STI2D et Sciences de l'Ingénieur en présentiel et à distance partout en France. Accompagnement sur-mesure par un professeur expérimenté.</p>
           
           <div class="hero-ctas">
-            <a href="#reserver" class="btn btn-glam">Réserver un premier cours</a>
-            <a href="#cours" class="btn">Voir les matières</a>
+            <a href="#reserver" class="btn btn-glam" data-i18n="hero_cta_book">Réserver un premier cours</a>
+            <a href="#cours" class="btn" data-i18n="hero_cta_subjects">Voir les matières</a>
           </div>
 
           <div class="stat-row">
-            <div class="stat"><div class="num">20 €</div><div class="label">par heure</div></div>
-            <div class="stat"><div class="num">Collège → Licence</div><div class="label">niveaux couverts</div></div>
-            <div class="stat"><div class="num">100 %</div><div class="label">Toulouse ou Visio</div></div>
+            <div class="stat"><div class="num" data-i18n="stat_price">20 €</div><div class="label" data-i18n="stat_price_label">par heure</div></div>
+            <div class="stat"><div class="num" data-i18n="stat_levels">Collège → Licence</div><div class="label" data-i18n="stat_levels_label">niveaux couverts</div></div>
+            <div class="stat"><div class="num">100 %</div><div class="label" data-i18n="stat_mode_label">Toulouse ou Visio</div></div>
           </div>
         </div>
 
@@ -703,7 +839,7 @@
         <div class="engagements-dynamic-wrap">
           <div class="engagements-bg-glow"></div>
           
-          <h3 class="eng-title">Nos engagements</h3>
+          <h3 class="eng-title" data-i18n="eng_title">Nos engagements</h3>
 
           <div class="eng-cards-container">
             <div class="eng-card-ultra">
@@ -712,8 +848,8 @@
                 <svg viewBox="0 0 24 24"><path d="M13 2L3 14h7v8l10-12h-7z"/></svg>
               </div>
               <div class="eng-text-box">
-                <h4>Réponse sous 1h</h4>
-                <p>Prise en charge ultra-rapide</p>
+                <h4 data-i18n="eng_1_title">Réponse sous 1h</h4>
+                <p data-i18n="eng_1_desc">Prise en charge ultra-rapide</p>
               </div>
             </div>
 
@@ -723,8 +859,8 @@
                 <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm0-14c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z"/></svg>
               </div>
               <div class="eng-text-box">
-                <h4>Échange offert</h4>
-                <p>Bilan préalable personnalisé</p>
+                <h4 data-i18n="eng_2_title">Échange offert</h4>
+                <p data-i18n="eng_2_desc">Bilan préalable personnalisé</p>
               </div>
             </div>
 
@@ -734,8 +870,8 @@
                 <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
               </div>
               <div class="eng-text-box">
-                <h4>Flexibilité totale</h4>
-                <p>À la séance ou accompagnement continu</p>
+                <h4 data-i18n="eng_3_title">Flexibilité totale</h4>
+                <p data-i18n="eng_3_desc">À la séance ou accompagnement continu</p>
               </div>
             </div>
           </div>
@@ -751,7 +887,7 @@
       <div class="wrap">
 
         <div class="section-head">
-          <h2><span class="gradient-text title-underline">Plusieurs matières, une seule logique : comprendre avant d'appliquer</span></h2>
+          <h2><span class="gradient-text title-underline" data-i18n="subjects_heading">Plusieurs matières, une seule logique : comprendre avant d'appliquer</span></h2>
         </div>
 
         <div class="cards3">
@@ -759,13 +895,13 @@
           <article class="card">
             <div>
               <div class="icon" aria-hidden="true">∑</div>
-              <h3>Mathématiques</h3>
-              <p>Maîtrisez votre cours, automatisez vos méthodes de calcul et gagnez en confiance. Des séances personnalisées pour progresser rapidement à Toulouse ou en visioconférence.</p>
+              <h3 data-i18n="sub_math_title">Mathématiques</h3>
+              <p data-i18n="sub_math_desc">Maîtrisez votre cours, automatisez vos méthodes de calcul et gagnez en confiance. Des séances personnalisées pour progresser rapidement à Toulouse ou en visioconférence.</p>
             </div>
-            <div class="level-badge-front">🎓 Brevet • Seconde → Licence</div>
+            <div class="level-badge-front" data-i18n="badge_brevet_licence">🎓 Brevet • Seconde → Licence</div>
             <div class="card-overlay">
-              <h4>Mathématiques</h4>
-              <h5>Progressez avec méthode</h5>
+              <h4 data-i18n="sub_math_title">Mathématiques</h4>
+              <h5 data-i18n="sub_math_sub">Progressez avec méthode</h5>
               <div class="level-pills-container">
                 <span class="level-pill">Brevet</span>
                 <span class="level-pill">Seconde</span>
@@ -775,7 +911,7 @@
                 <span class="level-pill">Prépa</span>
                 <span class="level-pill">Licence</span>
               </div>
-              <a href="#reserver" class="btn-reserve-matiere">Réserver une séance</a>
+              <a href="#reserver" class="btn-reserve-matiere" data-i18n="btn_book_session">Réserver une séance</a>
             </div>
           </article>
           
@@ -783,13 +919,13 @@
           <article class="card">
             <div>
               <div class="icon" aria-hidden="true">⚛</div>
-              <h3>Physique-Chimie</h3>
-              <p>Transformez les notions difficiles en méthodes simples et efficaces. Cours sur-mesure, exercices ciblés et préparation aux contrôles et examens.</p>
+              <h3 data-i18n="sub_phys_title">Physique-Chimie</h3>
+              <p data-i18n="sub_phys_desc">Transformez les notions difficiles en méthodes simples et efficaces. Cours sur-mesure, exercices ciblés et préparation aux contrôles et examens.</p>
             </div>
-            <div class="level-badge-front">🎓 Brevet • Seconde → Licence</div>
+            <div class="level-badge-front" data-i18n="badge_brevet_licence">🎓 Brevet • Seconde → Licence</div>
             <div class="card-overlay">
-              <h4>Physique-Chimie</h4>
-              <h5>Comprenez, raisonnez et réussissez</h5>
+              <h4 data-i18n="sub_phys_title">Physique-Chimie</h4>
+              <h5 data-i18n="sub_phys_sub">Comprenez, raisonnez et réussissez</h5>
               <div class="level-pills-container">
                 <span class="level-pill">Brevet</span>
                 <span class="level-pill">Seconde</span>
@@ -799,7 +935,7 @@
                 <span class="level-pill">Prépa</span>
                 <span class="level-pill">Licence</span>
               </div>
-              <a href="#reserver" class="btn-reserve-matiere">Réserver une séance</a>
+              <a href="#reserver" class="btn-reserve-matiere" data-i18n="btn_book_session">Réserver une séance</a>
             </div>
           </article>
           
@@ -807,13 +943,13 @@
           <article class="card">
             <div>
               <div class="icon" aria-hidden="true">⚙</div>
-              <h3>Systèmes d'Information et Numériques - SIN</h3>
-              <p>Programmation, réseaux, microcontrôleurs et systèmes numériques. Un accompagnement personnalisé pour réussir vos projets, devoirs et examens.</p>
+              <h3 data-i18n="sub_sin_title">Systèmes d'Information et Numériques - SIN</h3>
+              <p data-i18n="sub_sin_desc">Programmation, réseaux, microcontrôleurs et systèmes numériques. Un accompagnement personnalisé pour réussir vos projets, devoirs et examens.</p>
             </div>
-            <div class="level-badge-front">💻 Seconde → Licence</div>
+            <div class="level-badge-front" data-i18n="badge_seconde_licence_pc">💻 Seconde → Licence</div>
             <div class="card-overlay">
-              <h4>Systèmes Numériques (SIN)</h4>
-              <h5>Progressez en informatique</h5>
+              <h4 data-i18n="sub_sin_short">Systèmes Numériques (SIN)</h4>
+              <h5 data-i18n="sub_sin_sub">Progressez en informatique</h5>
               <div class="level-pills-container">
                 <span class="level-pill">Seconde</span>
                 <span class="level-pill">Première</span>
@@ -822,7 +958,7 @@
                 <span class="level-pill">Prépa</span>
                 <span class="level-pill">Licence</span>
               </div>
-              <a href="#reserver" class="btn-reserve-matiere">Réserver une séance</a>
+              <a href="#reserver" class="btn-reserve-matiere" data-i18n="btn_book_session">Réserver une séance</a>
             </div>
           </article>
           
@@ -830,13 +966,13 @@
           <article class="card">
             <div>
               <div class="icon" aria-hidden="true">📐</div>
-              <h3>Ingénierie & Développement Durable - I2D</h3>
-              <p>Analysez, modélisez et concevez des systèmes techniques en intégrant les enjeux durables. Des explications claires et des méthodes adaptées.</p>
+              <h3 data-i18n="sub_i2d_title">Ingénierie & Développement Durable - I2D</h3>
+              <p data-i18n="sub_i2d_desc">Analysez, modélisez et concevez des systèmes techniques en intégrant les enjeux durables. Des explications claires et des méthodes adaptées.</p>
             </div>
-            <div class="level-badge-front">🌱 Seconde → Licence</div>
+            <div class="level-badge-front" data-i18n="badge_seconde_licence_eco">🌱 Seconde → Licence</div>
             <div class="card-overlay">
-              <h4>Ingénierie & I2D</h4>
-              <h5>Concevez des solutions durables</h5>
+              <h4 data-i18n="sub_i2d_short">Ingénierie & I2D</h4>
+              <h5 data-i18n="sub_i2d_sub">Concevez des solutions durables</h5>
               <div class="level-pills-container">
                 <span class="level-pill">Seconde</span>
                 <span class="level-pill">Première</span>
@@ -845,7 +981,7 @@
                 <span class="level-pill">Prépa</span>
                 <span class="level-pill">Licence</span>
               </div>
-              <a href="#reserver" class="btn-reserve-matiere">Réserver une séance</a>
+              <a href="#reserver" class="btn-reserve-matiere" data-i18n="btn_book_session">Réserver une séance</a>
             </div>
           </article>
           
@@ -853,13 +989,13 @@
           <article class="card">
             <div>
               <div class="icon" aria-hidden="true">💻</div>
-              <h3>Numérique & Sciences Informatiques - NSI</h3>
-              <p>Python, algorithmique, structures de données, bases de données… Progressez grâce à des explications claires et des exercices pratiques.</p>
+              <h3 data-i18n="sub_nsi_title">Numérique & Sciences Informatiques - NSI</h3>
+              <p data-i18n="sub_nsi_desc">Python, algorithmique, structures de données, bases de données… Progressez grâce à des explications claires et des exercices pratiques.</p>
             </div>
-            <div class="level-badge-front">🐍 Seconde → Licence</div>
+            <div class="level-badge-front" data-i18n="badge_seconde_licence_py">🐍 Seconde → Licence</div>
             <div class="card-overlay">
-              <h4>Informatique & NSI</h4>
-              <h5>Apprenez à programmer</h5>
+              <h4 data-i18n="sub_nsi_short">Informatique & NSI</h4>
+              <h5 data-i18n="sub_nsi_sub">Apprenez à programmer</h5>
               <div class="level-pills-container">
                 <span class="level-pill">Seconde</span>
                 <span class="level-pill">Première</span>
@@ -868,7 +1004,7 @@
                 <span class="level-pill">Prépa</span>
                 <span class="level-pill">Licence</span>
               </div>
-              <a href="#reserver" class="btn-reserve-matiere">Réserver une séance</a>
+              <a href="#reserver" class="btn-reserve-matiere" data-i18n="btn_book_session">Réserver une séance</a>
             </div>
           </article>
           
@@ -876,13 +1012,13 @@
           <article class="card">
             <div>
               <div class="icon" aria-hidden="true">⌁</div>
-              <h3>Sciences de l'Ingénieur - SI</h3>
-              <p>Analyse mécanique, électronique, systèmes embarqués et modélisation : un accompagnement personnalisé pour réussir vos devoirs et concours.</p>
+              <h3 data-i18n="sub_si_title">Sciences de l'Ingénieur - SI</h3>
+              <p data-i18n="sub_si_desc">Analyse mécanique, électronique, systèmes embarqués et modélisation : un accompagnement personnalisé pour réussir vos devoirs et concours.</p>
             </div>
-            <div class="level-badge-front">⚙ Lycée → Prépa / Licence</div>
+            <div class="level-badge-front" data-i18n="badge_lycee_prepa">⚙ Lycée → Prépa / Licence</div>
             <div class="card-overlay">
-              <h4>Sciences de l'Ingénieur</h4>
-              <h5>Développez votre raisonnement</h5>
+              <h4 data-i18n="sub_si_short">Sciences de l'Ingénieur</h4>
+              <h5 data-i18n="sub_si_sub">Développez votre raisonnement</h5>
               <div class="level-pills-container">
                 <span class="level-pill">Seconde</span>
                 <span class="level-pill">Première</span>
@@ -891,7 +1027,7 @@
                 <span class="level-pill">Prépa</span>
                 <span class="level-pill">Licence</span>
               </div>
-              <a href="#reserver" class="btn-reserve-matiere">Réserver une séance</a>
+              <a href="#reserver" class="btn-reserve-matiere" data-i18n="btn_book_session">Réserver une séance</a>
             </div>
           </article>
         </div>
@@ -909,23 +1045,23 @@
         </div>
           
         <div class="about-copy">
-          <h2><span class="gradient-text title-underline">Un professeur particulier avec la rigueur d'un ingénieur</span></h2>
+          <h2><span class="gradient-text title-underline" data-i18n="about_heading">Un professeur particulier avec la rigueur d'un ingénieur</span></h2>
           
-          <p style="margin-top: 22px;">
+          <p style="margin-top: 22px;" data-i18n-html="about_p1">
           <strong>Said</strong>, <strong>professeur particulier à Toulouse</strong> et <strong>ingénieur logiciel de formation</strong>. Je mets la rigueur, la logique et l'esprit d'analyse développés dans l'ingénierie au service de la réussite de mes élèves, grâce à une méthode claire, structurée et adaptée au rythme de chacun.
           </p>
           
-          <p>
+          <p data-i18n-html="about_p2">
             J'accompagne des étudiants <strong>en présentiel à Toulouse</strong> et <strong>partout en France en visioconférence</strong>, <strong>du collège à la licence (Bac+3)</strong> en <strong>mathématiques, physique, sciences de l'ingénieur, SIN, NSI et I2D</strong>. Mon rôle est de rendre les sciences concrètes et accessibles, d'enseigner une véritable méthode de travail pas à pas et de redonner confiance. Qu'il s'agisse de combler des lacunes, de préparer des examens (Brevet, Bac, BTS) ou de viser l'excellence, chaque suivi est entièrement personnalisé.
           </p>  
           <div class="tag-row">
-            <span class="tag">Présentiel à Toulouse</span>
-            <span class="tag">En ligne / Visioconférence</span>
-            <span class="tag">Du Collège à la Licence</span>
-            <span class="tag">Méthode structurée</span>
+            <span class="tag" data-i18n="tag_toulouse">Présentiel à Toulouse</span>
+            <span class="tag" data-i18n="tag_online">En ligne / Visioconférence</span>
+            <span class="tag" data-i18n="tag_levels">Du Collège à la Licence</span>
+            <span class="tag" data-i18n="tag_method">Méthode structurée</span>
           </div>
           
-          <a href="#contact" class="btn btn-solid">Discuter de vos besoins</a>
+          <a href="#contact" class="btn btn-solid" data-i18n="about_cta">Discuter de vos besoins</a>
         </div>
       </div>
     </section>
@@ -936,7 +1072,7 @@
     <section id="reserver">
       <div class="wrap">
         <div class="section-head">
-          <h2><span class="gradient-text title-underline">Réserver un rendez-vous</span></h2>
+          <h2><span class="gradient-text title-underline" data-i18n="booking_heading">Réserver un rendez-vous</span></h2>
         </div>
         <!-- Cal inline embed code begins -->
         <div style="width:100%;height:100%;overflow:scroll" id="my-cal-inline-cours-live"></div>
@@ -955,7 +1091,6 @@
           Cal.ns["cours-live"]("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
           </script>
           <!-- Cal inline embed code ends -->
-        </div>
       </div>
     </section>
 
@@ -965,8 +1100,8 @@
     <section id="avis">
       <div class="wrap">
         <div class="section-head">
-          <div class="eyebrow">Avis vérifiés Google Maps</div>
-          <h2><span class="gradient-text title-underline">Ce que disent les élèves et les parents</span></h2>
+          <div class="eyebrow" data-i18n="reviews_eyebrow">Avis vérifiés Google Maps</div>
+          <h2><span class="gradient-text title-underline" data-i18n="reviews_heading">Ce que disent les élèves et les parents</span></h2>
         </div>
 
         <!-- Widget Elfsight dynamique -->
@@ -982,7 +1117,7 @@
       <div class="wrap contact-container-centered">
         
         <div class="contact-header">
-          <h2>Une question ? <span>Écrivez-nous</span></h2>
+          <h2 data-i18n-html="contact_heading">Une question ? <span>Écrivez-nous</span></h2>
         </div>
 
         <form class="contact-form" id="contactForm" action="https://formsubmit.co/happy.cours.2026@gmail.com" method="POST">
@@ -991,37 +1126,37 @@
           
           <div class="form-row">
             <div class="form-group">
-              <label for="nom">Nom</label>
-              <input type="text" id="nom" name="nom" placeholder="Votre nom" required>
+              <label for="nom" data-i18n="form_lastname">Nom</label>
+              <input type="text" id="nom" name="nom" placeholder="Votre nom" data-i18n-placeholder="ph_lastname" required>
             </div>
             <div class="form-group">
-              <label for="prenom">Prénom</label>
-              <input type="text" id="prenom" name="prenom" placeholder="Votre prénom" required>
+              <label for="prenom" data-i18n="form_firstname">Prénom</label>
+              <input type="text" id="prenom" name="prenom" placeholder="Votre prénom" data-i18n-placeholder="ph_firstname" required>
             </div>
           </div>
 
           <div class="form-row">
             <div class="form-group">
-              <label for="email">Adresse e-mail</label>
-              <input type="email" id="email" name="email" placeholder="votre@email.com" required>
+              <label for="email" data-i18n="form_email">Adresse e-mail</label>
+              <input type="email" id="email" name="email" placeholder="votre@email.com" data-i18n-placeholder="ph_email" required>
             </div>
             <div class="form-group">
-              <label for="telephone">Numéro de téléphone</label>
-              <input type="tel" id="telephone" name="telephone" placeholder="06 00 00 00 00">
+              <label for="telephone" data-i18n="form_phone">Numéro de téléphone</label>
+              <input type="tel" id="telephone" name="telephone" placeholder="06 00 00 00 00" data-i18n-placeholder="ph_phone">
             </div>
           </div>
 
           <div class="form-group">
-            <label for="objet">Objet</label>
-            <input type="text" id="objet" name="_subject" placeholder="Ex: Demande de cours de Maths" required>
+            <label for="objet" data-i18n="form_subject">Objet</label>
+            <input type="text" id="objet" name="_subject" placeholder="Ex: Demande de cours de Maths" data-i18n-placeholder="ph_subject" required>
           </div>
 
           <div class="form-group">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="5" placeholder="Précisez la matière, la classe de l'élève et vos objectifs..." required></textarea>
+            <label for="message" data-i18n="form_message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Précisez la matière, la classe de l'élève et vos objectifs..." data-i18n-placeholder="ph_message" required></textarea>
           </div>
 
-          <button type="submit" class="btn btn-glam btn-submit">Envoyer le message</button>
+          <button type="submit" class="btn btn-glam btn-submit" data-i18n="form_submit">Envoyer le message</button>
         </form>
 
       </div>
@@ -1035,11 +1170,11 @@
       <div class="footer-grid-4">
         <div>
           <div class="footer-brand-title">Cours Live</div>
-          <div class="footer-brand-sub">Réfléchir, Comprendre, Réussir.</div>
+          <div class="footer-brand-sub" data-i18n="footer_slogan">Réfléchir, Comprendre, Réussir.</div>
         </div>
 
         <div>
-          <div class="footer-col-title">CONTACT</div>
+          <div class="footer-col-title" data-i18n="footer_contact_title">CONTACT</div>
           <ul class="footer-links">
             <li style="margin-bottom: 8px;"><a href="tel:+33759047764">+33 7 59 04 77 64</a></li>
             <li><a href="mailto:information@courslive.com">information@courslive.com</a></li>
@@ -1047,16 +1182,16 @@
         </div>
 
         <div>
-          <div class="footer-col-title">INFORMATIONS</div>
+          <div class="footer-col-title" data-i18n="footer_info_title">INFORMATIONS</div>
           <ul class="footer-links">
-            <li><a href="mentions-legales.html">Mentions légales</a></li>
-            <li><a href="politique-confidentialite.html">Politique de confidentialité</a></li>
-            <li><a href="#" id="openCookieBanner">Gérer les cookies</a></li>
+            <li><a href="mentions-legales.html" data-i18n="footer_legal">Mentions légales</a></li>
+            <li><a href="politique-confidentialite.html" data-i18n="footer_privacy">Politique de confidentialité</a></li>
+            <li><a href="#" id="openCookieBanner" data-i18n="footer_cookies">Gérer les cookies</a></li>
           </ul>
         </div>
 
         <div>
-          <div class="footer-col-title">SUIVEZ-NOUS</div>
+          <div class="footer-col-title" data-i18n="footer_follow">SUIVEZ-NOUS</div>
           <div class="social-circle-list">
             <a href="https://www.facebook.com/CoursliveFr/" class="social-circle" aria-label="Facebook">
               <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
@@ -1076,7 +1211,7 @@
 
       <div class="footer-bottom-bar">
         <div>© 2026 Cours Live</div>
-        <div>Tous droits réservés</div>
+        <div data-i18n="footer_rights">Tous droits réservés</div>
       </div>
     </div>
   </footer>
@@ -1092,26 +1227,567 @@
   <!-- BOUTON FLOTTANT LAISSER UN AVIS -->
   <a href="avis.html" id="floatingReviewBtn" class="whatsapp-exact-pill review-violet-pill" target="_blank" rel="noopener" aria-label="Laisser un avis">
     <span style="font-size: 1.1em; line-height: 1;">★</span>
-    <span>Laissez un avis</span>
+    <span data-i18n="floating_review">Laissez un avis</span>
   </a>
 
   <!-- BANNIÈRE DE COOKIES -->
   <div class="cookie-banner" id="cookieBanner">
-    <p>Nous utilisons des cookies pour améliorer votre expérience et mesurer l'audience de notre site.</p>
+    <p data-i18n="cookie_text">Nous utilisons des cookies pour améliorer votre expérience et mesurer l'audience de notre site.</p>
     <div class="cookie-btns">
-      <button class="cookie-btn cookie-accept" id="acceptCookies">Accepter</button>
-      <button class="cookie-btn cookie-refuse" id="refuseCookies">Refuser</button>
+      <button class="cookie-btn cookie-accept" id="acceptCookies" data-i18n="cookie_accept">Accepter</button>
+      <button class="cookie-btn cookie-refuse" id="refuseCookies" data-i18n="cookie_refuse">Refuser</button>
     </div>
   </div>
 
   <!-- POP-UP CONFIRMATION MESSAGE ENVOYÉ -->
   <div class="form-popup" id="messagePopup">
-    <p><strong>Message envoyé !</strong><br>Merci de nous avoir contactés, nous vous répondrons sous 1h.</p>
+    <p data-i18n-html="popup_sent"><strong>Message envoyé !</strong><br>Merci de nous avoir contactés, nous vous répondrons sous 1h.</p>
   </div>
 
   <!-- SCRIPTS JAVASCRIPT -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+
+      // 0. SYSTÈME DE TRADUCTION AUTOMATIQUE (OS + OPTION DARIJA MAROCAINE + VILLES DYNAMIQUES)
+      const CITY_TRANSLATIONS = {
+        'toulouse': { fr: 'Toulouse', en: 'Toulouse', es: 'Toulouse', ary: 'تولوز' },
+        'paris': { fr: 'Paris', en: 'Paris', es: 'París', ary: 'باريس' },
+        'lyon': { fr: 'Lyon', en: 'Lyon', es: 'Lyon', ary: 'ليون' },
+        'marseille': { fr: 'Marseille', en: 'Marseille', es: 'Marsella', ary: 'مارسيليا' },
+        'bordeaux': { fr: 'Bordeaux', en: 'Bordeaux', es: 'Burdeos', ary: 'بوردو' },
+        'nice': { fr: 'Nice', en: 'Nice', es: 'Niza', ary: 'نيس' },
+        'nantes': { fr: 'Nantes', en: 'Nantes', es: 'Nantes', ary: 'نانت' },
+        'strasbourg': { fr: 'Strasbourg', en: 'Strasbourg', es: 'Estrasburgo', ary: 'ستراسبورغ' },
+        'montpellier': { fr: 'Montpellier', en: 'Montpellier', es: 'Montpellier', ary: 'مونبلييه' },
+        'rennes': { fr: 'Rennes', en: 'Rennes', es: 'Rennes', ary: 'رين' },
+        'lille': { fr: 'Lille', en: 'Lille', es: 'Lille', ary: 'ليل' },
+        'casablanca': { fr: 'Casablanca', en: 'Casablanca', es: 'Casablanca', ary: 'الدار البيضاء' },
+        'rabat': { fr: 'Rabat', en: 'Rabat', es: 'Rabat', ary: 'الرباط' },
+        'marrakech': { fr: 'Marrakech', en: 'Marrakech', es: 'Marrakech', ary: 'مراكش' },
+        'fes': { fr: 'Fès', en: 'Fez', es: 'Fez', ary: 'فاس' },
+        'fès': { fr: 'Fès', en: 'Fez', es: 'Fez', ary: 'فاس' },
+        'tanger': { fr: 'Tanger', en: 'Tangier', es: 'Tánger', ary: 'طنجة' },
+        'agadir': { fr: 'Agadir', en: 'Agadir', es: 'Agadir', ary: 'أكادير' },
+        'meknes': { fr: 'Meknès', en: 'Meknes', es: 'Mequinez', ary: 'مكناس' },
+        'meknès': { fr: 'Meknès', en: 'Meknes', es: 'Mequinez', ary: 'مكناس' },
+        'oujda': { fr: 'Oujda', en: 'Oujda', es: 'Uchda', ary: 'وجدة' }
+      };
+
+      function getLocalizedCityName(rawCity, lang) {
+        if (!rawCity || !rawCity.trim()) {
+          return lang === 'ary' ? 'تولوز' : 'Toulouse';
+        }
+        const trimmed = rawCity.trim();
+        const normalized = trimmed.toLowerCase();
+        if (CITY_TRANSLATIONS[normalized] && CITY_TRANSLATIONS[normalized][lang]) {
+          return CITY_TRANSLATIONS[normalized][lang];
+        }
+        return trimmed;
+      }
+
+      function detectCityName(lang) {
+        const urlParams = new URLSearchParams(window.location.search);
+        const paramCity = urlParams.get('city');
+        if (paramCity && paramCity.trim()) {
+          const cleanCity = decodeURIComponent(paramCity.trim());
+          localStorage.setItem('courslive_city', cleanCity);
+          return getLocalizedCityName(cleanCity, lang);
+        }
+
+        const savedCity = localStorage.getItem('courslive_city');
+        if (savedCity && savedCity.trim()) {
+          return getLocalizedCityName(savedCity.trim(), lang);
+        }
+
+        try {
+          const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+          if (tz.includes('Casablanca') || tz.includes('El_Aaiun')) {
+            return getLocalizedCityName('Casablanca', lang);
+          }
+          if (tz.includes('Europe/')) {
+            const parts = tz.split('/');
+            const tzCity = parts[parts.length - 1].replace(/_/g, ' ');
+            if (CITY_TRANSLATIONS[tzCity.toLowerCase()]) {
+              return getLocalizedCityName(tzCity, lang);
+            }
+          }
+        } catch (e) {}
+
+        return getLocalizedCityName('Toulouse', lang);
+      }
+
+      function buildDynamicPageTitle(lang, city) {
+        const templates = {
+          ary: `دروس خصوصية فـ الماط، الفيزيك، لانفورماتيك وعلوم المهندس | عن بعد وفـ ${city} | Cours Live`,
+          fr: `Cours Particuliers Maths, Physique, NSI & SI | ${city} & En Ligne | Cours Live`,
+          en: `Private Tutoring Maths, Physics, CS & Engineering | ${city} & Online | Cours Live`,
+          es: `Clases Particulares Matemáticas, Física, NSI e Ingeniería | ${city} y Online | Cours Live`
+        };
+        return templates[lang] || templates.fr;
+      }
+
+      const TRANSLATIONS = {
+        fr: {
+          dir: 'ltr',
+          nav_courses: 'Cours particuliers',
+          nav_find_tutor: 'Trouver un professeur',
+          nav_videos: 'Tutos vidéo',
+          nav_reviews: 'Avis',
+          nav_contact: 'Contact',
+          nav_book: 'Réserver',
+          hero_title: 'Progresser avec <span class="accent">clarté, </span>et sans stress.',
+          hero_lede: "Soutien scolaire et cours particuliers en mathématiques, physique-chimie, NSI, STI2D et Sciences de l'Ingénieur en présentiel et à distance partout en France. Accompagnement sur-mesure par un professeur expérimenté.",
+          hero_cta_book: 'Réserver un premier cours',
+          hero_cta_subjects: 'Voir les matières',
+          stat_price: '20 €',
+          stat_price_label: 'par heure',
+          stat_levels: 'Collège → Licence',
+          stat_levels_label: 'niveaux couverts',
+          stat_mode_label: '{city} ou Visio',
+          eng_title: 'Nos engagements',
+          eng_1_title: 'Réponse sous 1h',
+          eng_1_desc: 'Prise en charge ultra-rapide',
+          eng_2_title: 'Échange offert',
+          eng_2_desc: 'Bilan préalable personnalisé',
+          eng_3_title: 'Flexibilité totale',
+          eng_3_desc: 'À la séance ou accompagnement continu',
+          subjects_heading: "Plusieurs matières, une seule logique : comprendre avant d'appliquer",
+          sub_math_title: 'Mathématiques',
+          sub_math_desc: 'Maîtrisez votre cours, automatisez vos méthodes de calcul et gagnez en confiance. Des séances personnalisées pour progresser rapidement à {city} ou en visioconférence.',
+          sub_math_sub: 'Progressez avec méthode',
+          sub_phys_title: 'Physique-Chimie',
+          sub_phys_desc: 'Transformez les notions difficiles en méthodes simples et efficaces. Cours sur-mesure, exercices ciblés et préparation aux contrôles et examens.',
+          sub_phys_sub: 'Comprenez, raisonnez et réussissez',
+          sub_sin_title: "Systèmes d'Information et Numériques - SIN",
+          sub_sin_short: 'Systèmes Numériques (SIN)',
+          sub_sin_desc: 'Programmation, réseaux, microcontrôleurs et systèmes numériques. Un accompagnement personnalisé pour réussir vos projets, devoirs et examens.',
+          sub_sin_sub: 'Progressez en informatique',
+          sub_i2d_title: 'Ingénierie & Développement Durable - I2D',
+          sub_i2d_short: 'Ingénierie & I2D',
+          sub_i2d_desc: 'Analysez, modélisez et concevez des systèmes techniques en intégrant les enjeux durables. Des explications claires et des méthodes adaptées.',
+          sub_i2d_sub: 'Concevez des solutions durables',
+          sub_nsi_title: 'Numérique & Sciences Informatiques - NSI',
+          sub_nsi_short: 'Informatique & NSI',
+          sub_nsi_desc: 'Python, algorithmique, structures de données, bases de données… Progressez grâce à des explications claires et des exercices pratiques.',
+          sub_nsi_sub: 'Apprenez à programmer',
+          sub_si_title: "Sciences de l'Ingénieur - SI",
+          sub_si_short: "Sciences de l'Ingénieur",
+          sub_si_desc: 'Analyse mécanique, électronique, systèmes embarqués et modélisation : un accompagnement personnalisé pour réussir vos devoirs et concours.',
+          sub_si_sub: 'Développez votre raisonnement',
+          badge_brevet_licence: '🎓 Brevet • Seconde → Licence',
+          badge_seconde_licence_pc: '💻 Seconde → Licence',
+          badge_seconde_licence_eco: '🌱 Seconde → Licence',
+          badge_seconde_licence_py: '🐍 Seconde → Licence',
+          badge_lycee_prepa: '⚙ Lycée → Prépa / Licence',
+          btn_book_session: 'Réserver une séance',
+          about_heading: "Un professeur particulier avec la rigueur d'un ingénieur",
+          about_p1: "<strong>Said</strong>, <strong>professeur particulier à {city}</strong> et <strong>ingénieur logiciel de formation</strong>. Je mets la rigueur, la logique et l'esprit d'analyse développés dans l'ingénierie au service de la réussite de mes élèves, grâce à une méthode claire, structurée et adaptée au rythme de chacun.",
+          about_p2: "J'accompagne des étudiants <strong>en présentiel à {city}</strong> et <strong>partout en France en visioconférence</strong>, <strong>du collège à la licence (Bac+3)</strong> en <strong>mathématiques, physique, sciences de l'ingénieur, SIN, NSI et I2D</strong>. Mon rôle est de rendre les sciences concrètes et accessibles, d'enseigner une véritable méthode de travail pas à pas et de redonner confiance. Qu'il s'agisse de combler des lacunes, de préparer des examens (Brevet, Bac, BTS) ou de viser l'excellence, chaque suivi est entièrement personnalisé.",
+          tag_toulouse: 'Présentiel à {city}',
+          tag_online: 'En ligne / Visioconférence',
+          tag_levels: 'Du Collège à la Licence',
+          tag_method: 'Méthode structurée',
+          about_cta: 'Discuter de vos besoins',
+          booking_heading: 'Réserver un rendez-vous',
+          reviews_eyebrow: 'Avis vérifiés Google Maps',
+          reviews_heading: 'Ce que disent les élèves et les parents',
+          contact_heading: 'Une question ? <span>Écrivez-nous</span>',
+          form_lastname: 'Nom',
+          form_firstname: 'Prénom',
+          form_email: 'Adresse e-mail',
+          form_phone: 'Numéro de téléphone',
+          form_subject: 'Objet',
+          form_message: 'Message',
+          ph_lastname: 'Votre nom',
+          ph_firstname: 'Votre prénom',
+          ph_email: 'votre@email.com',
+          ph_phone: '06 00 00 00 00',
+          ph_subject: 'Ex: Demande de cours de Maths',
+          ph_message: "Précisez la matière, la classe de l'élève et vos objectifs...",
+          form_submit: 'Envoyer le message',
+          footer_slogan: 'Réfléchir, Comprendre, Réussir.',
+          footer_contact_title: 'CONTACT',
+          footer_info_title: 'INFORMATIONS',
+          footer_legal: 'Mentions légales',
+          footer_privacy: 'Politique de confidentialité',
+          footer_cookies: 'Gérer les cookies',
+          footer_follow: 'SUIVEZ-NOUS',
+          footer_rights: 'Tous droits réservés',
+          floating_review: 'Laissez un avis',
+          cookie_text: "Nous utilisons des cookies pour améliorer votre expérience et mesurer l'audience de notre site.",
+          cookie_accept: 'Accepter',
+          cookie_refuse: 'Refuser',
+          popup_sent: '<strong>Message envoyé !</strong><br>Merci de nous avoir contactés, nous vous répondrons sous 1h.'
+        },
+        en: {
+          dir: 'ltr',
+          nav_courses: 'Private Tutoring',
+          nav_find_tutor: 'Find a Tutor',
+          nav_videos: 'Video Tutorials',
+          nav_reviews: 'Reviews',
+          nav_contact: 'Contact',
+          nav_book: 'Book Now',
+          hero_title: 'Make progress with <span class="accent">clarity, </span>and zero stress.',
+          hero_lede: 'Private tutoring and academic support in Mathematics, Physics-Chemistry, Computer Science (NSI), STI2D and Engineering Sciences in person in {city} or online. Tailored guidance by an experienced engineer and teacher.',
+          hero_cta_book: 'Book a first lesson',
+          hero_cta_subjects: 'Explore subjects',
+          stat_price: '€20',
+          stat_price_label: 'per hour',
+          stat_levels: 'Middle School → BSc',
+          stat_levels_label: 'all levels covered',
+          stat_mode_label: '{city} or Online',
+          eng_title: 'Our commitments',
+          eng_1_title: 'Reply within 1h',
+          eng_1_desc: 'Fast, responsive support',
+          eng_2_title: 'Free initial call',
+          eng_2_desc: 'Personalized assessment',
+          eng_3_title: 'Total flexibility',
+          eng_3_desc: 'Single sessions or ongoing coaching',
+          subjects_heading: 'Multiple subjects, one core rule: understand before applying',
+          sub_math_title: 'Mathematics',
+          sub_math_desc: 'Master your syllabus, streamline calculation methods and build lasting confidence. Personalized sessions in {city} or via video call.',
+          sub_math_sub: 'Progress with structure',
+          sub_phys_title: 'Physics & Chemistry',
+          sub_phys_desc: 'Turn complex concepts into clear, actionable methods. Custom lessons, targeted exercises and exam preparation.',
+          sub_phys_sub: 'Understand, reason and succeed',
+          sub_sin_title: 'Information & Digital Systems - SIN',
+          sub_sin_short: 'Digital Systems (SIN)',
+          sub_sin_desc: 'Programming, networking, microcontrollers and digital systems. Tailored support for projects, homework and exams.',
+          sub_sin_sub: 'Level up in computing',
+          sub_i2d_title: 'Engineering & Sustainable Development - I2D',
+          sub_i2d_short: 'Engineering & I2D',
+          sub_i2d_desc: 'Analyze, model and design technical systems with sustainability in mind. Clear explanations and structured methods.',
+          sub_i2d_sub: 'Design sustainable solutions',
+          sub_nsi_title: 'Digital & Computer Sciences - NSI',
+          sub_nsi_short: 'Computer Science & NSI',
+          sub_nsi_desc: 'Python, algorithms, data structures, databases… Improve through clear explanations and hands-on coding exercises.',
+          sub_nsi_sub: 'Learn how to code',
+          sub_si_title: 'Engineering Sciences - SI',
+          sub_si_short: 'Engineering Sciences',
+          sub_si_desc: 'Mechanics, electronics, embedded systems and system modeling: customized coaching to excel in tests and competitive exams.',
+          sub_si_sub: 'Sharpen your engineering mindset',
+          badge_brevet_licence: '🎓 Middle School • High School → BSc',
+          badge_seconde_licence_pc: '💻 High School → BSc',
+          badge_seconde_licence_eco: '🌱 High School → BSc',
+          badge_seconde_licence_py: '🐍 High School → BSc',
+          badge_lycee_prepa: '⚙ High School → Prep / BSc',
+          btn_book_session: 'Book a session',
+          about_heading: 'A private tutor with the rigor of an engineer',
+          about_p1: '<strong>Said</strong>, <strong>private tutor in {city}</strong> and <strong>qualified software engineer</strong>. I bring the rigor, logic and analytical mindset of engineering to help students succeed through a clear, structured method adapted to each pace.',
+          about_p2: 'I coach students <strong>in person in {city}</strong> and <strong>online everywhere</strong>, <strong>from middle school to Bachelor’s level (Bac+3)</strong> in <strong>Mathematics, Physics, Engineering Sciences, SIN, NSI and I2D</strong>. My goal is to make science concrete and accessible, teach step-by-step study habits, and rebuild confidence.',
+          tag_toulouse: 'In-person in {city}',
+          tag_online: 'Online / Video lessons',
+          tag_levels: 'Middle School to BSc',
+          tag_method: 'Structured method',
+          about_cta: 'Discuss your needs',
+          booking_heading: 'Book an appointment',
+          reviews_eyebrow: 'Verified Google Maps Reviews',
+          reviews_heading: 'What students and parents say',
+          contact_heading: 'Have a question? <span>Write to us</span>',
+          form_lastname: 'Last Name',
+          form_firstname: 'First Name',
+          form_email: 'Email address',
+          form_phone: 'Phone number',
+          form_subject: 'Subject',
+          form_message: 'Message',
+          ph_lastname: 'Your last name',
+          ph_firstname: 'Your first name',
+          ph_email: 'you@email.com',
+          ph_phone: '+33 6 00 00 00 00',
+          ph_subject: 'e.g. Maths tutoring request',
+          ph_message: 'Specify the subject, student grade level and goals...',
+          form_submit: 'Send message',
+          footer_slogan: 'Think, Understand, Succeed.',
+          footer_contact_title: 'CONTACT',
+          footer_info_title: 'INFORMATION',
+          footer_legal: 'Legal notice',
+          footer_privacy: 'Privacy policy',
+          footer_cookies: 'Manage cookies',
+          footer_follow: 'FOLLOW US',
+          footer_rights: 'All rights reserved',
+          floating_review: 'Leave a review',
+          cookie_text: 'We use cookies to improve your experience and analyze site traffic.',
+          cookie_accept: 'Accept',
+          cookie_refuse: 'Decline',
+          popup_sent: '<strong>Message sent!</strong><br>Thank you for reaching out, we will reply within 1 hour.'
+        },
+        es: {
+          dir: 'ltr',
+          nav_courses: 'Clases particulares',
+          nav_find_tutor: 'Buscar profesor',
+          nav_videos: 'Tutoriales en vídeo',
+          nav_reviews: 'Opiniones',
+          nav_contact: 'Contacto',
+          nav_book: 'Reservar',
+          hero_title: 'Progresa con <span class="accent">claridad, </span>y sin estrés.',
+          hero_lede: 'Apoyo escolar y clases particulares en Matemáticas, Física-Química, Informática (NSI), STI2D e Ingeniería presencialmente en {city} o en línea. Acompañamiento a medida por un ingeniero y profesor experimentado.',
+          hero_cta_book: 'Reservar una primera clase',
+          hero_cta_subjects: 'Ver asignaturas',
+          stat_price: '20 €',
+          stat_price_label: 'por hora',
+          stat_levels: 'Secundaria → Grado',
+          stat_levels_label: 'niveles cubiertos',
+          stat_mode_label: '{city} o Online',
+          eng_title: 'Nuestros compromisos',
+          eng_1_title: 'Respuesta en menos de 1h',
+          eng_1_desc: 'Atención rápida y directa',
+          eng_2_title: 'Primera charla gratis',
+          eng_2_desc: 'Diagnóstico previo personalizado',
+          eng_3_title: 'Flexibilidad total',
+          eng_3_desc: 'Clases sueltas o seguimiento continuo',
+          subjects_heading: 'Varias materias, una sola lógica: comprender antes de aplicar',
+          sub_math_title: 'Matemáticas',
+          sub_math_desc: 'Domina el temario, automatiza métodos de cálculo y gana confianza. Sesiones personalizadas en {city} o por videollamada.',
+          sub_math_sub: 'Progresa con método',
+          sub_phys_title: 'Física y Química',
+          sub_phys_desc: 'Convierte conceptos difíciles en métodos sencillos y eficaces. Clases a medida, ejercicios clave y preparación de exámenes.',
+          sub_phys_sub: 'Comprende, razona y aprueba',
+          sub_sin_title: 'Sistemas de Información y Digitales - SIN',
+          sub_sin_short: 'Sistemas Digitales (SIN)',
+          sub_sin_desc: 'Programación, redes, microcontroladores y sistemas digitales. Apoyo personalizado para tus proyectos y exámenes.',
+          sub_sin_sub: 'Avanza en informática',
+          sub_i2d_title: 'Ingeniería y Desarrollo Sostenible - I2D',
+          sub_i2d_short: 'Ingeniería e I2D',
+          sub_i2d_desc: 'Analiza, modela y diseña sistemas técnicos integrando criterios sostenibles. Explicaciones claras y métodos adaptados.',
+          sub_i2d_sub: 'Diseña soluciones sostenibles',
+          sub_nsi_title: 'Informática y Ciencias Digitales - NSI',
+          sub_nsi_short: 'Informática y NSI',
+          sub_nsi_desc: 'Python, algoritmia, estructuras de datos y bases de datos. Mejora con explicaciones claras y práctica real.',
+          sub_nsi_sub: 'Aprende a programar',
+          sub_si_title: 'Ciencias de la Ingeniería - SI',
+          sub_si_short: 'Ciencias de la Ingeniería',
+          sub_si_desc: 'Mecánica, electrónica, sistemas embebidos y modelización: acompañamiento personalizado para exámenes y pruebas.',
+          sub_si_sub: 'Desarrolla tu razonamiento',
+          badge_brevet_licence: '🎓 ESO • Bachillerato → Grado',
+          badge_seconde_licence_pc: '💻 Bachillerato → Grado',
+          badge_seconde_licence_eco: '🌱 Bachillerato → Grado',
+          badge_seconde_licence_py: '🐍 Bachillerato → Grado',
+          badge_lycee_prepa: '⚙ Bachillerato → Grado',
+          btn_book_session: 'Reservar una sesión',
+          about_heading: 'Un profesor particular con el rigor de un ingeniero',
+          about_p1: '<strong>Said</strong>, <strong>profesor particular en {city}</strong> e <strong>ingeniero de software de formación</strong>. Pongo el rigor, la lógica y la capacidad analítica de la ingeniería al servicio del éxito de mis alumnos con un método claro y estructurado.',
+          about_p2: 'Acompaño a estudiantes <strong>presencialmente en {city}</strong> y <strong>en línea por videollamada</strong>, <strong>desde secundaria hasta grado universitario</strong> en <strong>Matemáticas, Física, Ingeniería, SIN, NSI e I2D</strong>.',
+          tag_toulouse: 'Presencial en {city}',
+          tag_online: 'En línea / Videollamada',
+          tag_levels: 'De Secundaria a Grado',
+          tag_method: 'Método estructurado',
+          about_cta: 'Hablar de tus necesidades',
+          booking_heading: 'Reservar una cita',
+          reviews_eyebrow: 'Opiniones verificadas en Google Maps',
+          reviews_heading: 'Lo que dicen alumnos y familias',
+          contact_heading: '¿Tienes una duda? <span>Escríbenos</span>',
+          form_lastname: 'Apellidos',
+          form_firstname: 'Nombre',
+          form_email: 'Correo electrónico',
+          form_phone: 'Teléfono',
+          form_subject: 'Asunto',
+          form_message: 'Mensaje',
+          ph_lastname: 'Tus apellidos',
+          ph_firstname: 'Tu nombre',
+          ph_email: 'tu@email.com',
+          ph_phone: '600 00 00 00',
+          ph_subject: 'Ej: Clases de Matemáticas',
+          ph_message: 'Indica la asignatura, el curso del alumno y tus objetivos...',
+          form_submit: 'Enviar mensaje',
+          footer_slogan: 'Reflexionar, Comprender, Triunfar.',
+          footer_contact_title: 'CONTACTO',
+          footer_info_title: 'INFORMACIÓN',
+          footer_legal: 'Aviso legal',
+          footer_privacy: 'Política de privacidad',
+          footer_cookies: 'Gestionar cookies',
+          footer_follow: 'SÍGUENOS',
+          footer_rights: 'Todos los derechos reservados',
+          floating_review: 'Deja una opinión',
+          cookie_text: 'Utilizamos cookies para mejorar tu experiencia y medir la audiencia de nuestro sitio.',
+          cookie_accept: 'Aceptar',
+          cookie_refuse: 'Rechazar',
+          popup_sent: '<strong>¡Mensaje enviado!</strong><br>Gracias por contactarnos, te responderemos en menos de 1 hora.'
+        },
+        ary: {
+          dir: 'rtl',
+          nav_courses: 'الدروس الخصوصية',
+          nav_find_tutor: 'قلب على أستاذ',
+          nav_videos: 'فيديوهات الشرح',
+          nav_reviews: 'آراء التلاميذ',
+          nav_contact: 'تواصل معنا',
+          nav_book: 'حجز حصة',
+          hero_title: 'تقدم فـ قرايتك <span class="accent">بوضوح، </span>وبلا ستريس.',
+          hero_lede: 'دروس الدعم والتقوية فـ الرياضيات، الفيزياء والكيمياء، البرمجة (NSI) وعلوم المهندس عن بعد (أونلاين) وحضورياً فـ {city}. مواكبة خاصة مع أستاذ ومهندس خبير.',
+          hero_cta_book: 'حجز أول حصة دابا',
+          hero_cta_subjects: 'شوف المواد الدراسية',
+          stat_price: '20 €',
+          stat_price_label: 'للساعة',
+          stat_levels: 'الإعدادي ← الجامعة',
+          stat_levels_label: 'جميع المستويات',
+          stat_mode_label: '{city} أو أونلاين',
+          eng_title: 'الالتزامات ديالنا',
+          eng_1_title: 'جواب فـ أقل من ساعة',
+          eng_1_desc: 'تفاعل سريع ومباشر',
+          eng_2_title: 'تواصل أولي فابور',
+          eng_2_desc: 'تقييم شخصي لمستوى التلميذ',
+          eng_3_title: 'مرونة كاملة',
+          eng_3_desc: 'بالحصة أو متابعة مستمرة',
+          subjects_heading: 'مواد متعددة ومنطق واحد: تفهم مزيان قبل ما تطبق',
+          sub_math_title: 'الرياضيات (Maths)',
+          sub_math_desc: 'ضبط الدرس ديالك، تعلم طرق الحساب السريعة وزيد الثقة فـ راسك. حصص مخصصة باش تطور مستواك بسرعة فـ {city} أو عن بعد.',
+          sub_math_sub: 'تقدم بمنهجية واضحة',
+          sub_phys_title: 'الفيزياء والكيمياء (Physique-Chimie)',
+          sub_phys_desc: 'حوّل الدروس الصعيبة لطرق بسيطة وساهلة. شرح مبسط، تمارين مركزة واستعداد مزيان للفروض والامتحانات.',
+          sub_phys_sub: 'فهم، حلّل ونجح',
+          sub_sin_title: 'الأنظمة الرقمية والمعلوميات - SIN',
+          sub_sin_short: 'الأنظمة الرقمية (SIN)',
+          sub_sin_desc: 'البرمجة، الشبكات، الميكروكونترولور والأنظمة الرقمية. مواكبة خاصة باش تنجح فـ المشاريع والامتحانات ديالك.',
+          sub_sin_sub: 'طور مستواك فـ لانفورماتيك',
+          sub_i2d_title: 'الهندسة والتنمية المستدامة - I2D',
+          sub_i2d_short: 'الهندسة و I2D',
+          sub_i2d_desc: 'تحليل ونمذجة الأنظمة التقنية مع مراعاة البيئة والتنمية المستدامة. شروحات واضحة ومنهجية فعالة.',
+          sub_i2d_sub: 'صمّم حلول مستدامة',
+          sub_nsi_title: 'الرقمنة وعلوم الحاسوب - NSI',
+          sub_nsi_short: 'البرمجة و NSI',
+          sub_nsi_desc: 'لغة Python، الخوارزميات، هياكل البيانات وقواعد المعطيات… تقدم بشرح واضح وتمارين تطبيقية.',
+          sub_nsi_sub: 'تعلم البرمجة من الصفر',
+          sub_si_title: 'علوم المهندس - SI',
+          sub_si_short: 'علوم المهندس',
+          sub_si_desc: 'الميكانيك، الإلكترونيك، الأنظمة المدمجة والنمذجة: مرافقة شخصية باش تجيب نقط ممتازة فـ الفروض والمباريات.',
+          sub_si_sub: 'نمّي التفكير الهندسي ديالك',
+          badge_brevet_licence: '🎓 الإعدادي • الثانوي ← الإجازة',
+          badge_seconde_licence_pc: '💻 الثانوي ← الإجازة',
+          badge_seconde_licence_eco: '🌱 الثانوي ← الإجازة',
+          badge_seconde_licence_py: '🐍 الثانوي ← الإجازة',
+          badge_lycee_prepa: '⚙ الثانوي ← الأقسام التحضيرية / الإجازة',
+          btn_book_session: 'حجز حصة',
+          about_heading: 'أستاذ خصوصي بصرامة ومنهجية مهندس',
+          about_p1: '<strong>سعيد</strong>، <strong>أستاذ للدروس الخصوصية فـ {city}</strong> و<strong>مهندس برمجيات</strong>. كنوظف الصرامة، المنطق وروح التحليل ديال الهندسة باش نعاون التلاميذ ينجحوا، بطريقة واضحة ومنظمة كتناسب إيقاع كل واحد.',
+          about_p2: 'كنواكب التلاميذ والطلبة <strong>حضورياً فـ {city}</strong> و<strong>عن بعد أونلاين</strong>، <strong>من الإعدادي حتى للإجازة (Bac+3)</strong> فـ <strong>الرياضيات، الفيزياء، علوم المهندس، SIN، NSI و I2D</strong>. الهدف ديالي نبسط العلوم ونرجّع الثقة للتلميذ.',
+          tag_toulouse: 'حضوري فـ {city}',
+          tag_online: 'أونلاين عن بعد',
+          tag_levels: 'من الإعدادي للإجازة',
+          tag_method: 'منهجية منظمة',
+          about_cta: 'هضر معانا على احتياجاتك',
+          booking_heading: 'حجز موعد',
+          reviews_eyebrow: 'آراء موثقة على خرائط جوجل',
+          reviews_heading: 'شنو كيقولو التلاميذ والآباء',
+          contact_heading: 'عندك شي سؤال؟ <span>تواصل معانا</span>',
+          form_lastname: 'الاسم العائلي (الكنية)',
+          form_firstname: 'الاسم الشخصي',
+          form_email: 'البريد الإلكتروني',
+          form_phone: 'رقم الهاتف / واتساب',
+          form_subject: 'الموضوع',
+          form_message: 'الرسالة',
+          ph_lastname: 'الكنية ديالك',
+          ph_firstname: 'سميتك',
+          ph_email: 'email@exemple.com',
+          ph_phone: '06 00 00 00 00',
+          ph_subject: 'مثال: طلب دروس الدعم فـ الماط',
+          ph_message: 'كتب لينا المادة، المستوى الدراسي والأهداف ديالك...',
+          form_submit: 'إرسال الرسالة',
+          footer_slogan: 'فكّر، افهم، وانجح.',
+          footer_contact_title: 'تواصل معنا',
+          footer_info_title: 'معلومات',
+          footer_legal: 'إشعارات قانونية',
+          footer_privacy: 'سياسة الخصوصية',
+          footer_cookies: 'إعدادات الكوكيز',
+          footer_follow: 'تابعنا',
+          footer_rights: 'جميع الحقوق محفوظة',
+          floating_review: 'خلي رأيك هنا',
+          cookie_text: 'كنستعملو ملفات تعريف الارتباط (Cookies) باش نحسنو تجربتك فـ الموقع.',
+          cookie_accept: 'موافق',
+          cookie_refuse: 'رفض',
+          popup_sent: '<strong>تم إرسال رسالتك بنجاح!</strong><br>شكراً لتواصلك معانا، غادي نجاوبوك فـ أقل من ساعة.'
+        }
+      };
+
+      const languageSelector = document.getElementById('languageSelector');
+      const moroccoDarijaBanner = document.getElementById('moroccoDarijaBanner');
+      const switchToDarijaBtn = document.getElementById('switchToDarijaBtn');
+      const dismissDarijaBtn = document.getElementById('dismissDarijaBtn');
+
+      function isVisitorInMorocco() {
+        try {
+          const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+          const langs = (navigator.languages || [navigator.language || '']).join(',').toLowerCase();
+          return tz.includes('Casablanca') || tz.includes('El_Aaiun') || langs.includes('-ma') || langs.startsWith('ar');
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function detectInitialLanguage() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const paramLang = urlParams.get('lang');
+        if (paramLang && TRANSLATIONS[paramLang]) return paramLang;
+
+        const saved = localStorage.getItem('courslive_lang');
+        if (saved && TRANSLATIONS[saved]) return saved;
+
+        const rawLang = (navigator.languages && navigator.languages[0]) || navigator.language || 'fr';
+        const lower = rawLang.toLowerCase();
+        if (lower.startsWith('ary') || lower === 'ar-ma') return 'ary';
+        const shortLang = lower.slice(0, 2);
+        return TRANSLATIONS[shortLang] ? shortLang : 'fr';
+      }
+
+      function injectCity(text, city) {
+        return text.replace(/\{city\}/g, city);
+      }
+
+      function applyLanguage(lang, saveChoice = false) {
+        const chosen = TRANSLATIONS[lang] ? lang : 'fr';
+        const dict = TRANSLATIONS[chosen];
+        const activeCity = detectCityName(chosen);
+
+        document.documentElement.lang = chosen;
+        document.documentElement.dir = dict.dir || 'ltr';
+        document.title = buildDynamicPageTitle(chosen, activeCity);
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = injectCity(dict[key], activeCity);
+        });
+
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+          const key = el.getAttribute('data-i18n-html');
+          if (dict[key]) el.innerHTML = injectCity(dict[key], activeCity);
+        });
+
+        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+          const key = el.getAttribute('data-i18n-placeholder');
+          if (dict[key]) el.setAttribute('placeholder', injectCity(dict[key], activeCity));
+        });
+
+        if (languageSelector) languageSelector.value = chosen;
+        if (saveChoice) localStorage.setItem('courslive_lang', chosen);
+        if (chosen === 'ary' && moroccoDarijaBanner) {
+          moroccoDarijaBanner.classList.remove('active');
+        }
+      }
+
+      const initialLang = detectInitialLanguage();
+      applyLanguage(initialLang, false);
+
+      // Si le visiteur est détecté au Maroc et n'a pas encore choisi la Darija ni fermé le bandeau
+      if (isVisitorInMorocco() && initialLang !== 'ary' && !localStorage.getItem('courslive_darija_dismissed') && moroccoDarijaBanner) {
+        moroccoDarijaBanner.classList.add('active');
+      }
+
+      if (languageSelector) {
+        languageSelector.addEventListener('change', (e) => {
+          applyLanguage(e.target.value, true);
+        });
+      }
+
+      if (switchToDarijaBtn) {
+        switchToDarijaBtn.addEventListener('click', () => {
+          applyLanguage('ary', true);
+        });
+      }
+
+      if (dismissDarijaBtn && moroccoDarijaBanner) {
+        dismissDarijaBtn.addEventListener('click', () => {
+          moroccoDarijaBanner.classList.remove('active');
+          localStorage.setItem('courslive_darija_dismissed', 'true');
+        });
+      }
 
       // 1. GESTIONNAIRE DE COOKIES
       const cookieBanner = document.getElementById('cookieBanner');
@@ -1232,6 +1908,28 @@
           clearTimeout(popupTimer);
         });
       }
+
+      // 7. SCRIPT RADICAL DE SUPPRESSION DES BADGES TIERS (Cal.com & Elfsight)
+      setInterval(() => {
+        const links = document.querySelectorAll('a');
+        links.forEach(el => {
+          const href = el.getAttribute('href') || '';
+          const text = el.textContent || '';
+          if (
+            href.includes('cal.com') || 
+            href.includes('elfsight.com') || 
+            text.includes('Free Google Reviews Widget') ||
+            text.trim() === 'Cal.com'
+          ) {
+            let target = el.closest('div') || el;
+            target.style.display = 'none';
+            target.style.opacity = '0';
+            target.style.height = '0';
+            target.style.overflow = 'hidden';
+          }
+        });
+      }, 500);
+
     });
   </script>
 </body>

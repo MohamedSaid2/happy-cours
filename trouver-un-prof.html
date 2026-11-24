@@ -14,7 +14,7 @@
   <!-- POLICES GOOGLE FONTS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     /* VARIABLES GLOBALES COURS LIVE */
@@ -54,6 +54,110 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+    }
+
+    html[dir="rtl"] body,
+    html[dir="rtl"] h1,
+    html[dir="rtl"] h2,
+    html[dir="rtl"] h3,
+    html[dir="rtl"] h4,
+    html[dir="rtl"] p,
+    html[dir="rtl"] a,
+    html[dir="rtl"] span,
+    html[dir="rtl"] div,
+    html[dir="rtl"] label,
+    html[dir="rtl"] input,
+    html[dir="rtl"] select,
+    html[dir="rtl"] button {
+      font-family: 'Cairo', 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    html[dir="rtl"] .footer-col p,
+    html[dir="rtl"] .footer-col a,
+    html[dir="rtl"] .btn-cookie-manage {
+      text-align: right;
+    }
+
+    .lang-switcher {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--panel);
+      border: 1px solid rgba(108, 76, 216, 0.35);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-switcher:hover,
+    .lang-switcher:focus {
+      border-color: var(--violet-primary);
+      background: var(--panel-2);
+      outline: none;
+    }
+
+    .morocco-darija-banner {
+      position: fixed;
+      top: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      max-width: 540px;
+      background: linear-gradient(135deg, #1e0e3e 0%, #2e1065 100%);
+      color: #ffffff;
+      border: 1px solid rgba(192, 132, 252, 0.55);
+      border-radius: 14px;
+      padding: 12px 16px;
+      box-shadow: 0 14px 30px rgba(18, 8, 38, 0.35);
+      z-index: 99998;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .morocco-darija-banner.active {
+      display: flex !important;
+    }
+
+    .morocco-darija-banner span {
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .morocco-darija-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-darija-yes {
+      background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .btn-darija-close {
+      background: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      cursor: pointer;
     }
 
     a {
@@ -162,7 +266,7 @@
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
     }
 
     .menu-toggle {
@@ -339,6 +443,8 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 24px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .results-count {
@@ -761,6 +867,15 @@
 
 <body>
 
+  <!-- BANDEAU PROPOSITION DARIJA POUR LES VISITEURS AU MAROC -->
+  <div class="morocco-darija-banner" id="moroccoDarijaBanner" role="region" aria-label="Option dialecte marocain">
+    <span>🇲🇦 مرحبا بيك من المغرب! واش بغيتي تقرا الموقع بالدارجة المغربية؟</span>
+    <div class="morocco-darija-actions">
+      <button type="button" class="btn-darija-yes" id="switchToDarijaBtn">نعم، بالدارجة</button>
+      <button type="button" class="btn-darija-close" id="dismissDarijaBtn" aria-label="Fermer">✕</button>
+    </div>
+  </div>
+
   <!-- HEADER ET NAVIGATION -->
   <header>
     <div class="wrap nav">
@@ -771,16 +886,22 @@
 
       <nav aria-label="Navigation principale">
         <ul id="navList">
-          <li><a href="index.html#cours">Cours particuliers</a></li>
-          <li><a href="trouver-un-prof.html" class="nav-highlight">Trouver un professeur</a></li>
-          <li><a href="formations.html">Tutos vidéo</a></li>
-          <li><a href="index.html#avis">Avis</a></li>
-          <li><a href="index.html#contact">Contact</a></li>
+          <li><a href="index.html#cours" data-i18n="nav_courses">Cours particuliers</a></li>
+          <li><a href="trouver-un-prof.html" class="nav-highlight" data-i18n="nav_find_tutor">Trouver un professeur</a></li>
+          <li><a href="formations.html" data-i18n="nav_videos">Tutos vidéo</a></li>
+          <li><a href="index.html#avis" data-i18n="nav_reviews">Avis</a></li>
+          <li><a href="index.html#contact" data-i18n="nav_contact">Contact</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <a href="publier_une_annonce.html" class="btn btn-solid">Publier une annonce</a>
+        <select id="languageSelector" class="lang-switcher" aria-label="Choisir la langue">
+          <option value="fr">🇫🇷 FR</option>
+          <option value="en">🇬🇧 EN</option>
+          <option value="es">🇪🇸 ES</option>
+          <option value="ary">🇲🇦 الدارجة</option>
+        </select>
+        <a href="publier_une_annonce.html" class="btn btn-solid" data-i18n="btn_publish_ad">Publier une annonce</a>
         <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu mobile">☰</button>
       </div>
     </div>
@@ -789,33 +910,33 @@
   <!-- RECHERCHE & HERO -->
   <section class="hero-search-section">
     <div class="wrap">
-      <h1 class="hero-title">Trouvez le professeur particulier <span class="accent">idéal !</span></h1>
+      <h1 class="hero-title"><span data-i18n="hero_title_prefix">Trouvez le professeur particulier</span> <span class="accent" data-i18n="hero_title_accent">idéal !</span></h1>
       
       <div class="search-bar-container">
         <div class="search-input-group">
           <span>🔍</span>
-          <input type="text" id="searchSubject" placeholder="Matière (ex: Maths, Physique...)" value="">
+          <input type="text" id="searchSubject" placeholder="Matière (ex: Maths, Physique...)" data-i18n-placeholder="ph_subject" value="">
         </div>
         <div class="search-divider"></div>
         <div class="search-input-group">
           <span>📍</span>
-          <input type="text" id="searchLocation" placeholder="Ville ou adresse" value="">
+          <input type="text" id="searchLocation" placeholder="Ville ou adresse" data-i18n-placeholder="ph_location" value="">
         </div>
-        <button class="btn-search" id="searchBtn">Rechercher</button>
+        <button class="btn-search" id="searchBtn" data-i18n="btn_search">Rechercher</button>
       </div>
 
       <div class="steps-grid">
         <div class="step-card">
           <div class="step-number">1</div>
-          <div>Choisissez votre professeur certifié parmi notre sélection rigoureuse.</div>
+          <div data-i18n="step_1">Choisissez votre professeur certifié parmi notre sélection rigoureuse.</div>
         </div>
         <div class="step-card">
           <div class="step-number">2</div>
-          <div>Planifiez votre cours d'essai en ligne ou à domicile sur mesure.</div>
+          <div data-i18n="step_2">Planifiez votre cours d'essai en ligne ou à domicile sur mesure.</div>
         </div>
         <div class="step-card">
           <div class="step-number">3</div>
-          <div>Échangez avec l'équipe pédagogique pour un accompagnement optimal.</div>
+          <div data-i18n="step_3">Échangez avec l'équipe pédagogique pour un accompagnement optimal.</div>
         </div>
       </div>
     </div>
@@ -829,42 +950,42 @@
         <!-- SIDEBAR DE FILTRES -->
         <aside class="filters-sidebar">
           <div class="filter-group">
-              <h3>Lieux des cours</h3>
+              <h3 data-i18n="filter_place_title">Lieux des cours</h3>
               <label class="filter-option">
-                  <input type="radio" name="lieu" value="all" checked> Indifférent ✨
+                  <input type="radio" name="lieu" value="all" checked> <span data-i18n="filter_place_all">Indifférent ✨</span>
               </label>
               <label class="filter-option">
-                  <input type="radio" name="lieu" value="en-ligne"> En ligne 💻
+                  <input type="radio" name="lieu" value="en-ligne"> <span data-i18n="filter_place_online">En ligne 💻</span>
               </label>
               <label class="filter-option">
-                  <input type="radio" name="lieu" value="a-domicile"> À domicile 🏡
+                  <input type="radio" name="lieu" value="a-domicile"> <span data-i18n="filter_place_home">À domicile 🏡</span>
               </label>
           </div>
 
           <div class="filter-group">
-              <h3>Niveau</h3>
-              <label class="filter-option"><input type="checkbox" class="filter-level" value="primaire"> Primaire</label>
-              <label class="filter-option"><input type="checkbox" class="filter-level" value="college"> Collège</label>
-              <label class="filter-option"><input type="checkbox" class="filter-level" value="lycee"> Lycée</label>
-              <label class="filter-option"><input type="checkbox" class="filter-level" value="prepa"> Prépa</label>
-              <label class="filter-option"><input type="checkbox" class="filter-level" value="superieur"> Supérieur</label>
+              <h3 data-i18n="filter_level_title">Niveau</h3>
+              <label class="filter-option"><input type="checkbox" class="filter-level" value="primaire"> <span data-i18n="lvl_primary">Primaire</span></label>
+              <label class="filter-option"><input type="checkbox" class="filter-level" value="college"> <span data-i18n="lvl_middle">Collège</span></label>
+              <label class="filter-option"><input type="checkbox" class="filter-level" value="lycee"> <span data-i18n="lvl_high">Lycée</span></label>
+              <label class="filter-option"><input type="checkbox" class="filter-level" value="prepa"> <span data-i18n="lvl_prepa">Prépa</span></label>
+              <label class="filter-option"><input type="checkbox" class="filter-level" value="superieur"> <span data-i18n="lvl_higher">Supérieur</span></label>
           </div>
 
           <div class="filter-group">
-              <h3>Tarif horaire</h3>
+              <h3 data-i18n="filter_price_title">Tarif horaire</h3>
               <div class="price-range-inputs">
-                  <input type="text" id="priceMin" class="price-input" placeholder="Min €" value="0 €">
-                  <input type="text" id="priceMax" class="price-input" placeholder="Max €" value="60 €">
+                  <input type="text" id="priceMin" class="price-input" placeholder="Min €" data-i18n-placeholder="ph_min_price" value="0 €">
+                  <input type="text" id="priceMax" class="price-input" placeholder="Max €" data-i18n-placeholder="ph_max_price" value="60 €">
               </div>
           </div>
 
           <div class="filter-group">
-              <h3>Options</h3>
+              <h3 data-i18n="filter_options_title">Options</h3>
               <label class="filter-option">
-                  <input type="checkbox" id="filterVerified" class="filter-option-checkbox" value="verified"> Professeurs vérifiés ✓
+                  <input type="checkbox" id="filterVerified" class="filter-option-checkbox" value="verified"> <span data-i18n="opt_verified">Professeurs vérifiés ✓</span>
               </label>
               <label class="filter-option">
-                  <input type="checkbox" id="filterFastResponse" class="filter-option-checkbox" value="fast"> Réponse rapide ⚡
+                  <input type="checkbox" id="filterFastResponse" class="filter-option-checkbox" value="fast"> <span data-i18n="opt_fast">Réponse rapide ⚡</span>
               </label>
           </div>
         </aside>
@@ -872,13 +993,13 @@
         <!-- COLONNE DES ANNONCES PROFESSEURS -->
         <section>
           <div class="results-header">
-            <div class="results-count">Chargement des professeurs...</div>
+            <div class="results-count" data-i18n="loading_profs">Chargement des professeurs...</div>
             <div class="results-sort">
-              <select>
-                <option>Trier par pertinence</option>
-                <option>Prix croissant</option>
-                <option>Prix décroissant</option>
-                <option>Les mieux notés</option>
+              <select id="sortSelect">
+                <option value="relevance" data-i18n="sort_relevance">Trier par pertinence</option>
+                <option value="price-asc" data-i18n="sort_price_asc">Prix croissant</option>
+                <option value="price-desc" data-i18n="sort_price_desc">Prix décroissant</option>
+                <option value="rating" data-i18n="sort_rating">Les mieux notés</option>
               </select>
             </div>
           </div>
@@ -897,24 +1018,24 @@
     <div class="footer-content">
       <div class="footer-col">
         <h3>Cours Live</h3>
-        <p class="footer-slogan">Réfléchir, Comprendre, Réussir.</p>
+        <p class="footer-slogan" data-i18n="footer_slogan">Réfléchir, Comprendre, Réussir.</p>
       </div>
 
       <div class="footer-col">
-        <h4>Contact</h4>
+        <h4 data-i18n="footer_contact">Contact</h4>
         <p>+33 (0)7 59 04 77 64</p>
         <p><a href="mailto:information@courslive.com">information@courslive.com</a></p>
       </div>
 
       <div class="footer-col">
-        <h4>Informations</h4>
-        <a href="mentions-legales.html">Mentions légales</a>
-        <a href="politique-confidentialite.html">Politique de confidentialité</a>
-        <button class="btn-cookie-manage" onclick="openCookieBanner()">Gérer les cookies</button>
+        <h4 data-i18n="footer_info">Informations</h4>
+        <a href="mentions-legales.html" data-i18n="footer_legal">Mentions légales</a>
+        <a href="politique-confidentialite.html" data-i18n="footer_privacy">Politique de confidentialité</a>
+        <button class="btn-cookie-manage" onclick="openCookieBanner()" data-i18n="footer_cookies">Gérer les cookies</button>
       </div>
 
       <div class="footer-col">
-        <h4>Suivez-nous</h4>
+        <h4 data-i18n="footer_follow">Suivez-nous</h4>
         <div class="social-links">
           <a href="https://www.facebook.com/CoursliveFr/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
             <svg class="social-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10 10 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/></svg>
@@ -934,7 +1055,7 @@
 
     <div class="footer-bottom">
       <div>&copy; 2026 Cours Live</div>
-      <div>Tous droits réservés</div>
+      <div data-i18n="footer_rights">Tous droits réservés</div>
     </div>
   </footer>
 
@@ -947,8 +1068,460 @@
   </a>
 
 <script>
+  const CITY_TRANSLATIONS = {
+    'toulouse': { fr: 'Toulouse', en: 'Toulouse', es: 'Toulouse', ary: 'تولوز' },
+    'paris': { fr: 'Paris', en: 'Paris', es: 'París', ary: 'باريس' },
+    'lyon': { fr: 'Lyon', en: 'Lyon', es: 'Lyon', ary: 'ليون' },
+    'marseille': { fr: 'Marseille', en: 'Marseille', es: 'Marsella', ary: 'مارسيليا' },
+    'bordeaux': { fr: 'Bordeaux', en: 'Bordeaux', es: 'Burdeos', ary: 'بوردو' },
+    'nice': { fr: 'Nice', en: 'Nice', es: 'Niza', ary: 'نيس' },
+    'nantes': { fr: 'Nantes', en: 'Nantes', es: 'Nantes', ary: 'نانت' },
+    'strasbourg': { fr: 'Strasbourg', en: 'Strasbourg', es: 'Estrasburgo', ary: 'ستراسبورغ' },
+    'montpellier': { fr: 'Montpellier', en: 'Montpellier', es: 'Montpellier', ary: 'مونبلييه' },
+    'rennes': { fr: 'Rennes', en: 'Rennes', es: 'Rennes', ary: 'رين' },
+    'lille': { fr: 'Lille', en: 'Lille', es: 'Lille', ary: 'ليل' },
+    'casablanca': { fr: 'Casablanca', en: 'Casablanca', es: 'Casablanca', ary: 'الدار البيضاء' },
+    'rabat': { fr: 'Rabat', en: 'Rabat', es: 'Rabat', ary: 'الرباط' },
+    'marrakech': { fr: 'Marrakech', en: 'Marrakech', es: 'Marrakech', ary: 'مراكش' },
+    'fes': { fr: 'Fès', en: 'Fez', es: 'Fez', ary: 'فاس' },
+    'fès': { fr: 'Fès', en: 'Fez', es: 'Fez', ary: 'فاس' },
+    'tanger': { fr: 'Tanger', en: 'Tangier', es: 'Tánger', ary: 'طنجة' },
+    'agadir': { fr: 'Agadir', en: 'Agadir', es: 'Agadir', ary: 'أكادير' },
+    'meknes': { fr: 'Meknès', en: 'Meknes', es: 'Mequinez', ary: 'مكناس' },
+    'meknès': { fr: 'Meknès', en: 'Meknes', es: 'Mequinez', ary: 'مكناس' },
+    'oujda': { fr: 'Oujda', en: 'Oujda', es: 'Uchda', ary: 'وجدة' }
+  };
+
+  const MODE_TRANSLATIONS = {
+    'en ligne': { fr: 'En ligne', en: 'Online', es: 'En línea', ary: 'أونلاين' },
+    'à domicile': { fr: 'À domicile', en: 'At home', es: 'A domicilio', ary: 'فـ الدار' },
+    'a domicile': { fr: 'À domicile', en: 'At home', es: 'A domicilio', ary: 'فـ الدار' }
+  };
+
+  const TRANSLATIONS = {
+    fr: {
+      dir: 'ltr',
+      doc_title: 'Cours Live — Trouvez votre professeur particulier ({city})',
+      nav_courses: 'Cours particuliers',
+      nav_find_tutor: 'Trouver un professeur',
+      nav_videos: 'Tutos vidéo',
+      nav_reviews: 'Avis',
+      nav_contact: 'Contact',
+      btn_publish_ad: 'Publier une annonce',
+      hero_title_prefix: 'Trouvez le professeur particulier',
+      hero_title_accent: 'idéal !',
+      ph_subject: 'Matière (ex: Maths, Physique...)',
+      ph_location: 'Ville ou adresse',
+      btn_search: 'Rechercher',
+      step_1: 'Choisissez votre professeur certifié parmi notre sélection rigoureuse.',
+      step_2: "Planifiez votre cours d'essai en ligne ou à domicile sur mesure.",
+      step_3: "Échangez avec l'équipe pédagogique pour un accompagnement optimal.",
+      filter_place_title: 'Lieux des cours',
+      filter_place_all: 'Indifférent ✨',
+      filter_place_online: 'En ligne 💻',
+      filter_place_home: 'À domicile 🏡',
+      filter_level_title: 'Niveau',
+      lvl_primary: 'Primaire',
+      lvl_middle: 'Collège',
+      lvl_high: 'Lycée',
+      lvl_prepa: 'Prépa',
+      lvl_higher: 'Supérieur',
+      filter_price_title: 'Tarif horaire',
+      ph_min_price: 'Min €',
+      ph_max_price: 'Max €',
+      filter_options_title: 'Options',
+      opt_verified: 'Professeurs vérifiés ✓',
+      opt_fast: 'Réponse rapide ⚡',
+      loading_profs: 'Chargement des professeurs...',
+      no_profs_found: 'Aucun professeur trouvé pour le moment.',
+      prof_singular: 'professeur particulier disponible',
+      prof_plural: 'professeurs particuliers disponibles',
+      sort_relevance: 'Trier par pertinence',
+      sort_price_asc: 'Prix croissant',
+      sort_price_desc: 'Prix décroissant',
+      sort_rating: 'Les mieux notés',
+      badge_fast: '⚡ Répond rapidement',
+      default_subjects: 'Matières variées',
+      default_country: 'France',
+      default_school: 'Enseignant Certifié',
+      certified_badge: 'Professeur certifié',
+      default_headline: 'Professeur passionné et expérimenté.',
+      starting_from: 'À partir de {price} €/h',
+      cookie_alert: 'Gestionnaire de cookies en cours de chargement.',
+      footer_slogan: 'Réfléchir, Comprendre, Réussir.',
+      footer_contact: 'Contact',
+      footer_info: 'Informations',
+      footer_legal: 'Mentions légales',
+      footer_privacy: 'Politique de confidentialité',
+      footer_cookies: 'Gérer les cookies',
+      footer_follow: 'Suivez-nous',
+      footer_rights: 'Tous droits réservés'
+    },
+    en: {
+      dir: 'ltr',
+      doc_title: 'Cours Live — Find your private tutor ({city})',
+      nav_courses: 'Private Tutoring',
+      nav_find_tutor: 'Find a Tutor',
+      nav_videos: 'Video Tutorials',
+      nav_reviews: 'Reviews',
+      nav_contact: 'Contact',
+      btn_publish_ad: 'Post an ad',
+      hero_title_prefix: 'Find the',
+      hero_title_accent: 'ideal private tutor!',
+      ph_subject: 'Subject (e.g. Maths, Physics...)',
+      ph_location: 'City or address',
+      btn_search: 'Search',
+      step_1: 'Choose your certified tutor from our rigorous selection.',
+      step_2: 'Schedule your tailored online or in-person trial lesson.',
+      step_3: 'Chat with the academic team for optimal support.',
+      filter_place_title: 'Lesson location',
+      filter_place_all: 'Any ✨',
+      filter_place_online: 'Online 💻',
+      filter_place_home: 'At home 🏡',
+      filter_level_title: 'Level',
+      lvl_primary: 'Primary',
+      lvl_middle: 'Middle School',
+      lvl_high: 'High School',
+      lvl_prepa: 'Prep School',
+      lvl_higher: 'Higher Ed',
+      filter_price_title: 'Hourly rate',
+      ph_min_price: 'Min €',
+      ph_max_price: 'Max €',
+      filter_options_title: 'Options',
+      opt_verified: 'Verified tutors ✓',
+      opt_fast: 'Fast response ⚡',
+      loading_profs: 'Loading tutors...',
+      no_profs_found: 'No tutors found at the moment.',
+      prof_singular: 'private tutor available',
+      prof_plural: 'private tutors available',
+      sort_relevance: 'Sort by relevance',
+      sort_price_asc: 'Price: low to high',
+      sort_price_desc: 'Price: high to low',
+      sort_rating: 'Highest rated',
+      badge_fast: '⚡ Fast response',
+      default_subjects: 'Various subjects',
+      default_country: 'France',
+      default_school: 'Certified Teacher',
+      certified_badge: 'Certified tutor',
+      default_headline: 'Passionate and experienced tutor.',
+      starting_from: 'From {price} €/h',
+      cookie_alert: 'Cookie manager is loading.',
+      footer_slogan: 'Think, Understand, Succeed.',
+      footer_contact: 'Contact',
+      footer_info: 'Information',
+      footer_legal: 'Legal notice',
+      footer_privacy: 'Privacy policy',
+      footer_cookies: 'Manage cookies',
+      footer_follow: 'Follow us',
+      footer_rights: 'All rights reserved'
+    },
+    es: {
+      dir: 'ltr',
+      doc_title: 'Cours Live — Encuentra tu profesor particular ({city})',
+      nav_courses: 'Clases particulares',
+      nav_find_tutor: 'Buscar profesor',
+      nav_videos: 'Tutoriales en vídeo',
+      nav_reviews: 'Opiniones',
+      nav_contact: 'Contacto',
+      btn_publish_ad: 'Publicar un anuncio',
+      hero_title_prefix: '¡Encuentra el profesor particular',
+      hero_title_accent: 'ideal!',
+      ph_subject: 'Asignatura (ej: Mates, Física...)',
+      ph_location: 'Ciudad o dirección',
+      btn_search: 'Buscar',
+      step_1: 'Elige a tu profesor certificado entre nuestra selección rigurosa.',
+      step_2: 'Programa tu clase de prueba en línea o a domicilio a medida.',
+      step_3: 'Habla con el equipo pedagógico para un acompañamiento óptimo.',
+      filter_place_title: 'Lugar de las clases',
+      filter_place_all: 'Indiferente ✨',
+      filter_place_online: 'En línea 💻',
+      filter_place_home: 'A domicilio 🏡',
+      filter_level_title: 'Nivel',
+      lvl_primary: 'Primaria',
+      lvl_middle: 'Secundaria',
+      lvl_high: 'Bachillerato',
+      lvl_prepa: 'Preparatoria',
+      lvl_higher: 'Superior',
+      filter_price_title: 'Tarifa por hora',
+      ph_min_price: 'Mín €',
+      ph_max_price: 'Máx €',
+      filter_options_title: 'Opciones',
+      opt_verified: 'Profesores verificados ✓',
+      opt_fast: 'Respuesta rápida ⚡',
+      loading_profs: 'Cargando profesores...',
+      no_profs_found: 'No se han encontrado profesores por el momento.',
+      prof_singular: 'profesor particular disponible',
+      prof_plural: 'profesores particulares disponibles',
+      sort_relevance: 'Ordenar por relevancia',
+      sort_price_asc: 'Precio: menor a mayor',
+      sort_price_desc: 'Precio: mayor a menor',
+      sort_rating: 'Mejor valorados',
+      badge_fast: '⚡ Responde rápido',
+      default_subjects: 'Varias asignaturas',
+      default_country: 'Francia',
+      default_school: 'Docente Certificado',
+      certified_badge: 'Profesor certificado',
+      default_headline: 'Profesor apasionado y con experiencia.',
+      starting_from: 'Desde {price} €/h',
+      cookie_alert: 'Cargando gestor de cookies.',
+      footer_slogan: 'Reflexionar, Comprender, Triunfar.',
+      footer_contact: 'Contacto',
+      footer_info: 'Información',
+      footer_legal: 'Aviso legal',
+      footer_privacy: 'Política de privacidad',
+      footer_cookies: 'Gestionar cookies',
+      footer_follow: 'Síguenos',
+      footer_rights: 'Todos los derechos reservados'
+    },
+    ary: {
+      dir: 'rtl',
+      doc_title: 'Cours Live — لقى الأستاذ الخصوصي ديالك ({city})',
+      nav_courses: 'الدروس الخصوصية',
+      nav_find_tutor: 'قلب على أستاذ',
+      nav_videos: 'فيديوهات الشرح',
+      nav_reviews: 'آراء التلاميذ',
+      nav_contact: 'تواصل معنا',
+      btn_publish_ad: 'حط إعلان',
+      hero_title_prefix: 'لقى الأستاذ الخصوصي',
+      hero_title_accent: 'المناسب ليك!',
+      ph_subject: 'المادة (مثال: الماط، الفيزيك...)',
+      ph_location: 'المدينة أو العنوان',
+      btn_search: 'قلب',
+      step_1: 'ختار الأستاذ الموثق ديالك من بين مجموعة مختارة بعناية.',
+      step_2: 'برمجي الحصة التجريبية ديالك أونلاين ولا فـ الدار على حسابك.',
+      step_3: 'تواصل مع الفريق البيداغوجي باش تاخد أحسن مواكبة.',
+      filter_place_title: 'مكان الدروس',
+      filter_place_all: 'ماشي مشكل ✨',
+      filter_place_online: 'أونلاين 💻',
+      filter_place_home: 'فـ الدار 🏡',
+      filter_level_title: 'المستوى',
+      lvl_primary: 'الابتدائي',
+      lvl_middle: 'الإعدادي',
+      lvl_high: 'الثانوي',
+      lvl_prepa: 'الأقسام التحضيرية',
+      lvl_higher: 'التعليم العالي',
+      filter_price_title: 'الثمن للساعة',
+      ph_min_price: 'أقل ثمن €',
+      ph_max_price: 'أقصى ثمن €',
+      filter_options_title: 'خيارات إضافية',
+      opt_verified: 'أساتذة موثقون ✓',
+      opt_fast: 'كيجاوب دغيا ⚡',
+      loading_profs: 'جاري تحميل الأساتذة...',
+      no_profs_found: 'ما كاين حتى أستاذ دابا.',
+      prof_singular: 'أستاذ خصوصي متوفر',
+      prof_plural: 'أساتذة خصوصيون متوفرون',
+      sort_relevance: 'ترتيب حسب الملاءمة',
+      sort_price_asc: 'الثمن: من الأرخص للأغلى',
+      sort_price_desc: 'الثمن: من الأغلى للأرخص',
+      sort_rating: 'الأعلى تقييما',
+      badge_fast: '⚡ كيجاوب دغيا',
+      default_subjects: 'مواد متنوعة',
+      default_country: 'فرنسا',
+      default_school: 'أستاذ معتمد',
+      certified_badge: 'أستاذ موثق',
+      default_headline: 'أستاذ شغوف وذو خبرة.',
+      starting_from: 'ابتداءً من {price} €/h',
+      cookie_alert: 'جاري تحميل إعدادات الكوكيز.',
+      footer_slogan: 'فكّر، افهم، وانجح.',
+      footer_contact: 'تواصل معنا',
+      footer_info: 'معلومات',
+      footer_legal: 'إشعارات قانونية',
+      footer_privacy: 'سياسة الخصوصية',
+      footer_cookies: 'إعدادات الكوكيز',
+      footer_follow: 'تابعنا',
+      footer_rights: 'جميع الحقوق محفوظة'
+    }
+  };
+
+  let currentLang = 'fr';
+  let loadedProfsData = [];
+
+  function t(key, vars = {}) {
+    const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.fr;
+    let str = dict[key] || TRANSLATIONS.fr[key] || key;
+    Object.keys(vars).forEach(k => {
+      str = str.replace(new RegExp(`\\{${k}\\}`, 'g'), vars[k]);
+    });
+    return str;
+  }
+
+  function getLocalizedCityName(rawCity, lang = currentLang) {
+    if (!rawCity || !rawCity.trim()) {
+      return lang === 'ary' ? 'تولوز' : 'Toulouse';
+    }
+    const trimmed = rawCity.trim();
+    const normalized = trimmed.toLowerCase();
+    if (CITY_TRANSLATIONS[normalized] && CITY_TRANSLATIONS[normalized][lang]) {
+      return CITY_TRANSLATIONS[normalized][lang];
+    }
+    return trimmed;
+  }
+
+  function detectCityName(lang = currentLang) {
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramCity = urlParams.get('city');
+    if (paramCity && paramCity.trim()) {
+      const cleanCity = decodeURIComponent(paramCity.trim());
+      localStorage.setItem('courslive_city', cleanCity);
+      return getLocalizedCityName(cleanCity, lang);
+    }
+
+    const savedCity = localStorage.getItem('courslive_city');
+    if (savedCity && savedCity.trim()) {
+      return getLocalizedCityName(savedCity.trim(), lang);
+    }
+
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      if (tz.includes('Casablanca') || tz.includes('El_Aaiun')) {
+        return getLocalizedCityName('Casablanca', lang);
+      }
+      if (tz.includes('Europe/')) {
+        const parts = tz.split('/');
+        const tzCity = parts[parts.length - 1].replace(/_/g, ' ');
+        if (CITY_TRANSLATIONS[tzCity.toLowerCase()]) {
+          return getLocalizedCityName(tzCity, lang);
+        }
+      }
+    } catch (e) {}
+
+    return getLocalizedCityName('Toulouse', lang);
+  }
+
+  function translateModeValue(modeStr) {
+    if (!modeStr) return '';
+    const key = modeStr.trim().toLowerCase();
+    return (MODE_TRANSLATIONS[key] && MODE_TRANSLATIONS[key][currentLang]) || modeStr;
+  }
+
+  function isVisitorInMorocco() {
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      const langs = (navigator.languages || [navigator.language || '']).join(',').toLowerCase();
+      return tz.includes('Casablanca') || tz.includes('El_Aaiun') || langs.includes('-ma') || langs.startsWith('ar');
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function detectInitialLanguage() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramLang = urlParams.get('lang');
+    if (paramLang && TRANSLATIONS[paramLang]) return paramLang;
+
+    const saved = localStorage.getItem('courslive_lang');
+    if (saved && TRANSLATIONS[saved]) return saved;
+
+    const rawLang = (navigator.languages && navigator.languages[0]) || navigator.language || 'fr';
+    const lower = rawLang.toLowerCase();
+    if (lower.startsWith('ary') || lower === 'ar-ma') return 'ary';
+    const shortLang = lower.slice(0, 2);
+    return TRANSLATIONS[shortLang] ? shortLang : 'fr';
+  }
+
+  function renderProfsCards(profs) {
+    const grid = document.querySelector('.profs-grid');
+    if (!grid) return;
+
+    if (!profs || profs.length === 0) {
+      grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; padding: 20px;">${t('no_profs_found')}</p>`;
+      return;
+    }
+
+    grid.innerHTML = profs.map((prof, index) => {
+      const price = prof.tarif_primaire || prof.tarif_college || prof.tarif_lycee || 20;
+      const mainSubject = prof.matieres || t('default_subjects');
+      const photo = prof.photo_url || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80';
+      const city = prof.ville ? getLocalizedCityName(prof.ville, currentLang) : t('default_country');
+      const rawCity = prof.ville || 'France';
+      const school = prof.etablissement || t('default_school');
+      const headline = prof.titre_accroche || t('default_headline');
+      const modes = prof.modes && prof.modes.length > 0 ? prof.modes : ['En ligne'];
+      const name = `${prof.prenom} ${prof.nom ? prof.nom.charAt(0) + '.' : ''}`;
+      const formattedPrice = parseFloat(price).toFixed(2).replace('.', ',');
+
+      return `
+        <article class="prof-card" 
+                 data-original-index="${index}"
+                 data-price="${price}" 
+                 data-verified="true" 
+                 data-fast="true"
+                 data-subject="${mainSubject}"
+                 data-city="${rawCity}"
+                 data-levels="${prof.niveaux || 'primaire college lycee'}"
+                 onclick="window.location.href='template-professeur.html?id=${prof.id}'" 
+                 style="cursor:pointer;">
+          <div class="prof-photo-wrap" style="background-image: url('${photo}');">
+            <div class="prof-photo-overlay"></div>
+            <div style="display:flex; justify-content: space-between; width:100%;">
+              <span class="badge-fast">${t('badge_fast')}</span>
+              <button class="btn-heart" aria-label="Favoris" onclick="event.stopPropagation();">♡</button>
+            </div>
+            <div class="prof-photo-bottom-bar">
+              <div class="prof-name-bar">
+                <h2>${name}</h2>
+                <span class="check-badge">✓</span>
+              </div>
+              <div class="prof-subjects-bar">
+                <span class="subject-tag">${mainSubject}</span>
+              </div>
+            </div>
+          </div>
+          <div class="prof-card-body">
+            <div class="prof-info-line">
+              <span>📍 ${city}</span>
+              <span>🎓 ${school}</span>
+            </div>
+            <div class="prof-badge-new">${t('certified_badge')}</div>
+            <p class="prof-description">${headline}</p>
+            <div class="prof-tags">
+              ${modes.map(m => `<span class="prof-tag">${translateModeValue(m)}</span>`).join('')}
+            </div>
+            <div class="prof-price-line">${t('starting_from', { price: formattedPrice })}</div>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    window.dispatchEvent(new Event('apply-all-filters'));
+  }
+
+  function applyLanguage(lang, saveChoice = false) {
+    currentLang = TRANSLATIONS[lang] ? lang : 'fr';
+    const dict = TRANSLATIONS[currentLang];
+    const activeCity = detectCityName(currentLang);
+    const languageSelector = document.getElementById('languageSelector');
+    const moroccoDarijaBanner = document.getElementById('moroccoDarijaBanner');
+
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = dict.dir || 'ltr';
+    document.title = t('doc_title', { city: activeCity });
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) el.textContent = t(key, { city: activeCity });
+    });
+
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (dict[key]) el.setAttribute('placeholder', t(key, { city: activeCity }));
+    });
+
+    if (languageSelector) languageSelector.value = currentLang;
+    if (saveChoice) localStorage.setItem('courslive_lang', currentLang);
+    if (currentLang === 'ary' && moroccoDarijaBanner) {
+      moroccoDarijaBanner.classList.remove('active');
+    }
+
+    if (loadedProfsData.length > 0) {
+      renderProfsCards(loadedProfsData);
+    }
+
+    window.dispatchEvent(new Event('courslive-lang-changed'));
+  }
+
   function openCookieBanner() {
-    alert("Gestionnaire de cookies en cours de chargement.");
+    alert(t('cookie_alert'));
   }
 
   // SCRIPT 1 : MENU MOBILE
@@ -1146,11 +1719,11 @@
 
     if (profsContainer && resultsHeader) {
       function updateProfCountMessage() {
-        const allCards = Array.from(profsContainer.children);
+        const allCards = Array.from(profsContainer.children).filter(el => el.classList && el.classList.contains('prof-card'));
         const visibleCards = allCards.filter(card => window.getComputedStyle(card).display !== 'none');
         const count = visibleCards.length;
 
-        const labelProf = count > 1 ? 'professeurs particuliers disponibles' : 'professeur particulier disponible';
+        const labelProf = count > 1 ? t('prof_plural') : t('prof_singular');
         
         resultsHeader.innerHTML = `<span id="profCount">${count}</span> ${labelProf}`;
       }
@@ -1167,6 +1740,8 @@
         attributes: true, 
         attributeFilter: ['style', 'class'] 
       });
+
+      window.addEventListener('courslive-lang-changed', updateProfCountMessage);
     }
   });
 
@@ -1180,73 +1755,54 @@
       if (!response.ok) throw new Error('Erreur réseau');
       
       const profs = await response.json();
+      loadedProfsData = Array.isArray(profs) ? profs : [];
       
-      if (!profs || profs.length === 0) {
-        grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 20px;">Aucun professeur trouvé pour le moment.</p>';
+      if (!loadedProfsData || loadedProfsData.length === 0) {
+        grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; padding: 20px;">${t('no_profs_found')}</p>`;
         return;
       }
 
-      grid.innerHTML = profs.map((prof, index) => {
-        const price = prof.tarif_primaire || prof.tarif_college || prof.tarif_lycee || 20;
-        const mainSubject = prof.matieres || 'Matières variées';
-        const photo = prof.photo_url || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80';
-        const city = prof.ville || 'France';
-        const school = prof.etablissement || 'Enseignant Certifié';
-        const headline = prof.titre_accroche || 'Professeur passionné et expérimenté.';
-        const modes = prof.modes && prof.modes.length > 0 ? prof.modes : ['En ligne'];
-        const name = `${prof.prenom} ${prof.nom ? prof.nom.charAt(0) + '.' : ''}`;
-
-        return `
-          <article class="prof-card" 
-                   data-original-index="${index}"
-                   data-price="${price}" 
-                   data-verified="true" 
-                   data-fast="true"
-                   data-subject="${mainSubject}"
-                   data-city="${city}"
-                   data-levels="${prof.niveaux || 'primaire college lycee'}"
-                   onclick="window.location.href='template-professeur.html?id=${prof.id}'" 
-                   style="cursor:pointer;">
-            <div class="prof-photo-wrap" style="background-image: url('${photo}');">
-              <div class="prof-photo-overlay"></div>
-              <div style="display:flex; justify-content: space-between; width:100%;">
-                <span class="badge-fast">⚡ Répond rapidement</span>
-                <button class="btn-heart" aria-label="Favoris" onclick="event.stopPropagation();">♡</button>
-              </div>
-              <div class="prof-photo-bottom-bar">
-                <div class="prof-name-bar">
-                  <h2>${name}</h2>
-                  <span class="check-badge">✓</span>
-                </div>
-                <div class="prof-subjects-bar">
-                  <span class="subject-tag">${mainSubject}</span>
-                </div>
-              </div>
-            </div>
-            <div class="prof-card-body">
-              <div class="prof-info-line">
-                <span>📍 ${city}</span>
-                <span>🎓 ${school}</span>
-              </div>
-              <div class="prof-badge-new">Professeur certifié</div>
-              <p class="prof-description">${headline}</p>
-              <div class="prof-tags">
-                ${modes.map(m => `<span class="prof-tag">${m}</span>`).join('')}
-              </div>
-              <div class="prof-price-line">À partir de ${parseFloat(price).toFixed(2).replace('.', ',')} €/h</div>
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      window.dispatchEvent(new Event('apply-all-filters'));
+      renderProfsCards(loadedProfsData);
 
     } catch (err) {
       console.error('Erreur lors du chargement des professeurs:', err);
     }
   }
 
-  document.addEventListener('DOMContentLoaded', chargerProfesseurs);
+  document.addEventListener('DOMContentLoaded', () => {
+    const initialLang = detectInitialLanguage();
+    const languageSelector = document.getElementById('languageSelector');
+    const moroccoDarijaBanner = document.getElementById('moroccoDarijaBanner');
+    const switchToDarijaBtn = document.getElementById('switchToDarijaBtn');
+    const dismissDarijaBtn = document.getElementById('dismissDarijaBtn');
+
+    applyLanguage(initialLang, false);
+
+    if (isVisitorInMorocco() && initialLang !== 'ary' && !localStorage.getItem('courslive_darija_dismissed') && moroccoDarijaBanner) {
+      moroccoDarijaBanner.classList.add('active');
+    }
+
+    if (languageSelector) {
+      languageSelector.addEventListener('change', (e) => {
+        applyLanguage(e.target.value, true);
+      });
+    }
+
+    if (switchToDarijaBtn) {
+      switchToDarijaBtn.addEventListener('click', () => {
+        applyLanguage('ary', true);
+      });
+    }
+
+    if (dismissDarijaBtn && moroccoDarijaBanner) {
+      dismissDarijaBtn.addEventListener('click', () => {
+        moroccoDarijaBanner.classList.remove('active');
+        localStorage.setItem('courslive_darija_dismissed', 'true');
+      });
+    }
+
+    chargerProfesseurs();
+  });
 </script>
 </body>
 </html>

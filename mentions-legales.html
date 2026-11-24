@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +9,10 @@
   <link rel="icon" type="image/png" href="Logo_Cours_Live.png">
   <link rel="shortcut icon" type="image/png" href="Logo_Cours_Live.png">
   <link rel="apple-touch-icon" sizes="180x180" href="Logo_Cours_Live.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- 1. Consent Mode v2 par défaut -->
   <script>
@@ -43,6 +47,113 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+    }
+
+    html[dir="rtl"] body,
+    html[dir="rtl"] h1,
+    html[dir="rtl"] h2,
+    html[dir="rtl"] h3,
+    html[dir="rtl"] h4,
+    html[dir="rtl"] p,
+    html[dir="rtl"] a,
+    html[dir="rtl"] li,
+    html[dir="rtl"] span,
+    html[dir="rtl"] select,
+    html[dir="rtl"] button {
+      font-family: 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html[dir="rtl"] .footer-col p,
+    html[dir="rtl"] .footer-col a,
+    html[dir="rtl"] .btn-cookie-manage {
+      text-align: right;
+    }
+
+    .top-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lang-switcher {
+      appearance: none;
+      -webkit-appearance: none;
+      background: #F8FAFC;
+      border: 1px solid rgba(92, 62, 189, 0.35);
+      color: #1a1a1a;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-switcher:hover,
+    .lang-switcher:focus {
+      border-color: #5c3ebd;
+      background: #F3EFFE;
+      outline: none;
+    }
+
+    .morocco-darija-banner {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      max-width: 540px;
+      background: linear-gradient(135deg, #1e0e3e 0%, #2e1065 100%);
+      color: #ffffff;
+      border: 1px solid rgba(192, 132, 252, 0.55);
+      border-radius: 14px;
+      padding: 12px 16px;
+      box-shadow: 0 14px 30px rgba(18, 8, 38, 0.35);
+      z-index: 99998;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .morocco-darija-banner.active {
+      display: flex !important;
+    }
+
+    .morocco-darija-banner span {
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .morocco-darija-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-darija-yes {
+      background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .btn-darija-close {
+      background: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      cursor: pointer;
     }
 
     /* En-tête / Barre supérieure */
@@ -159,126 +270,126 @@
     }
 
     /* Footer Violet Sombre (#160c28) */
-   /* Footer Violet Sombre Optimizé */
-footer {
-  background-color: #160c28;
-  color: #ffffff;
-  padding: 50px 20px 25px;
-  margin-top: auto;
-  font-size: 14px;
-}
+    footer {
+      background-color: #160c28;
+      color: #ffffff;
+      padding: 50px 20px 25px;
+      margin-top: auto;
+      font-size: 14px;
+    }
 
-.footer-content {
-  max-width: 1100px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 35px;
-  padding-bottom: 35px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-}
+    .footer-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 35px;
+      padding-bottom: 35px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
 
-.footer-col h3 {
-  margin: 0 0 10px 0;
-  font-size: 20px;
-  font-weight: 800;
-  color: #ffffff;
-}
+    .footer-col h3 {
+      margin: 0 0 10px 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+    }
 
-.footer-col h4 {
-  margin: 0 0 15px 0;
-  font-size: 15px;
-  font-weight: 700;
-  color: #a78bfa; /* Violet clair contrasté */
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
+    .footer-col h4 {
+      margin: 0 0 15px 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: #a78bfa; /* Violet clair contrasté */
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
 
-.footer-slogan {
-  color: #a78bfa;
-  margin: 0;
-  font-size: 14px;
-}
+    .footer-slogan {
+      color: #a78bfa;
+      margin: 0;
+      font-size: 14px;
+    }
 
-.footer-col p, 
-.footer-col a, 
-.btn-cookie-manage {
-  color: #e2e8f0;
-  text-decoration: none;
-  display: block;
-  margin-bottom: 10px;
-  font-size: 14px;
-  background: none;
-  border: none;
-  padding: 0;
-  text-align: left;
-  cursor: pointer;
-  transition: color 0.2s ease-in-out;
-}
+    .footer-col p, 
+    .footer-col a, 
+    .btn-cookie-manage {
+      color: #e2e8f0;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 10px;
+      font-size: 14px;
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      transition: color 0.2s ease-in-out;
+    }
 
-.footer-col a:hover, 
-.btn-cookie-manage:hover {
-  color: #a78bfa;
-  text-decoration: underline;
-}
+    .footer-col a:hover, 
+    .btn-cookie-manage:hover {
+      color: #a78bfa;
+      text-decoration: underline;
+    }
 
-/* Optimisation des Icônes Réseaux Sociaux */
-.social-links {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  flex-wrap: wrap;
-}
+    /* Optimisation des Icônes Réseaux Sociaux */
+    .social-links {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
 
-.social-links a {
-  display: flex !important;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  background-color: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 50%;
-  margin-bottom: 0 !important;
-  transition: all 0.25s ease-in-out;
-}
+    .social-links a {
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 50%;
+      margin-bottom: 0 !important;
+      transition: all 0.25s ease-in-out;
+    }
 
-.social-icon {
-  width: 20px;
-  height: 20px;
-  color: #ffffff;
-}
+    .social-icon {
+      width: 20px;
+      height: 20px;
+      color: #ffffff;
+    }
 
-/* Effet au survol des icônes */
-.social-links a:hover {
-  background-color: #5c3ebd; /* Couleur violette de votre marque */
-  border-color: #5c3ebd;
-  transform: translateY(-4px);
-  box-shadow: 0 5px 15px rgba(92, 62, 189, 0.4);
-}
+    /* Effet au survol des icônes */
+    .social-links a:hover {
+      background-color: #5c3ebd; /* Couleur violette de votre marque */
+      border-color: #5c3ebd;
+      transform: translateY(-4px);
+      box-shadow: 0 5px 15px rgba(92, 62, 189, 0.4);
+    }
 
-.footer-bottom {
-  max-width: 1100px;
-  margin: 25px auto 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  color: #a78bfa;
-  font-size: 13px;
-}
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 25px auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #a78bfa;
+      font-size: 13px;
+    }
 
-/* Adaptabilité Mobile */
-@media (max-width: 600px) {
-  .footer-content {
-    grid-template-columns: 1fr;
-    gap: 25px;
-  }
-  .footer-bottom {
-    flex-direction: column;
-    gap: 10px;
-    text-align: center;
-  }
-}
+    /* Adaptabilité Mobile */
+    @media (max-width: 600px) {
+      .footer-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+    }
+
     /* Pop-up Cookies Violet (#5c3ebd) */
     .cookie-banner {
       position: fixed;
@@ -343,6 +454,11 @@ footer {
     }
 
     @media (max-width: 768px) {
+      .top-bar {
+        padding: 14px 16px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
       .footer-content {
         flex-direction: column;
         align-items: flex-start;
@@ -356,33 +472,33 @@ footer {
     }
 
     /* ---------- floating whatsapp button ---------- */
-.wa-float{
-  position:fixed;
-  bottom:24px;
-  right:24px;
-  z-index:100;
-  display:flex;
-  align-items:center;
-  gap:10px;
-  background:#25D366;
-  color:#fff;
-  font-family:'Inter', sans-serif;
-  font-weight:700;
-  font-size:14.5px;
-  padding:14px 22px 14px 14px;
-  border-radius:100px;
-  box-shadow:0 12px 30px -10px rgba(37,211,102,0.6);
-  transition:transform .2s, box-shadow .2s;
-}
-.wa-float:hover{
-  transform:translateY(-2px);
-  box-shadow:0 16px 36px -8px rgba(37,211,102,0.7);
-}
-.wa-float svg{width:26px; height:26px; flex-shrink:0;}
-@media (max-width:480px){
-  .wa-float{ padding:14px; }
-  .wa-float span{ display:none; }
-}
+    .wa-float{
+      position:fixed;
+      bottom:24px;
+      right:24px;
+      z-index:100;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      background:#25D366;
+      color:#fff;
+      font-family:'Inter', sans-serif;
+      font-weight:700;
+      font-size:14.5px;
+      padding:14px 22px 14px 14px;
+      border-radius:100px;
+      box-shadow:0 12px 30px -10px rgba(37,211,102,0.6);
+      transition:transform .2s, box-shadow .2s;
+    }
+    .wa-float:hover{
+      transform:translateY(-2px);
+      box-shadow:0 16px 36px -8px rgba(37,211,102,0.7);
+    }
+    .wa-float svg{width:26px; height:26px; flex-shrink:0;}
+    @media (max-width:480px){
+      .wa-float{ padding:14px; }
+      .wa-float span{ display:none; }
+    }
   </style>
 </head>
 <body>
@@ -392,55 +508,71 @@ footer {
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
 
+  <!-- BANDEAU PROPOSITION DARIJA POUR LES VISITEURS AU MAROC -->
+  <div class="morocco-darija-banner" id="moroccoDarijaBanner" role="region" aria-label="Option dialecte marocain">
+    <span>🇲🇦 مرحبا بيك من المغرب! واش بغيتي تقرا الموقع بالدارجة المغربية؟</span>
+    <div class="morocco-darija-actions">
+      <button type="button" class="btn-darija-yes" id="switchToDarijaBtn">نعم، بالدارجة</button>
+      <button type="button" class="btn-darija-close" id="dismissDarijaBtn" aria-label="Fermer">✕</button>
+    </div>
+  </div>
+
   <!-- Barre de navigation supérieure (Lien retour) -->
   <header class="top-bar">
     <a href="index.html" class="brand-logo">Cours Live</a>
-    <a href="index.html" class="btn-back">← Retour à l'accueil</a>
+    <div class="top-bar-actions">
+      <select id="languageSelector" class="lang-switcher" aria-label="Choisir la langue">
+        <option value="fr">🇫🇷 FR</option>
+        <option value="en">🇬🇧 EN</option>
+        <option value="es">🇪🇸 ES</option>
+        <option value="ary">🇲🇦 الدارجة</option>
+      </select>
+      <a href="index.html" class="btn-back" data-i18n="btn_back">← Retour à l'accueil</a>
+    </div>
   </header>
 
   <!-- Titre de la page -->
   <div class="header-page">
-    <h1>Mentions <span>Légales</span></h1>
+    <h1><span data-i18n="title_prefix">Mentions</span> <span data-i18n="title_highlight">Légales</span></h1>
   </div>
 
   <!-- Contenu principal -->
   <main class="container-legal">
     <div class="legal-card">
       
-      <h2>Éditeur du site</h2>
-      <p>Le présent site est édité par :</p>
+      <h2 data-i18n="sec1_title">Éditeur du site</h2>
+      <p data-i18n="sec1_intro">Le présent site est édité par :</p>
       <ul class="legal-list">
-        <li><strong>Nom :</strong> Cours Live</li>
-        <!-- <li><strong>SIRET :</strong> xxx xxx xxx xxxxxx</li> -->
-        <li><strong>Téléphone :</strong> +33 7 59 04 77 64</li>
-        <li><strong>E-mail :</strong> <a href="mailto:information@courslive.com">information@courslive.com</a></li>
+        <li><strong data-i18n="lbl_name">Nom :</strong> Cours Live</li>
+        <li><strong data-i18n="lbl_phone">Téléphone :</strong> +33 7 59 04 77 64</li>
+        <li><strong data-i18n="lbl_email">E-mail :</strong> <a href="mailto:information@courslive.com">information@courslive.com</a></li>
       </ul>
 
-      <h2>Hébergement</h2>
-      <p>Le site est hébergé par <strong>GitHub Pages</strong>, un service proposé par GitHub, Inc. (88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis).</p>
+      <h2 data-i18n="sec2_title">Hébergement</h2>
+      <p data-i18n="sec2_body">Le site est hébergé par GitHub Pages, un service proposé par GitHub, Inc. (88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis).</p>
 
-      <h2>Propriété intellectuelle</h2>
-      <p>Les textes, visuels, photographies, logo et éléments graphiques présents sur ce site sont protégés par le droit d'auteur. Toute reproduction ou utilisation sans autorisation préalable est strictement interdite.</p>
+      <h2 data-i18n="sec3_title">Propriété intellectuelle</h2>
+      <p data-i18n="sec3_body">Les textes, visuels, photographies, logo et éléments graphiques présents sur ce site sont protégés par le droit d'auteur. Toute reproduction ou utilisation sans autorisation préalable est strictement interdite.</p>
 
-      <h2>Contact</h2>
-      <p>Pour toute question concernant le site : <a href="mailto:information@courslive.com">information@courslive.com</a>.</p>
+      <h2 data-i18n="sec4_title">Contact</h2>
+      <p><span data-i18n="sec4_body">Pour toute question concernant le site :</span> <a href="mailto:information@courslive.com">information@courslive.com</a>.</p>
 
     </div>
   </main>
 
-   <!---------------------------------------- Whatsapp ----------------------------------->
+  <!---------------------------------------- Whatsapp ----------------------------------->
   <a href="https://wa.me/33759047764?text=Bonjour%2C%20je%20souhaite%20des%20renseignements%20sur%20les%20cours." 
    class="wa-float" 
    target="_blank" 
    rel="noopener"
-   aria-label="Contacter par WhatsApp">
+   aria-label="Contacter par WhatsApp"
+   data-i18n-aria="wa_aria">
   <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
     <circle cx="16" cy="16" r="16" fill="white"/>
     <path d="M16 6C10.48 6 6 10.48 6 16c0 1.77.46 3.44 1.27 4.89L6 26l5.25-1.24A9.94 9.94 0 0016 26c5.52 0 10-4.48 10-10S21.52 6 16 6zm0 18.2c-1.6 0-3.09-.47-4.34-1.28l-.31-.19-3.11.73.74-3.03-.2-.32A8.17 8.17 0 017.8 16c0-4.53 3.68-8.2 8.2-8.2s8.2 3.67 8.2 8.2-3.68 8.2-8.2 8.2zm4.5-6.13c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.96-.14.16-.29.18-.53.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01-.16 0-.43.06-.66.31-.23.25-.86.84-.86 2.05s.88 2.38 1.01 2.54c.12.16 1.73 2.64 4.19 3.7.59.25 1.04.4 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.46-.6 1.66-1.17.21-.58.21-1.07.14-1.17-.06-.11-.22-.17-.47-.29z" fill="#25D366"/>
   </svg>
   <span>WhatsApp</span>
 </a>
-
 
 <!-- Footer Violet Sombre identique à l'image -->
 <footer>
@@ -450,27 +582,27 @@ footer {
     <!-- Colonne 1 : Marque & Slogan -->
     <div class="footer-col">
       <h3>Cours Live</h3>
-      <p class="footer-slogan">Réfléchir, Comprendre, Réussir.</p>
+      <p class="footer-slogan" data-i18n="footer_slogan">Réfléchir, Comprendre, Réussir.</p>
     </div>
 
     <!-- Colonne 2 : Contact -->
     <div class="footer-col">
-      <h4>Contact</h4>
+      <h4 data-i18n="footer_contact">Contact</h4>
       <p>+33 7 59 04 77 64</p>
       <p><a href="mailto:information@courslive.com">information@courslive.com</a></p>
     </div>
 
     <!-- Colonne 3 : Liens Légaux -->
     <div class="footer-col">
-      <h4>Informations</h4>
-      <a href="mentions-legales.html">Mentions légales</a>
-      <a href="politique-confidentialite.html">Politique de confidentialité</a>
-      <button class="btn-cookie-manage" onclick="openCookieBanner()">Gérer les cookies</button>
+      <h4 data-i18n="footer_info">Informations</h4>
+      <a href="mentions-legales.html" data-i18n="footer_legal">Mentions légales</a>
+      <a href="politique-confidentialite.html" data-i18n="footer_privacy">Politique de confidentialité</a>
+      <button class="btn-cookie-manage" onclick="openCookieBanner()" data-i18n="footer_cookies">Gérer les cookies</button>
     </div>
 
     <!-- Colonne 4 : Réseaux Sociaux (Optimisés & Très visibles) -->
     <div class="footer-col">
-      <h4>Suivez-nous</h4>
+      <h4 data-i18n="footer_follow">Suivez-nous</h4>
       <div class="social-links">
         <!-- Facebook -->
         <a href="https://www.facebook.com/CoursliveFr/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
@@ -495,22 +627,273 @@ footer {
 
   <div class="footer-bottom">
     <div>&copy; 2026 Cours Live</div>
-    <div>Tous droits réservés</div>
+    <div data-i18n="footer_rights">Tous droits réservés</div>
   </div>
 </footer>
 
   <!-- Bandeau Cookies Popup -->
   <div id="cookieBanner" class="cookie-banner">
-    <h4>Gestion des cookies & Audience</h4>
-    <p>Nous utilisons des cookies analytiques pour mesurer l'audience et améliorer votre expérience sur le site.</p>
+    <h4 data-i18n="cookie_title">Gestion des cookies & Audience</h4>
+    <p data-i18n="cookie_desc">Nous utilisons des cookies analytiques pour mesurer l'audience et améliorer votre expérience sur le site.</p>
     <div class="cookie-buttons">
-      <button class="btn-cookie btn-cookie-deny" onclick="setConsent(false)">Refuser</button>
-      <button class="btn-cookie btn-cookie-accept" onclick="setConsent(true)">Accepter</button>
+      <button class="btn-cookie btn-cookie-deny" onclick="setConsent(false)" data-i18n="cookie_deny">Refuser</button>
+      <button class="btn-cookie btn-cookie-accept" onclick="setConsent(true)" data-i18n="cookie_accept">Accepter</button>
     </div>
   </div>
 
-  <!-- Script d'affichage à chaque visite & mise à jour Google Analytics -->
+  <!-- Script d'affichage à chaque visite & mise à jour Google Analytics + Traduction -->
   <script>
+    const CITY_TRANSLATIONS = {
+      'toulouse': { fr: 'Toulouse', en: 'Toulouse', es: 'Toulouse', ary: 'تولوز' },
+      'paris': { fr: 'Paris', en: 'Paris', es: 'París', ary: 'باريس' },
+      'lyon': { fr: 'Lyon', en: 'Lyon', es: 'Lyon', ary: 'ليون' },
+      'marseille': { fr: 'Marseille', en: 'Marseille', es: 'Marsella', ary: 'مارسيليا' },
+      'bordeaux': { fr: 'Bordeaux', en: 'Bordeaux', es: 'Burdeos', ary: 'بوردو' },
+      'nice': { fr: 'Nice', en: 'Nice', es: 'Niza', ary: 'نيس' },
+      'nantes': { fr: 'Nantes', en: 'Nantes', es: 'Nantes', ary: 'نانت' },
+      'strasbourg': { fr: 'Strasbourg', en: 'Strasbourg', es: 'Estrasburgo', ary: 'ستراسبورغ' },
+      'montpellier': { fr: 'Montpellier', en: 'Montpellier', es: 'Montpellier', ary: 'مونبلييه' },
+      'rennes': { fr: 'Rennes', en: 'Rennes', es: 'Rennes', ary: 'رين' },
+      'lille': { fr: 'Lille', en: 'Lille', es: 'Lille', ary: 'ليل' },
+      'casablanca': { fr: 'Casablanca', en: 'Casablanca', es: 'Casablanca', ary: 'الدار البيضاء' },
+      'rabat': { fr: 'Rabat', en: 'Rabat', es: 'Rabat', ary: 'الرباط' },
+      'marrakech': { fr: 'Marrakech', en: 'Marrakech', es: 'Marrakech', ary: 'مراكش' },
+      'fes': { fr: 'Fès', en: 'Fez', es: 'Fez', ary: 'فاس' },
+      'fès': { fr: 'Fès', en: 'Fez', es: 'Fez', ary: 'فاس' },
+      'tanger': { fr: 'Tanger', en: 'Tangier', es: 'Tánger', ary: 'طنجة' },
+      'agadir': { fr: 'Agadir', en: 'Agadir', es: 'Agadir', ary: 'أكادير' },
+      'meknes': { fr: 'Meknès', en: 'Meknes', es: 'Mequinez', ary: 'مكناس' },
+      'meknès': { fr: 'Meknès', en: 'Meknes', es: 'Mequinez', ary: 'مكناس' },
+      'oujda': { fr: 'Oujda', en: 'Oujda', es: 'Uchda', ary: 'وجدة' }
+    };
+
+    function getLocalizedCityName(rawCity, lang) {
+      if (!rawCity || !rawCity.trim()) {
+        return lang === 'ary' ? 'تولوز' : 'Toulouse';
+      }
+      const trimmed = rawCity.trim();
+      const normalized = trimmed.toLowerCase();
+      if (CITY_TRANSLATIONS[normalized] && CITY_TRANSLATIONS[normalized][lang]) {
+        return CITY_TRANSLATIONS[normalized][lang];
+      }
+      return trimmed;
+    }
+
+    function detectCityName(lang) {
+      const urlParams = new URLSearchParams(window.location.search);
+      const paramCity = urlParams.get('city');
+      if (paramCity && paramCity.trim()) {
+        const cleanCity = decodeURIComponent(paramCity.trim());
+        localStorage.setItem('courslive_city', cleanCity);
+        return getLocalizedCityName(cleanCity, lang);
+      }
+
+      const savedCity = localStorage.getItem('courslive_city');
+      if (savedCity && savedCity.trim()) {
+        return getLocalizedCityName(savedCity.trim(), lang);
+      }
+
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        if (tz.includes('Casablanca') || tz.includes('El_Aaiun')) {
+          return getLocalizedCityName('Casablanca', lang);
+        }
+        if (tz.includes('Europe/')) {
+          const parts = tz.split('/');
+          const tzCity = parts[parts.length - 1].replace(/_/g, ' ');
+          if (CITY_TRANSLATIONS[tzCity.toLowerCase()]) {
+            return getLocalizedCityName(tzCity, lang);
+          }
+        }
+      } catch (e) {}
+
+      return getLocalizedCityName('Toulouse', lang);
+    }
+
+    const TRANSLATIONS = {
+      fr: {
+        dir: 'ltr',
+        doc_title: 'Mentions Légales ({city}) - Cours Live',
+        btn_back: "← Retour à l'accueil",
+        title_prefix: 'Mentions',
+        title_highlight: 'Légales',
+        sec1_title: 'Éditeur du site',
+        sec1_intro: 'Le présent site est édité par :',
+        lbl_name: 'Nom :',
+        lbl_phone: 'Téléphone :',
+        lbl_email: 'E-mail :',
+        sec2_title: 'Hébergement',
+        sec2_body: 'Le site est hébergé par GitHub Pages, un service proposé par GitHub, Inc. (88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis).',
+        sec3_title: 'Propriété intellectuelle',
+        sec3_body: "Les textes, visuels, photographies, logo et éléments graphiques présents sur ce site sont protégés par le droit d'auteur. Toute reproduction ou utilisation sans autorisation préalable est strictement interdite.",
+        sec4_title: 'Contact',
+        sec4_body: 'Pour toute question concernant le site :',
+        wa_aria: 'Contacter par WhatsApp',
+        footer_slogan: 'Réfléchir, Comprendre, Réussir.',
+        footer_contact: 'Contact',
+        footer_info: 'Informations',
+        footer_legal: 'Mentions légales',
+        footer_privacy: 'Politique de confidentialité',
+        footer_cookies: 'Gérer les cookies',
+        footer_follow: 'Suivez-nous',
+        footer_rights: 'Tous droits réservés',
+        cookie_title: 'Gestion des cookies & Audience',
+        cookie_desc: "Nous utilisons des cookies analytiques pour mesurer l'audience et améliorer votre expérience sur le site.",
+        cookie_deny: 'Refuser',
+        cookie_accept: 'Accepter'
+      },
+      en: {
+        dir: 'ltr',
+        doc_title: 'Legal Notice ({city}) - Cours Live',
+        btn_back: '← Back to home',
+        title_prefix: 'Legal',
+        title_highlight: 'Notice',
+        sec1_title: 'Website Publisher',
+        sec1_intro: 'This website is published by:',
+        lbl_name: 'Name:',
+        lbl_phone: 'Phone:',
+        lbl_email: 'Email:',
+        sec2_title: 'Hosting',
+        sec2_body: 'The website is hosted by GitHub Pages, a service provided by GitHub, Inc. (88 Colin P Kelly Jr St, San Francisco, CA 94107, United States).',
+        sec3_title: 'Intellectual Property',
+        sec3_body: 'All texts, visuals, photographs, logos, and graphic elements on this website are protected by copyright. Any reproduction or use without prior authorization is strictly prohibited.',
+        sec4_title: 'Contact',
+        sec4_body: 'For any questions regarding the website:',
+        wa_aria: 'Contact via WhatsApp',
+        footer_slogan: 'Think, Understand, Succeed.',
+        footer_contact: 'Contact',
+        footer_info: 'Information',
+        footer_legal: 'Legal notice',
+        footer_privacy: 'Privacy policy',
+        footer_cookies: 'Manage cookies',
+        footer_follow: 'Follow us',
+        footer_rights: 'All rights reserved',
+        cookie_title: 'Cookie & Audience Management',
+        cookie_desc: 'We use analytics cookies to measure audience traffic and improve your experience on the website.',
+        cookie_deny: 'Decline',
+        cookie_accept: 'Accept'
+      },
+      es: {
+        dir: 'ltr',
+        doc_title: 'Aviso Legal ({city}) - Cours Live',
+        btn_back: '← Volver al inicio',
+        title_prefix: 'Aviso',
+        title_highlight: 'Legal',
+        sec1_title: 'Editor del sitio web',
+        sec1_intro: 'Este sitio web está editado por:',
+        lbl_name: 'Nombre:',
+        lbl_phone: 'Teléfono:',
+        lbl_email: 'Correo electrónico:',
+        sec2_title: 'Alojamiento',
+        sec2_body: 'El sitio está alojado en GitHub Pages, un servicio ofrecido por GitHub, Inc. (88 Colin P Kelly Jr St, San Francisco, CA 94107, Estados Unidos).',
+        sec3_title: 'Propiedad intelectual',
+        sec3_body: 'Los textos, imágenes, fotografías, logotipo y elementos gráficos presentes en este sitio están protegidos por derechos de autor. Queda estrictamente prohibida su reproducción o uso sin autorización previa.',
+        sec4_title: 'Contacto',
+        sec4_body: 'Para cualquier consulta sobre el sitio web:',
+        wa_aria: 'Contactar por WhatsApp',
+        footer_slogan: 'Reflexionar, Comprender, Triunfar.',
+        footer_contact: 'Contacto',
+        footer_info: 'Información',
+        footer_legal: 'Aviso legal',
+        footer_privacy: 'Política de privacidad',
+        footer_cookies: 'Gestionar cookies',
+        footer_follow: 'Síguenos',
+        footer_rights: 'Todos los derechos reservados',
+        cookie_title: 'Gestión de cookies y audiencia',
+        cookie_desc: 'Utilizamos cookies analíticas para medir la audiencia y mejorar tu experiencia en el sitio web.',
+        cookie_deny: 'Rechazar',
+        cookie_accept: 'Aceptar'
+      },
+      ary: {
+        dir: 'rtl',
+        doc_title: 'الإشعارات القانونية ({city}) - Cours Live',
+        btn_back: '← رجع للصفحة الرئيسية',
+        title_prefix: 'الإشعارات',
+        title_highlight: 'القانونية',
+        sec1_title: 'الجهة الناشرة للموقع',
+        sec1_intro: 'هذا الموقع كتنشره:',
+        lbl_name: 'الاسم:',
+        lbl_phone: 'الهاتف:',
+        lbl_email: 'البريد الإلكتروني:',
+        sec2_title: 'الاستضافة',
+        sec2_body: 'الموقع مستضاف على GitHub Pages، وهي خدمة مقدمة من طرف GitHub, Inc. (88 Colin P Kelly Jr St, San Francisco, CA 94107, الولايات المتحدة الأمريكية).',
+        sec3_title: 'الملكية الفكرية',
+        sec3_body: 'جميع النصوص والصور واللوغو والعناصر الغرافيكية الموجودة فـ هاد الموقع محمية بحقوق التأليف والنشر. يمنع منعا كليا إعادة نشرها أو استعمالها بلا إذن مسبق.',
+        sec4_title: 'تواصل معنا',
+        sec4_body: 'لأي سؤال بخصوص الموقع:',
+        wa_aria: 'تواصل عبر واتساب',
+        footer_slogan: 'فكّر، افهم، وانجح.',
+        footer_contact: 'تواصل معنا',
+        footer_info: 'معلومات',
+        footer_legal: 'إشعارات قانونية',
+        footer_privacy: 'سياسة الخصوصية',
+        footer_cookies: 'إعدادات الكوكيز',
+        footer_follow: 'تابعنا',
+        footer_rights: 'جميع الحقوق محفوظة',
+        cookie_title: 'إعدادات الكوكيز والزيارات',
+        cookie_desc: 'كنستعملو ملفات تعريف الارتباط التحليلية باش نقيسو عدد الزيارات ونحسنو التجربة ديالك فـ الموقع.',
+        cookie_deny: 'رفض',
+        cookie_accept: 'موافق'
+      }
+    };
+
+    let currentLang = 'fr';
+    const languageSelector = document.getElementById('languageSelector');
+    const moroccoDarijaBanner = document.getElementById('moroccoDarijaBanner');
+    const switchToDarijaBtn = document.getElementById('switchToDarijaBtn');
+    const dismissDarijaBtn = document.getElementById('dismissDarijaBtn');
+
+    function isVisitorInMorocco() {
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        const langs = (navigator.languages || [navigator.language || '']).join(',').toLowerCase();
+        return tz.includes('Casablanca') || tz.includes('El_Aaiun') || langs.includes('-ma') || langs.startsWith('ar');
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function detectInitialLanguage() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const paramLang = urlParams.get('lang');
+      if (paramLang && TRANSLATIONS[paramLang]) return paramLang;
+
+      const saved = localStorage.getItem('courslive_lang');
+      if (saved && TRANSLATIONS[saved]) return saved;
+
+      const rawLang = (navigator.languages && navigator.languages[0]) || navigator.language || 'fr';
+      const lower = rawLang.toLowerCase();
+      if (lower.startsWith('ary') || lower === 'ar-ma') return 'ary';
+      const shortLang = lower.slice(0, 2);
+      return TRANSLATIONS[shortLang] ? shortLang : 'fr';
+    }
+
+    function applyLanguage(lang, saveChoice = false) {
+      currentLang = TRANSLATIONS[lang] ? lang : 'fr';
+      const dict = TRANSLATIONS[currentLang];
+      const activeCity = detectCityName(currentLang);
+
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = dict.dir || 'ltr';
+      document.title = (dict.doc_title || 'Mentions Légales - Cours Live').replace(/\{city\}/g, activeCity);
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-aria');
+        if (dict[key]) el.setAttribute('aria-label', dict[key]);
+      });
+
+      if (languageSelector) languageSelector.value = currentLang;
+      if (saveChoice) localStorage.setItem('courslive_lang', currentLang);
+      if (currentLang === 'ary' && moroccoDarijaBanner) {
+        moroccoDarijaBanner.classList.remove('active');
+      }
+    }
+
     function checkCookieConsent() {
       // S'affiche à chaque visite / rechargement
       document.getElementById('cookieBanner').style.display = 'block';
@@ -533,7 +916,35 @@ footer {
       }
     }
 
-    window.addEventListener('DOMContentLoaded', checkCookieConsent);
+    window.addEventListener('DOMContentLoaded', () => {
+      const initialLang = detectInitialLanguage();
+      applyLanguage(initialLang, false);
+
+      if (isVisitorInMorocco() && initialLang !== 'ary' && !localStorage.getItem('courslive_darija_dismissed') && moroccoDarijaBanner) {
+        moroccoDarijaBanner.classList.add('active');
+      }
+
+      if (languageSelector) {
+        languageSelector.addEventListener('change', (e) => {
+          applyLanguage(e.target.value, true);
+        });
+      }
+
+      if (switchToDarijaBtn) {
+        switchToDarijaBtn.addEventListener('click', () => {
+          applyLanguage('ary', true);
+        });
+      }
+
+      if (dismissDarijaBtn && moroccoDarijaBanner) {
+        dismissDarijaBtn.addEventListener('click', () => {
+          moroccoDarijaBanner.classList.remove('active');
+          localStorage.setItem('courslive_darija_dismissed', 'true');
+        });
+      }
+
+      checkCookieConsent();
+    });
   </script>
 
 </body>

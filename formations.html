@@ -18,7 +18,7 @@
   <!-- POLICES GOOGLE FONTS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- STYLES CSS INTÉGRÉS -->
   <style>
@@ -62,6 +62,105 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+    }
+
+    html[dir="rtl"] body,
+    html[dir="rtl"] h1,
+    html[dir="rtl"] h2,
+    html[dir="rtl"] h3,
+    html[dir="rtl"] h4,
+    html[dir="rtl"] p,
+    html[dir="rtl"] a,
+    html[dir="rtl"] label,
+    html[dir="rtl"] input,
+    html[dir="rtl"] textarea,
+    html[dir="rtl"] select,
+    html[dir="rtl"] button {
+      font-family: 'Cairo', 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    /* SÉLECTEUR DE LANGUE DANS LA BARRE DE NAVIGATION */
+    .lang-switcher {
+      appearance: none;
+      -webkit-appearance: none;
+      background: #f8fafc;
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      color: #1e1b4b;
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-switcher:hover,
+    .lang-switcher:focus {
+      border-color: #8b5cf6;
+      background: #f3e8ff;
+      outline: none;
+    }
+
+    /* BANDEAU DE PROPOSITION DARIJA POUR LES VISITEURS AU MAROC */
+    .morocco-darija-banner {
+      position: fixed;
+      top: 78px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      max-width: 540px;
+      background: linear-gradient(135deg, #1e0e3e 0%, #2e1065 100%);
+      color: #ffffff;
+      border: 1px solid rgba(192, 132, 252, 0.55);
+      border-radius: 14px;
+      padding: 12px 16px;
+      box-shadow: 0 14px 30px rgba(18, 8, 38, 0.35);
+      z-index: 99998;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: 'Cairo', 'Inter', sans-serif;
+    }
+
+    .morocco-darija-banner.active {
+      display: flex !important;
+    }
+
+    .morocco-darija-banner span {
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .morocco-darija-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-darija-yes {
+      background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .btn-darija-close {
+      background: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      cursor: pointer;
     }
 
     a {
@@ -619,6 +718,15 @@
 
 <body>
 
+  <!-- BANDEAU PROPOSITION DARIJA POUR LES VISITEURS AU MAROC -->
+  <div class="morocco-darija-banner" id="moroccoDarijaBanner" role="region" aria-label="Option dialecte marocain">
+    <span>🇲🇦 مرحبا بيك من المغرب! واش بغيتي تقرا الموقع بالدارجة المغربية؟</span>
+    <div class="morocco-darija-actions">
+      <button type="button" class="btn-darija-yes" id="switchToDarijaBtn">نعم، بالدارجة</button>
+      <button type="button" class="btn-darija-close" id="dismissDarijaBtn" aria-label="Fermer">✕</button>
+    </div>
+  </div>
+
   <!-- EN-TÊTE / NAVIGATION STICKY -->
   <header>
     <div class="wrap nav">
@@ -629,16 +737,22 @@
 
       <nav aria-label="Navigation principale" id="mainNav">
         <ul id="navList">
-          <li><a href="index.html#cours">Cours particuliers</a></li>
-          <li><a href="trouver-un-prof.html">Trouver un professeur</a></li>
-          <li><a href="formations.html" class="nav-highlight">Tutos vidéo</a></li>
-          <li><a href="index.html#avis">Avis</a></li>
-          <li><a href="index.html#contact">Contact</a></li>
+          <li><a href="index.html#cours" data-i18n="nav_courses">Cours particuliers</a></li>
+          <li><a href="trouver-un-prof.html" data-i18n="nav_find_tutor">Trouver un professeur</a></li>
+          <li><a href="formations.html" class="nav-highlight" data-i18n="nav_videos">Tutos vidéo</a></li>
+          <li><a href="index.html#avis" data-i18n="nav_reviews">Avis</a></li>
+          <li><a href="index.html#contact" data-i18n="nav_contact">Contact</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <a href="index.html#reserver" class="btn btn-solid">Réserver</a>
+        <select id="languageSelector" class="lang-switcher" aria-label="Choisir la langue">
+          <option value="fr">🇫🇷 FR</option>
+          <option value="en">🇬🇧 EN</option>
+          <option value="es">🇪🇸 ES</option>
+          <option value="ary">🇲🇦 الدارجة</option>
+        </select>
+        <a href="index.html#reserver" class="btn btn-solid" data-i18n="nav_book">Réserver</a>
         <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu mobile">☰</button>
       </div>
     </div>
@@ -650,22 +764,22 @@
       
       <!-- HERO & RECHERCHE -->
       <section class="hero-section">
-        <h1>Trouvez la <span class="accent">vidéo de cours</span> idéale !</h1>
+        <h1 data-i18n-html="hero_title">Trouvez la <span class="accent">vidéo de cours</span> idéale !</h1>
 
         <div class="search-bar-wrapper">
           <div class="search-input-group">
             <span class="search-icon-img">🔍</span>
-            <input type="text" id="searchInput" onkeyup="filterVideos()" placeholder="Matière, chapitre (ex: Récurrence, Physique)...">
+            <input type="text" id="searchInput" onkeyup="filterVideos()" placeholder="Matière, chapitre (ex: Récurrence, Physique)..." data-i18n-placeholder="ph_subject">
           </div>
 
           <div class="search-divider"></div>
 
           <div class="search-input-group second-group">
             <span class="search-icon-img">🎓</span>
-            <input type="text" id="locationInput" onkeyup="filterVideos()" placeholder="Niveau (ex: Terminale, BTS, Brevet)...">
+            <input type="text" id="locationInput" onkeyup="filterVideos()" placeholder="Niveau (ex: Terminale, BTS, Brevet)..." data-i18n-placeholder="ph_level">
           </div>
 
-          <button type="button" class="btn-search-submit" onclick="filterVideos()">Rechercher</button>
+          <button type="button" class="btn-search-submit" onclick="filterVideos()" data-i18n="btn_search">Rechercher</button>
         </div>
       </section>
 
@@ -676,18 +790,18 @@
         <article class="video-card card-add-video" id="addVideoCard" data-search="proposer ajouter video cours formateur prof enseigner">
           <div class="video-thumb add-video-thumb">
             <div class="add-icon-circle">＋</div>
-            <span style="font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;">Partagez votre cours</span>
+            <span style="font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;" data-i18n="add_thumb_badge">Partagez votre cours</span>
           </div>
           <div class="card-body">
-            <h2 class="card-title" style="color: #110C24;">Vous avez une vidéo de cours à proposer ?</h2>
-            <p class="card-description">Publiez votre contenu sur notre plateforme et aidez des milliers d'élèves à réviser leurs examens.</p>
+            <h2 class="card-title" style="color: #110C24;" data-i18n="add_card_title">Vous avez une vidéo de cours à proposer ?</h2>
+            <p class="card-description" data-i18n="add_card_desc">Publiez votre contenu sur notre plateforme et aidez des milliers d'élèves à réviser leurs examens.</p>
             <div class="card-meta">
-              <span class="meta-item" style="background: rgba(92, 62, 189, 0.08); color: var(--violet-primary);">💡 Gratuit ou Payant</span>
-              <span class="meta-item" style="background: rgba(92, 62, 189, 0.08); color: var(--violet-primary);">⚡ Publication rapide</span>
+              <span class="meta-item" style="background: rgba(92, 62, 189, 0.08); color: var(--violet-primary);" data-i18n="add_meta_1">💡 Gratuit ou Payant</span>
+              <span class="meta-item" style="background: rgba(92, 62, 189, 0.08); color: var(--violet-primary);" data-i18n="add_meta_2">⚡ Publication rapide</span>
             </div>
             <div class="card-footer">
-              <div style="font-size: 13px; font-weight: 800; color: var(--violet-primary);">Devenez créateur</div>
-              <button type="button" onclick="openModal()" class="btn btn-add-action">Proposer une vidéo</button>
+              <div style="font-size: 13px; font-weight: 800; color: var(--violet-primary);" data-i18n="add_footer_label">Devenez créateur</div>
+              <button type="button" onclick="openModal()" class="btn btn-add-action" data-i18n="add_btn">Proposer une vidéo</button>
             </div>
           </div>
         </article>
@@ -696,20 +810,20 @@
         <article class="video-card" data-search="maths terminale raisonnement par recurrence methode exercices bac terminale">
           <div class="video-thumb">
             <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=600&q=80" alt="Terminale Maths Récurrence">
-            <span class="tag-badge">Maths — Terminale</span>
+            <span class="tag-badge" data-i18n="c1_badge">Maths — Terminale</span>
             <div class="play-overlay"><div class="play-icon">▶</div></div>
           </div>
           <div class="card-body">
-            <h2 class="card-title">Le raisonnement par récurrence</h2>
-            <p class="card-description">Explication pas à pas de l'initialisation, de l'hérédité et résolution complète de 3 exercices types du Bac.</p>
+            <h2 class="card-title" data-i18n="c1_title">Le raisonnement par récurrence</h2>
+            <p class="card-description" data-i18n="c1_desc">Explication pas à pas de l'initialisation, de l'hérédité et résolution complète de 3 exercices types du Bac.</p>
             <div class="card-meta">
-              <span class="meta-item">⏱️ Durée : 1h 04m</span>
-              <span class="meta-item">🎥 1 Vidéo HD 1080p</span>
-              <span class="meta-item has-pdf">📄 PDF inclus (Fiche + Corrigés)</span>
+              <span class="meta-item" data-i18n="c1_dur">⏱️ Durée : 1h 04m</span>
+              <span class="meta-item" data-i18n="c1_vid">🎥 1 Vidéo HD 1080p</span>
+              <span class="meta-item has-pdf" data-i18n="c1_pdf">📄 PDF inclus (Fiche + Corrigés)</span>
             </div>
             <div class="card-footer">
               <div class="card-price">9.81 €</div>
-              <a href="https://buy.stripe.com/TON_LIEN_STRIPE_1" class="btn btn-glam" target="_blank" rel="noopener">Acheter la vidéo</a>
+              <a href="https://buy.stripe.com/TON_LIEN_STRIPE_1" class="btn btn-glam" target="_blank" rel="noopener" data-i18n="btn_buy">Acheter la vidéo</a>
             </div>
           </div>
         </article>
@@ -718,20 +832,20 @@
         <article class="video-card" data-search="maths brevet calcul littéral factorisation troisieme 3eme brevet">
           <div class="video-thumb">
             <img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=600&q=80" alt="Brevet Maths Calcul Littéral">
-            <span class="tag-badge">Maths — Brevet (3ème)</span>
+            <span class="tag-badge" data-i18n="c2_badge">Maths — Brevet (3ème)</span>
             <div class="play-overlay"><div class="play-icon">▶</div></div>
           </div>
           <div class="card-body">
-            <h2 class="card-title">Calcul Littéral & Factorisation</h2>
-            <p class="card-description">Maîtrisez le développement, la factorisation et les identités remarquables sans pièges pour le Brevet.</p>
+            <h2 class="card-title" data-i18n="c2_title">Calcul Littéral & Factorisation</h2>
+            <p class="card-description" data-i18n="c2_desc">Maîtrisez le développement, la factorisation et les identités remarquables sans pièges pour le Brevet.</p>
             <div class="card-meta">
-              <span class="meta-item">⏱️ Durée : 53m</span>
-              <span class="meta-item">🎥 1 Vidéo HD</span>
-              <span class="meta-item has-pdf">📄 PDF inclus (Feuille d'exercices)</span>
+              <span class="meta-item" data-i18n="c2_dur">⏱️ Durée : 53m</span>
+              <span class="meta-item" data-i18n="c2_vid">🎥 1 Vidéo HD</span>
+              <span class="meta-item has-pdf" data-i18n="c2_pdf">📄 PDF inclus (Feuille d'exercices)</span>
             </div>
             <div class="card-footer">
               <div class="card-price">9.81 €</div>
-              <a href="https://buy.stripe.com/TON_LIEN_STRIPE_2" class="btn btn-glam" target="_blank" rel="noopener">Acheter la vidéo</a>
+              <a href="https://buy.stripe.com/TON_LIEN_STRIPE_2" class="btn btn-glam" target="_blank" rel="noopener" data-i18n="btn_buy">Acheter la vidéo</a>
             </div>
           </div>
         </article>
@@ -740,26 +854,26 @@
         <article class="video-card" data-search="physique bts sti2d systemes embarques logique combinatoire sequentielle bts">
           <div class="video-thumb">
             <img src="https://images.unsplash.com/photo-1518152006812-edab29b069ac?auto=format&fit=crop&w=600&q=80" alt="Physique BTS STI2D">
-            <span class="tag-badge">Physique — BTS / STI2D</span>
+            <span class="tag-badge" data-i18n="c3_badge">Physique — BTS / STI2D</span>
             <div class="play-overlay"><div class="play-icon">▶</div></div>
           </div>
           <div class="card-body">
-            <h2 class="card-title">Systèmes embarqués : Logique combinatoire</h2>
-            <p class="card-description">Module complet sur les tables de vérité, les chronogrammes et la simplification de Karnaugh.</p>
+            <h2 class="card-title" data-i18n="c3_title">Systèmes embarqués : Logique combinatoire</h2>
+            <p class="card-description" data-i18n="c3_desc">Module complet sur les tables de vérité, les chronogrammes et la simplification de Karnaugh.</p>
             <div class="card-meta">
-              <span class="meta-item">⏱️ Durée : 1h 20m</span>
-              <span class="meta-item">🎥 2 Vidéos HD</span>
-              <span class="meta-item has-pdf">📄 PDF inclus (Résumé de cours)</span>
+              <span class="meta-item" data-i18n="c3_dur">⏱️ Durée : 1h 20m</span>
+              <span class="meta-item" data-i18n="c3_vid">🎥 2 Vidéos HD</span>
+              <span class="meta-item has-pdf" data-i18n="c3_pdf">📄 PDF inclus (Résumé de cours)</span>
             </div>
             <div class="card-footer">
               <div class="card-price">14.90 €</div>
-              <a href="https://buy.stripe.com/TON_LIEN_STRIPE_3" class="btn btn-glam" target="_blank" rel="noopener">Acheter la vidéo</a>
+              <a href="https://buy.stripe.com/TON_LIEN_STRIPE_3" class="btn btn-glam" target="_blank" rel="noopener" data-i18n="btn_buy">Acheter la vidéo</a>
             </div>
           </div>
         </article>
 
         <!-- MESSAGE EN CAS D'AUCUN RÉSULTAT -->
-        <div id="noResultMsg">Aucune vidéo ne correspond à votre recherche 😕</div>
+        <div id="noResultMsg" data-i18n="no_results">Aucune vidéo ne correspond à votre recherche 😕</div>
 
       </div>
     </div>
@@ -771,9 +885,9 @@
       <button type="button" class="modal-close" onclick="closeModal()" aria-label="Fermer">&times;</button>
       
       <div style="text-align: center; margin-bottom: 20px;">
-        <span class="meta-item" style="background: rgba(92, 62, 189, 0.08); color: var(--violet-primary); padding: 6px 14px; border-radius: 100px; font-weight: 800;">Proposition de vidéo</span>
-        <h2 style="font-size: 22px; font-weight: 800; color: var(--text); margin-top: 10px;">Proposez votre vidéo de cours</h2>
-        <p style="color: var(--muted); font-size: 13.5px; margin-top: 4px;">
+        <span class="meta-item" style="background: rgba(92, 62, 189, 0.08); color: var(--violet-primary); padding: 6px 14px; border-radius: 100px; font-weight: 800;" data-i18n="modal_pill">Proposition de vidéo</span>
+        <h2 style="font-size: 22px; font-weight: 800; color: var(--text); margin-top: 10px;" data-i18n="modal_title">Proposez votre vidéo de cours</h2>
+        <p style="color: var(--muted); font-size: 13.5px; margin-top: 4px;" data-i18n="modal_sub">
           Complétez les informations sur vous et téléversez votre vidéo. Validation rapide sous 24h.
         </p>
       </div>
@@ -782,86 +896,86 @@
       <form id="uploadVideoForm" style="display: flex; flex-direction: column; gap: 12px;">
         
         <!-- SECTION 1 : VOS INFORMATIONS -->
-        <div class="form-section-title">1. Informations sur le Formateur</div>
+        <div class="form-section-title" data-i18n="modal_sec1">1. Informations sur le Formateur</div>
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
           <div>
-            <label style="font-weight: 700; font-size: 12px; color: var(--text);">Nom *</label>
+            <label style="font-weight: 700; font-size: 12px; color: var(--text);" data-i18n="lbl_lastname">Nom *</label>
             <input type="text" name="nom" required style="width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); outline: none;">
           </div>
           <div>
-            <label style="font-weight: 700; font-size: 12px; color: var(--text);">Prénom *</label>
+            <label style="font-weight: 700; font-size: 12px; color: var(--text);" data-i18n="lbl_firstname">Prénom *</label>
             <input type="text" name="prenom" required style="width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); outline: none;">
           </div>
         </div>
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
           <div>
-            <label style="font-weight: 700; font-size: 12px; color: var(--text);">Téléphone *</label>
-            <input type="tel" name="telephone" required placeholder="06 00 00 00 00" style="width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); outline: none;">
+            <label style="font-weight: 700; font-size: 12px; color: var(--text);" data-i18n="lbl_phone">Téléphone *</label>
+            <input type="tel" name="telephone" required placeholder="06 00 00 00 00" data-i18n-placeholder="ph_phone" style="width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); outline: none;">
           </div>
           <div>
-            <label style="font-weight: 700; font-size: 12px; color: var(--text);">Email *</label>
-            <input type="email" name="email" required placeholder="votre@email.com" style="width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); outline: none;">
+            <label style="font-weight: 700; font-size: 12px; color: var(--text);" data-i18n="lbl_email">Email *</label>
+            <input type="email" name="email" required placeholder="votre@email.com" data-i18n-placeholder="ph_email" style="width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); outline: none;">
           </div>
         </div>
 
         <!-- SECTION 2 : DÉTAILS DE LA VIDÉO -->
-        <div class="form-section-title">2. Détails du Cours & Vidéo</div>
+        <div class="form-section-title" data-i18n="modal_sec2">2. Détails du Cours & Vidéo</div>
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
           <div>
-            <label style="font-weight: 700; font-size: 12px; color: var(--text);">Titre / Matière *</label>
-            <input type="text" id="titre_cours" name="titre_cours" required placeholder="Ex: Maths — Les Limites" style="width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); outline: none;">
+            <label style="font-weight: 700; font-size: 12px; color: var(--text);" data-i18n="lbl_course_title">Titre / Matière *</label>
+            <input type="text" id="titre_cours" name="titre_cours" required placeholder="Ex: Maths — Les Limites" data-i18n-placeholder="ph_course_title" style="width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); outline: none;">
           </div>
           <div>
-            <label style="font-weight: 700; font-size: 12px; color: var(--text);">Durée de la vidéo *</label>
-            <input type="text" id="duree_video" name="duree_video" required placeholder="Ex: 45 min, 1h15" style="width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); outline: none;">
+            <label style="font-weight: 700; font-size: 12px; color: var(--text);" data-i18n="lbl_duration">Durée de la vidéo *</label>
+            <input type="text" id="duree_video" name="duree_video" required placeholder="Ex: 45 min, 1h15" data-i18n-placeholder="ph_duration" style="width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); outline: none;">
           </div>
         </div>
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
           <div>
-            <label style="font-weight: 700; font-size: 12px; color: var(--text);">Nombre & Format Vidéo *</label>
-            <input type="text" name="format_video" required placeholder="Ex: 1 vidéo HD, 2 épisodes..." style="width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); outline: none;">
+            <label style="font-weight: 700; font-size: 12px; color: var(--text);" data-i18n="lbl_format">Nombre & Format Vidéo *</label>
+            <input type="text" name="format_video" required placeholder="Ex: 1 vidéo HD, 2 épisodes..." data-i18n-placeholder="ph_format" style="width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); outline: none;">
           </div>
           <div>
-            <label style="font-weight: 700; font-size: 12.5px; color: var(--text);">PDF Attaché ? *</label>
+            <label style="font-weight: 700; font-size: 12.5px; color: var(--text);" data-i18n="lbl_pdf">PDF Attaché ? *</label>
             <select name="pdf_attache" required style="width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); background: #fff; outline: none;">
-              <option value="Oui - PDF Inclus">Oui (Exercices / Fiche de cours)</option>
-              <option value="Non - Sans PDF">Non (Vidéo uniquement)</option>
+              <option value="Oui - PDF Inclus" data-i18n="opt_pdf_yes">Oui (Exercices / Fiche de cours)</option>
+              <option value="Non - Sans PDF" data-i18n="opt_pdf_no">Non (Vidéo uniquement)</option>
             </select>
           </div>
         </div>
 
         <div>
-          <label style="font-weight: 700; font-size: 12px; color: var(--text);">Description simple du contenu *</label>
-          <textarea id="description_video" name="description_video" rows="2" required placeholder="Expliquez brièvement ce que l'élève va apprendre dans cette vidéo..." style="width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); font-family: inherit; outline: none; resize: vertical;"></textarea>
+          <label style="font-weight: 700; font-size: 12px; color: var(--text);" data-i18n="lbl_desc">Description simple du contenu *</label>
+          <textarea id="description_video" name="description_video" rows="2" required placeholder="Expliquez brièvement ce que l'élève va apprendre dans cette vidéo..." data-i18n-placeholder="ph_desc" style="width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); font-family: inherit; outline: none; resize: vertical;"></textarea>
         </div>
 
         <!-- SECTION 3 : IMPORTATION & DIFFUSION -->
-        <div class="form-section-title">3. Téléversement & Diffusion</div>
+        <div class="form-section-title" data-i18n="modal_sec3">3. Téléversement & Diffusion</div>
 
         <div>
-          <label style="font-weight: 700; font-size: 12px; color: var(--text);">Sélectionner la vidéo (MP4, WEBM...) *</label>
+          <label style="font-weight: 700; font-size: 12px; color: var(--text);" data-i18n="lbl_file">Sélectionner la vidéo (MP4, WEBM...) *</label>
           <input type="file" id="videoFileInput" name="video" accept="video/*" required style="width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); background: #fff; outline: none;">
         </div>
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
           <div>
-            <label style="font-weight: 700; font-size: 12px; color: var(--text);">Diffusion *</label>
+            <label style="font-weight: 700; font-size: 12px; color: var(--text);" data-i18n="lbl_diffusion">Diffusion *</label>
             <select name="type_diffusion" required style="width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); background: #fff; outline: none;">
-              <option value="Gratuit">Gratuit</option>
-              <option value="Payant">Payant (Vidéo à la vente)</option>
+              <option value="Gratuit" data-i18n="opt_free">Gratuit</option>
+              <option value="Payant" data-i18n="opt_paid">Payant (Vidéo à la vente)</option>
             </select>
           </div>
           <div>
-            <label style="font-weight: 700; font-size: 12px; color: var(--text);">IBAN / Coordonnées (si payant)</label>
+            <label style="font-weight: 700; font-size: 12px; color: var(--text);" data-i18n="lbl_iban">IBAN / Coordonnées (si payant)</label>
             <input type="text" name="iban" placeholder="FR76 XXXX XXXX XXXX XXXX" style="width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); outline: none;">
           </div>
         </div>
 
-        <button type="submit" id="submitBtn" class="btn btn-add-action" style="width: 100%; padding: 12px; margin-top: 10px; text-align: center; justify-content: center;">
+        <button type="submit" id="submitBtn" class="btn btn-add-action" style="width: 100%; padding: 12px; margin-top: 10px; text-align: center; justify-content: center;" data-i18n="modal_submit">
           Envoyer et téléverser la vidéo
         </button>
 
@@ -874,21 +988,21 @@
     <div class="footer-content">
       <div class="footer-col">
         <h3>Cours Live</h3>
-        <p class="footer-slogan">Réfléchir, Comprendre, Réussir.</p>
+        <p class="footer-slogan" data-i18n="footer_slogan">Réfléchir, Comprendre, Réussir.</p>
       </div>
       <div class="footer-col">
-        <h4>Contact</h4>
+        <h4 data-i18n="footer_contact">Contact</h4>
         <p>+33 7 59 04 77 64</p>
         <p><a href="mailto:information@courslive.com">information@courslive.com</a></p>
       </div>
       <div class="footer-col">
-        <h4>Informations</h4>
-        <a href="mentions-legales.html">Mentions légales</a>
-        <a href="politique-confidentialite.html">Politique de confidentialité</a>
-        <button class="btn-cookie-manage" onclick="openCookieBanner()">Gérer les cookies</button>
+        <h4 data-i18n="footer_info">Informations</h4>
+        <a href="mentions-legales.html" data-i18n="footer_legal">Mentions légales</a>
+        <a href="politique-confidentialite.html" data-i18n="footer_privacy">Politique de confidentialité</a>
+        <button type="button" class="btn-cookie-manage" onclick="openCookieBanner()" data-i18n="footer_cookies">Gérer les cookies</button>
       </div>
       <div class="footer-col">
-        <h4>Suivez-nous</h4>
+        <h4 data-i18n="footer_follow">Suivez-nous</h4>
         <div class="social-links">
           <a href="https://www.facebook.com/CoursliveFr/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
             <svg class="social-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10 10 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/></svg>
@@ -902,7 +1016,7 @@
 
     <div class="footer-bottom">
       <div>&copy; 2026 Cours Live</div>
-      <div>Tous droits réservés</div>
+      <div data-i18n="footer_rights">Tous droits réservés</div>
     </div>
   </footer>
 
@@ -916,7 +1030,487 @@
 
   <!-- SCRIPTS -->
   <script>
+    // 0. SYSTÈME DE TRADUCTION AUTOMATIQUE (OS + OPTION DARIJA MAROCAINE + VILLES DYNAMIQUES)
+    const CITY_TRANSLATIONS = {
+      'toulouse': { fr: 'Toulouse', en: 'Toulouse', es: 'Toulouse', ary: 'تولوز' },
+      'paris': { fr: 'Paris', en: 'Paris', es: 'París', ary: 'باريس' },
+      'lyon': { fr: 'Lyon', en: 'Lyon', es: 'Lyon', ary: 'ليون' },
+      'marseille': { fr: 'Marseille', en: 'Marseille', es: 'Marsella', ary: 'مارسيليا' },
+      'bordeaux': { fr: 'Bordeaux', en: 'Bordeaux', es: 'Burdeos', ary: 'بوردو' },
+      'nice': { fr: 'Nice', en: 'Nice', es: 'Niza', ary: 'نيس' },
+      'nantes': { fr: 'Nantes', en: 'Nantes', es: 'Nantes', ary: 'نانت' },
+      'strasbourg': { fr: 'Strasbourg', en: 'Strasbourg', es: 'Estrasburgo', ary: 'ستراسبورغ' },
+      'montpellier': { fr: 'Montpellier', en: 'Montpellier', es: 'Montpellier', ary: 'مونبلييه' },
+      'rennes': { fr: 'Rennes', en: 'Rennes', es: 'Rennes', ary: 'رين' },
+      'lille': { fr: 'Lille', en: 'Lille', es: 'Lille', ary: 'ليل' },
+      'casablanca': { fr: 'Casablanca', en: 'Casablanca', es: 'Casablanca', ary: 'الدار البيضاء' },
+      'rabat': { fr: 'Rabat', en: 'Rabat', es: 'Rabat', ary: 'الرباط' },
+      'marrakech': { fr: 'Marrakech', en: 'Marrakech', es: 'Marrakech', ary: 'مراكش' },
+      'fes': { fr: 'Fès', en: 'Fez', es: 'Fez', ary: 'فاس' },
+      'fès': { fr: 'Fès', en: 'Fez', es: 'Fez', ary: 'فاس' },
+      'tanger': { fr: 'Tanger', en: 'Tangier', es: 'Tánger', ary: 'طنجة' },
+      'agadir': { fr: 'Agadir', en: 'Agadir', es: 'Agadir', ary: 'أكادير' },
+      'meknes': { fr: 'Meknès', en: 'Meknes', es: 'Mequinez', ary: 'مكناس' },
+      'meknès': { fr: 'Meknès', en: 'Meknes', es: 'Mequinez', ary: 'مكناس' },
+      'oujda': { fr: 'Oujda', en: 'Oujda', es: 'Uchda', ary: 'وجدة' }
+    };
+
+    function getLocalizedCityName(rawCity, lang) {
+      if (!rawCity || !rawCity.trim()) {
+        return lang === 'ary' ? 'تولوز' : 'Toulouse';
+      }
+      const trimmed = rawCity.trim();
+      const normalized = trimmed.toLowerCase();
+      if (CITY_TRANSLATIONS[normalized] && CITY_TRANSLATIONS[normalized][lang]) {
+        return CITY_TRANSLATIONS[normalized][lang];
+      }
+      return trimmed;
+    }
+
+    function detectCityName(lang) {
+      const urlParams = new URLSearchParams(window.location.search);
+      const paramCity = urlParams.get('city');
+      if (paramCity && paramCity.trim()) {
+        const cleanCity = decodeURIComponent(paramCity.trim());
+        localStorage.setItem('courslive_city', cleanCity);
+        return getLocalizedCityName(cleanCity, lang);
+      }
+
+      const savedCity = localStorage.getItem('courslive_city');
+      if (savedCity && savedCity.trim()) {
+        return getLocalizedCityName(savedCity.trim(), lang);
+      }
+
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        if (tz.includes('Casablanca') || tz.includes('El_Aaiun')) {
+          return getLocalizedCityName('Casablanca', lang);
+        }
+        if (tz.includes('Europe/')) {
+          const parts = tz.split('/');
+          const tzCity = parts[parts.length - 1].replace(/_/g, ' ');
+          if (CITY_TRANSLATIONS[tzCity.toLowerCase()]) {
+            return getLocalizedCityName(tzCity, lang);
+          }
+        }
+      } catch (e) {}
+
+      return getLocalizedCityName('Toulouse', lang);
+    }
+
+    function buildDynamicPageTitle(lang, city) {
+      const templates = {
+        ary: `فيديوهات الدروس والتكوينات فـ الماط، الفيزيك وعلوم المهندس | ${city} وأونلاين | Cours Live`,
+        fr: `Cours Live — Formations & Vidéos à la demande (${city} & En Ligne)`,
+        en: `Cours Live — On-Demand Courses & Video Lessons (${city} & Online)`,
+        es: `Cours Live — Formaciones y Vídeos a la carta (${city} y Online)`
+      };
+      return templates[lang] || templates.fr;
+    }
+
+    const TRANSLATIONS = {
+      fr: {
+        dir: 'ltr',
+        nav_courses: 'Cours particuliers',
+        nav_find_tutor: 'Trouver un professeur',
+        nav_videos: 'Tutos vidéo',
+        nav_reviews: 'Avis',
+        nav_contact: 'Contact',
+        nav_book: 'Réserver',
+        hero_title: 'Trouvez la <span class="accent">vidéo de cours</span> idéale !',
+        ph_subject: 'Matière, chapitre (ex: Récurrence, Physique)...',
+        ph_level: 'Niveau (ex: Terminale, BTS, Brevet)...',
+        btn_search: 'Rechercher',
+        add_thumb_badge: 'Partagez votre cours',
+        add_card_title: 'Vous avez une vidéo de cours à proposer ?',
+        add_card_desc: "Publiez votre contenu sur notre plateforme et aidez des milliers d'élèves à réviser leurs examens.",
+        add_meta_1: '💡 Gratuit ou Payant',
+        add_meta_2: '⚡ Publication rapide',
+        add_footer_label: 'Devenez créateur',
+        add_btn: 'Proposer une vidéo',
+        c1_badge: 'Maths — Terminale',
+        c1_title: 'Le raisonnement par récurrence',
+        c1_desc: "Explication pas à pas de l'initialisation, de l'hérédité et résolution complète de 3 exercices types du Bac.",
+        c1_dur: '⏱️ Durée : 1h 04m',
+        c1_vid: '🎥 1 Vidéo HD 1080p',
+        c1_pdf: '📄 PDF inclus (Fiche + Corrigés)',
+        c2_badge: 'Maths — Brevet (3ème)',
+        c2_title: 'Calcul Littéral & Factorisation',
+        c2_desc: 'Maîtrisez le développement, la factorisation et les identités remarquables sans pièges pour le Brevet.',
+        c2_dur: '⏱️ Durée : 53m',
+        c2_vid: '🎥 1 Vidéo HD',
+        c2_pdf: "📄 PDF inclus (Feuille d'exercices)",
+        c3_badge: 'Physique — BTS / STI2D',
+        c3_title: 'Systèmes embarqués : Logique combinatoire',
+        c3_desc: 'Module complet sur les tables de vérité, les chronogrammes et la simplification de Karnaugh.',
+        c3_dur: '⏱️ Durée : 1h 20m',
+        c3_vid: '🎥 2 Vidéos HD',
+        c3_pdf: '📄 PDF inclus (Résumé de cours)',
+        btn_buy: 'Acheter la vidéo',
+        no_results: 'Aucune vidéo ne correspond à votre recherche 😕',
+        modal_pill: 'Proposition de vidéo',
+        modal_title: 'Proposez votre vidéo de cours',
+        modal_sub: 'Complétez les informations sur vous et téléversez votre vidéo. Validation rapide sous 24h.',
+        modal_sec1: '1. Informations sur le Formateur',
+        lbl_lastname: 'Nom *',
+        lbl_firstname: 'Prénom *',
+        lbl_phone: 'Téléphone *',
+        lbl_email: 'Email *',
+        ph_phone: '06 00 00 00 00',
+        ph_email: 'votre@email.com',
+        modal_sec2: '2. Détails du Cours & Vidéo',
+        lbl_course_title: 'Titre / Matière *',
+        ph_course_title: 'Ex: Maths — Les Limites',
+        lbl_duration: 'Durée de la vidéo *',
+        ph_duration: 'Ex: 45 min, 1h15',
+        lbl_format: 'Nombre & Format Vidéo *',
+        ph_format: 'Ex: 1 vidéo HD, 2 épisodes...',
+        lbl_pdf: 'PDF Attaché ? *',
+        opt_pdf_yes: 'Oui (Exercices / Fiche de cours)',
+        opt_pdf_no: 'Non (Vidéo uniquement)',
+        lbl_desc: 'Description simple du contenu *',
+        ph_desc: "Expliquez brièvement ce que l'élève va apprendre dans cette vidéo...",
+        modal_sec3: '3. Téléversement & Diffusion',
+        lbl_file: 'Sélectionner la vidéo (MP4, WEBM...) *',
+        lbl_diffusion: 'Diffusion *',
+        opt_free: 'Gratuit',
+        opt_paid: 'Payant (Vidéo à la vente)',
+        lbl_iban: 'IBAN / Coordonnées (si payant)',
+        modal_submit: 'Envoyer et téléverser la vidéo',
+        footer_slogan: 'Réfléchir, Comprendre, Réussir.',
+        footer_contact: 'Contact',
+        footer_info: 'Informations',
+        footer_legal: 'Mentions légales',
+        footer_privacy: 'Politique de confidentialité',
+        footer_cookies: 'Gérer les cookies',
+        footer_follow: 'Suivez-nous',
+        footer_rights: 'Tous droits réservés'
+      },
+      en: {
+        dir: 'ltr',
+        nav_courses: 'Private Tutoring',
+        nav_find_tutor: 'Find a Tutor',
+        nav_videos: 'Video Tutorials',
+        nav_reviews: 'Reviews',
+        nav_contact: 'Contact',
+        nav_book: 'Book Now',
+        hero_title: 'Find the ideal <span class="accent">course video</span>!',
+        ph_subject: 'Subject, topic (e.g. Induction, Physics)...',
+        ph_level: 'Grade / Level (e.g. High School, BSc)...',
+        btn_search: 'Search',
+        add_thumb_badge: 'Share your course',
+        add_card_title: 'Have a course video to submit?',
+        add_card_desc: 'Publish your lesson on our platform and help students revise effectively for their exams.',
+        add_meta_1: '💡 Free or Paid',
+        add_meta_2: '⚡ Fast review',
+        add_footer_label: 'Become a creator',
+        add_btn: 'Submit a video',
+        c1_badge: 'Maths — Final Year',
+        c1_title: 'Proof by Mathematical Induction',
+        c1_desc: 'Step-by-step breakdown of base case, inductive step and full solutions to 3 exam-style problems.',
+        c1_dur: '⏱️ Duration: 1h 04m',
+        c1_vid: '🎥 1 HD 1080p Video',
+        c1_pdf: '📄 PDF included (Notes + Solutions)',
+        c2_badge: 'Maths — Middle School',
+        c2_title: 'Algebraic Expressions & Factoring',
+        c2_desc: 'Master expanding, factoring and notable identities with zero traps.',
+        c2_dur: '⏱️ Duration: 53m',
+        c2_vid: '🎥 1 HD Video',
+        c2_pdf: '📄 PDF included (Practice sheet)',
+        c3_badge: 'Physics — Higher Ed',
+        c3_title: 'Embedded Systems: Combinational Logic',
+        c3_desc: 'Complete module on truth tables, timing diagrams and Karnaugh map simplification.',
+        c3_dur: '⏱️ Duration: 1h 20m',
+        c3_vid: '🎥 2 HD Videos',
+        c3_pdf: '📄 PDF included (Summary sheet)',
+        btn_buy: 'Buy video',
+        no_results: 'No videos match your search 😕',
+        modal_pill: 'Video Submission',
+        modal_title: 'Submit your course video',
+        modal_sub: 'Fill in your details and upload your video. Reviewed within 24h.',
+        modal_sec1: '1. Instructor Information',
+        lbl_lastname: 'Last Name *',
+        lbl_firstname: 'First Name *',
+        lbl_phone: 'Phone *',
+        lbl_email: 'Email *',
+        ph_phone: '+33 6 00 00 00 00',
+        ph_email: 'you@email.com',
+        modal_sec2: '2. Course & Video Details',
+        lbl_course_title: 'Title / Subject *',
+        ph_course_title: 'e.g. Maths — Limits',
+        lbl_duration: 'Video duration *',
+        ph_duration: 'e.g. 45 min, 1h15',
+        lbl_format: 'Count & Video Format *',
+        ph_format: 'e.g. 1 HD video, 2 parts...',
+        lbl_pdf: 'PDF Attached? *',
+        opt_pdf_yes: 'Yes (Exercises / Summary)',
+        opt_pdf_no: 'No (Video only)',
+        lbl_desc: 'Short description *',
+        ph_desc: 'Briefly explain what students will learn in this video...',
+        modal_sec3: '3. Upload & Distribution',
+        lbl_file: 'Select video (MP4, WEBM...) *',
+        lbl_diffusion: 'Access type *',
+        opt_free: 'Free',
+        opt_paid: 'Paid (For sale)',
+        lbl_iban: 'IBAN / Payment details (if paid)',
+        modal_submit: 'Send and upload video',
+        footer_slogan: 'Think, Understand, Succeed.',
+        footer_contact: 'Contact',
+        footer_info: 'Information',
+        footer_legal: 'Legal notice',
+        footer_privacy: 'Privacy policy',
+        footer_cookies: 'Manage cookies',
+        footer_follow: 'Follow us',
+        footer_rights: 'All rights reserved'
+      },
+      es: {
+        dir: 'ltr',
+        nav_courses: 'Clases particulares',
+        nav_find_tutor: 'Buscar profesor',
+        nav_videos: 'Tutoriales en vídeo',
+        nav_reviews: 'Opiniones',
+        nav_contact: 'Contacto',
+        nav_book: 'Reservar',
+        hero_title: '¡Encuentra el <span class="accent">vídeo de clase</span> ideal!',
+        ph_subject: 'Asignatura, tema (ej: Inducción, Física)...',
+        ph_level: 'Nivel (ej: Bachillerato, Grado)...',
+        btn_search: 'Buscar',
+        add_thumb_badge: 'Comparte tu clase',
+        add_card_title: '¿Tienes un vídeo de clase para proponer?',
+        add_card_desc: 'Publica tu contenido en nuestra plataforma y ayuda a miles de alumnos a preparar sus exámenes.',
+        add_meta_1: '💡 Gratis o de pago',
+        add_meta_2: '⚡ Publicación rápida',
+        add_footer_label: 'Hazte creador',
+        add_btn: 'Proponer un vídeo',
+        c1_badge: 'Mates — Bachillerato',
+        c1_title: 'Razonamiento por inducción',
+        c1_desc: 'Explicación paso a paso de la base, el paso inductivo y resolución de 3 ejercicios clave.',
+        c1_dur: '⏱️ Duración: 1h 04m',
+        c1_vid: '🎥 1 Vídeo HD 1080p',
+        c1_pdf: '📄 PDF incluido (Ficha + Soluciones)',
+        c2_badge: 'Mates — Secundaria',
+        c2_title: 'Cálculo literal y factorización',
+        c2_desc: 'Domina el desarrollo, la factorización y las identidades notables sin errores.',
+        c2_dur: '⏱️ Duración: 53m',
+        c2_vid: '🎥 1 Vídeo HD',
+        c2_pdf: '📄 PDF incluido (Hoja de ejercicios)',
+        c3_badge: 'Física — Superior',
+        c3_title: 'Sistemas embebidos: Lógica combinacional',
+        c3_desc: 'Módulo completo sobre tablas de verdad, cronogramas y mapas de Karnaugh.',
+        c3_dur: '⏱️ Duración: 1h 20m',
+        c3_vid: '🎥 2 Vídeos HD',
+        c3_pdf: '📄 PDF incluido (Resumen)',
+        btn_buy: 'Comprar vídeo',
+        no_results: 'Ningún vídeo coincide con tu búsqueda 😕',
+        modal_pill: 'Propuesta de vídeo',
+        modal_title: 'Propón tu vídeo de clase',
+        modal_sub: 'Completa tus datos y sube tu vídeo. Revisión rápida en 24h.',
+        modal_sec1: '1. Datos del formador',
+        lbl_lastname: 'Apellidos *',
+        lbl_firstname: 'Nombre *',
+        lbl_phone: 'Teléfono *',
+        lbl_email: 'Correo electrónico *',
+        ph_phone: '600 00 00 00',
+        ph_email: 'tu@email.com',
+        modal_sec2: '2. Detalles del curso y vídeo',
+        lbl_course_title: 'Título / Asignatura *',
+        ph_course_title: 'Ej: Mates — Límites',
+        lbl_duration: 'Duración del vídeo *',
+        ph_duration: 'Ej: 45 min, 1h15',
+        lbl_format: 'Cantidad y formato *',
+        ph_format: 'Ej: 1 vídeo HD, 2 partes...',
+        lbl_pdf: '¿PDF adjunto? *',
+        opt_pdf_yes: 'Sí (Ejercicios / Resumen)',
+        opt_pdf_no: 'No (Solo vídeo)',
+        lbl_desc: 'Descripción breve *',
+        ph_desc: 'Explica brevemente qué aprenderá el alumno en este vídeo...',
+        modal_sec3: '3. Subida y difusión',
+        lbl_file: 'Seleccionar vídeo (MP4, WEBM...) *',
+        lbl_diffusion: 'Difusión *',
+        opt_free: 'Gratis',
+        opt_paid: 'De pago',
+        lbl_iban: 'IBAN / Datos (si es de pago)',
+        modal_submit: 'Enviar y subir vídeo',
+        footer_slogan: 'Reflexionar, Comprender, Triunfar.',
+        footer_contact: 'Contacto',
+        footer_info: 'Información',
+        footer_legal: 'Aviso legal',
+        footer_privacy: 'Política de privacidad',
+        footer_cookies: 'Gestionar cookies',
+        footer_follow: 'Síguenos',
+        footer_rights: 'Todos los derechos reservados'
+      },
+      ary: {
+        dir: 'rtl',
+        nav_courses: 'الدروس الخصوصية',
+        nav_find_tutor: 'قلب على أستاذ',
+        nav_videos: 'فيديوهات الشرح',
+        nav_reviews: 'آراء التلاميذ',
+        nav_contact: 'تواصل معنا',
+        nav_book: 'حجز حصة',
+        hero_title: 'لقى <span class="accent">فيديو الدرس</span> اللي مناسب ليك!',
+        ph_subject: 'المادة أو الدرس (مثال: الترجع، الفيزيك)...',
+        ph_level: 'المستوى (مثال: الباك، الإعدادي)...',
+        btn_search: 'قلب دابا',
+        add_thumb_badge: 'شارك الدرس ديالك',
+        add_card_title: 'عندك شي فيديو ديال الشرح بغيتي تبارطاجيه؟',
+        add_card_desc: 'حط الدروس ديالك فـ المنصة وعاون بزاف ديال التلاميذ باش يوجدو مزيان للامتحانات.',
+        add_meta_1: '💡 فابور أو بالخلاص',
+        add_meta_2: '⚡ نشر سريع',
+        add_footer_label: 'ولي مكون معانا',
+        add_btn: 'اقترح فيديو',
+        c1_badge: 'الماط — الباكالوريا',
+        c1_title: 'الاستدلال بالترجع (Récurrence)',
+        c1_desc: 'شرح مبسط خطوة بخطوة للمرحلة الأولى والوراثة مع حل كامل لـ 3 تمارين نموذجية.',
+        c1_dur: '⏱️ المدة: 1h 04m',
+        c1_vid: '🎥 فيديو HD 1080p',
+        c1_pdf: '📄 PDF معاه (ملخص + تصحيح)',
+        c2_badge: 'الماط — الإعدادي',
+        c2_title: 'الحساب الحرفي والتعميل',
+        c2_desc: 'ضبط النشر، التعميل والمتطابقات الهامة بلا أخطاء فـ الامتحانات.',
+        c2_dur: '⏱️ المدة: 53m',
+        c2_vid: '🎥 فيديو HD',
+        c2_pdf: '📄 PDF معاه (سلسلة تمارين)',
+        c3_badge: 'الفيزيك — التعليم العالي',
+        c3_title: 'الأنظمة المدمجة: المنطق التوافقي',
+        c3_desc: 'درس شامل على جداول الحقيقة، المخططات الزمنية وتبسيط كارنو.',
+        c3_dur: '⏱️ المدة: 1h 20m',
+        c3_vid: '🎥 2 فيديوهات HD',
+        c3_pdf: '📄 PDF معاه (ملخص الدرس)',
+        btn_buy: 'شري الفيديو',
+        no_results: 'ما كاين حتى فيديو كيطابق البحث ديالك 😕',
+        modal_pill: 'اقتراح فيديو',
+        modal_title: 'اقترح فيديو الدرس ديالك',
+        modal_sub: 'عمّر المعلومات ديالك وحط الفيديو. كيتراجع بسرعة فـ أقل من 24 ساعة.',
+        modal_sec1: '1. معلومات الأستاذ / المكون',
+        lbl_lastname: 'الاسم العائلي (الكنية) *',
+        lbl_firstname: 'الاسم الشخصي *',
+        lbl_phone: 'الهاتف / واتساب *',
+        lbl_email: 'البريد الإلكتروني *',
+        ph_phone: '06 00 00 00 00',
+        ph_email: 'email@exemple.com',
+        modal_sec2: '2. تفاصيل الدرس والفيديو',
+        lbl_course_title: 'العنوان / المادة *',
+        ph_course_title: 'مثال: الماط — النهايات',
+        lbl_duration: 'مدة الفيديو *',
+        ph_duration: 'مثال: 45 دقيقة، 1h15',
+        lbl_format: 'العدد وصيغة الفيديو *',
+        ph_format: 'مثال: فيديو HD، جزأين...',
+        lbl_pdf: 'واش كاين ملف PDF؟ *',
+        opt_pdf_yes: 'إيه (تمارين / ملخص)',
+        opt_pdf_no: 'لا (فيديو بوحدو)',
+        lbl_desc: 'وصف مختصر للمحتوى *',
+        ph_desc: 'شرح باختصار شنو غادي يستافد التلميذ فـ هاد الفيديو...',
+        modal_sec3: '3. رفع الفيديو والنشر',
+        lbl_file: 'اختار الفيديو (MP4, WEBM...) *',
+        lbl_diffusion: 'نوع النشر *',
+        opt_free: 'فابور (مجاني)',
+        opt_paid: 'بالخلاص (للبيع)',
+        lbl_iban: 'IBAN / معلومات الأداء (إلى كان بالخلاص)',
+        modal_submit: 'إرسال ورفع الفيديو',
+        footer_slogan: 'فكّر، افهم، وانجح.',
+        footer_contact: 'تواصل معنا',
+        footer_info: 'معلومات',
+        footer_legal: 'إشعارات قانونية',
+        footer_privacy: 'سياسة الخصوصية',
+        footer_cookies: 'إعدادات الكوكيز',
+        footer_follow: 'تابعنا',
+        footer_rights: 'جميع الحقوق محفوظة'
+      }
+    };
+
+    const languageSelector = document.getElementById('languageSelector');
+    const moroccoDarijaBanner = document.getElementById('moroccoDarijaBanner');
+    const switchToDarijaBtn = document.getElementById('switchToDarijaBtn');
+    const dismissDarijaBtn = document.getElementById('dismissDarijaBtn');
+
+    function isVisitorInMorocco() {
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        const langs = (navigator.languages || [navigator.language || '']).join(',').toLowerCase();
+        return tz.includes('Casablanca') || tz.includes('El_Aaiun') || langs.includes('-ma') || langs.startsWith('ar');
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function detectInitialLanguage() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const paramLang = urlParams.get('lang');
+      if (paramLang && TRANSLATIONS[paramLang]) return paramLang;
+
+      const saved = localStorage.getItem('courslive_lang');
+      if (saved && TRANSLATIONS[saved]) return saved;
+
+      const rawLang = (navigator.languages && navigator.languages[0]) || navigator.language || 'fr';
+      const lower = rawLang.toLowerCase();
+      if (lower.startsWith('ary') || lower === 'ar-ma') return 'ary';
+      const shortLang = lower.slice(0, 2);
+      return TRANSLATIONS[shortLang] ? shortLang : 'fr';
+    }
+
+    function injectCity(text, city) {
+      return text.replace(/\{city\}/g, city);
+    }
+
+    function applyLanguage(lang, saveChoice = false) {
+      const chosen = TRANSLATIONS[lang] ? lang : 'fr';
+      const dict = TRANSLATIONS[chosen];
+      const activeCity = detectCityName(chosen);
+
+      document.documentElement.lang = chosen;
+      document.documentElement.dir = dict.dir || 'ltr';
+      document.title = buildDynamicPageTitle(chosen, activeCity);
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = injectCity(dict[key], activeCity);
+      });
+
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-html');
+        if (dict[key]) el.innerHTML = injectCity(dict[key], activeCity);
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) el.setAttribute('placeholder', injectCity(dict[key], activeCity));
+      });
+
+      if (languageSelector) languageSelector.value = chosen;
+      if (saveChoice) localStorage.setItem('courslive_lang', chosen);
+      if (chosen === 'ary' && moroccoDarijaBanner) {
+        moroccoDarijaBanner.classList.remove('active');
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
+      const initialLang = detectInitialLanguage();
+      applyLanguage(initialLang, false);
+
+      if (isVisitorInMorocco() && initialLang !== 'ary' && !localStorage.getItem('courslive_darija_dismissed') && moroccoDarijaBanner) {
+        moroccoDarijaBanner.classList.add('active');
+      }
+
+      if (languageSelector) {
+        languageSelector.addEventListener('change', (e) => {
+          applyLanguage(e.target.value, true);
+        });
+      }
+
+      if (switchToDarijaBtn) {
+        switchToDarijaBtn.addEventListener('click', () => {
+          applyLanguage('ary', true);
+        });
+      }
+
+      if (dismissDarijaBtn && moroccoDarijaBanner) {
+        dismissDarijaBtn.addEventListener('click', () => {
+          moroccoDarijaBanner.classList.remove('active');
+          localStorage.setItem('courslive_darija_dismissed', 'true');
+        });
+      }
+
       /* Menu mobile */
       const menuToggle = document.getElementById('menuToggle');
       const mainNav = document.getElementById('mainNav');
