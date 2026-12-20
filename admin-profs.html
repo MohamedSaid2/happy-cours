@@ -331,6 +331,16 @@
         .replaceAll("'", "&#39;");
     }
 
+    async function readErrorMessage(res, fallback) {
+      try {
+        const data = await res.clone().json();
+        if (data && data.error) return `${fallback} : ${data.error}`;
+      } catch {
+        // Ignorer si la réponse n'est pas du JSON
+      }
+      return fallback;
+    }
+
     async function apiFetch(path, options = {}) {
       const token = getToken();
       const res = await fetch(`${API_BASE}${path}`, {
@@ -361,9 +371,11 @@
       profList.innerHTML = "<p style='color: var(--muted);'>Chargement des profils...</p>";
       try {
         const res = await apiFetch("/api/admin/profs");
-        if (!res.ok) throw new Error(`Erreur API (${res.status})`);
+        if (!res.ok) throw new Error(await readErrorMessage(res, `Erreur API (${res.status})`));
         const data = await res.json();
-        allProfs = Array.isArray(data) ? data : (data.profs || data.items || []);
+        allProfs = Array.isArray(data)
+          ? data
+          : (data.professeurs || data.profs || data.items || []);
         renderStats();
         renderList();
       } catch (err) {
@@ -410,10 +422,10 @@
         const statusClass = `status-${p.statut || "en_attente"}`;
 
         const diplomeButtons = diplomas
-          .filter(d => d.fichier_cle || d.file_key || d.cle)
+          .filter(d => d.justificatif_key || d.fichier_cle || d.file_key || d.cle)
           .map((d, idx) => {
-            const key = d.fichier_cle || d.file_key || d.cle;
-            const label = d.intitule || d.titre || `Justificatif ${idx + 1}`;
+            const key = d.justificatif_key || d.fichier_cle || d.file_key || d.cle;
+            const label = d.titre || d.intitule || `Justificatif ${idx + 1}`;
             return `<button class="btn-secondary" type="button" data-doc-key="${escapeHtml(key)}">📄 ${escapeHtml(label)}</button>`;
           })
           .join("");
@@ -455,7 +467,7 @@
     async function openPrivateDoc(key) {
       try {
         const res = await apiFetch(`/api/admin/diplomes/${encodeURIComponent(key)}`);
-        if (!res.ok) throw new Error(`Impossible de charger le justificatif (${res.status})`);
+        if (!res.ok) throw new Error(await readErrorMessage(res, `Impossible de charger le justificatif (${res.status})`));
         const blob = await res.blob();
         const url = URL.createObjectURL(blob);
         window.open(url, "_blank", "noopener");
@@ -489,7 +501,7 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ statut: nextStatus })
           });
-          if (!res.ok) throw new Error(`Échec mise à jour (${res.status})`);
+          if (!res.ok) throw new Error(await readErrorMessage(res, `Échec mise à jour (${res.status})`));
           showFeedback(`Profil #${id} passé en "${nextStatus}".`);
           await loadProfs();
         } else if (action === "delete") {
@@ -498,7 +510,7 @@
           const res = await apiFetch(`/api/admin/profs/${encodeURIComponent(id)}`, {
             method: "DELETE"
           });
-          if (!res.ok) throw new Error(`Échec suppression (${res.status})`);
+          if (!res.ok) throw new Error(await readErrorMessage(res, `Échec suppression (${res.status})`));
           showFeedback(`Profil #${id} supprimé.`);
           await loadProfs();
         }
