@@ -10,7 +10,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cours Live — Trouvez votre professeur particulier</title>
   <meta name="description" content="Trouvez le professeur particulier idéal en Mathématiques, Physique et SI chez Cours Live.">
-  
+
   <!-- POLICES GOOGLE FONTS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -499,7 +499,7 @@
     .prof-photo-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.85) 100%);
+      background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.0) 40%, rgba(0,0,0,0.85) 100%);
     }
 
     .badge-fast {
@@ -535,7 +535,6 @@
       font-size: 14px;
     }
 
-    /* CONTENEUR EN BAS DE LA PHOTO */
     .prof-photo-bottom-bar {
       position: relative;
       z-index: 2;
@@ -710,8 +709,8 @@
       font-size: 14px;
     }
 
-    .footer-col p, 
-    .footer-col a, 
+    .footer-col p,
+    .footer-col a,
     .btn-cookie-manage {
       color: #e2e8f0;
       text-decoration: none;
@@ -726,7 +725,7 @@
       transition: color 0.2s ease-in-out;
     }
 
-    .footer-col a:hover, 
+    .footer-col a:hover,
     .btn-cookie-manage:hover {
       color: #a78bfa;
       text-decoration: underline;
@@ -911,7 +910,7 @@
   <section class="hero-search-section">
     <div class="wrap">
       <h1 class="hero-title"><span data-i18n="hero_title_prefix">Trouvez le professeur particulier</span> <span class="accent" data-i18n="hero_title_accent">idéal !</span></h1>
-      
+
       <div class="search-bar-container">
         <div class="search-input-group">
           <span>🔍</span>
@@ -946,47 +945,47 @@
   <main>
     <div class="wrap">
       <div class="layout-grid">
-        
+
         <!-- SIDEBAR DE FILTRES -->
         <aside class="filters-sidebar">
           <div class="filter-group">
-              <h3 data-i18n="filter_place_title">Lieux des cours</h3>
-              <label class="filter-option">
-                  <input type="radio" name="lieu" value="all" checked> <span data-i18n="filter_place_all">Indifférent ✨</span>
-              </label>
-              <label class="filter-option">
-                  <input type="radio" name="lieu" value="en-ligne"> <span data-i18n="filter_place_online">En ligne 💻</span>
-              </label>
-              <label class="filter-option">
-                  <input type="radio" name="lieu" value="a-domicile"> <span data-i18n="filter_place_home">À domicile 🏡</span>
-              </label>
+            <h3 data-i18n="filter_place_title">Lieux des cours</h3>
+            <label class="filter-option">
+              <input type="radio" name="lieu" value="all" checked> <span data-i18n="filter_place_all">Indifférent ✨</span>
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="lieu" value="en-ligne"> <span data-i18n="filter_place_online">En ligne 💻</span>
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="lieu" value="a-domicile"> <span data-i18n="filter_place_home">À domicile 🏡</span>
+            </label>
           </div>
 
           <div class="filter-group">
-              <h3 data-i18n="filter_level_title">Niveau</h3>
-              <label class="filter-option"><input type="checkbox" class="filter-level" value="primaire"> <span data-i18n="lvl_primary">Primaire</span></label>
-              <label class="filter-option"><input type="checkbox" class="filter-level" value="college"> <span data-i18n="lvl_middle">Collège</span></label>
-              <label class="filter-option"><input type="checkbox" class="filter-level" value="lycee"> <span data-i18n="lvl_high">Lycée</span></label>
-              <label class="filter-option"><input type="checkbox" class="filter-level" value="prepa"> <span data-i18n="lvl_prepa">Prépa</span></label>
-              <label class="filter-option"><input type="checkbox" class="filter-level" value="superieur"> <span data-i18n="lvl_higher">Supérieur</span></label>
+            <h3 data-i18n="filter_level_title">Niveau</h3>
+            <label class="filter-option"><input type="checkbox" class="filter-level" value="primaire"> <span data-i18n="lvl_primary">Primaire</span></label>
+            <label class="filter-option"><input type="checkbox" class="filter-level" value="college"> <span data-i18n="lvl_middle">Collège</span></label>
+            <label class="filter-option"><input type="checkbox" class="filter-level" value="lycee"> <span data-i18n="lvl_high">Lycée</span></label>
+            <label class="filter-option"><input type="checkbox" class="filter-level" value="prepa"> <span data-i18n="lvl_prepa">Prépa</span></label>
+            <label class="filter-option"><input type="checkbox" class="filter-level" value="superieur"> <span data-i18n="lvl_higher">Supérieur</span></label>
           </div>
 
           <div class="filter-group">
-              <h3 data-i18n="filter_price_title">Tarif horaire</h3>
-              <div class="price-range-inputs">
-                  <input type="text" id="priceMin" class="price-input" placeholder="Min €" data-i18n-placeholder="ph_min_price" value="0 €">
-                  <input type="text" id="priceMax" class="price-input" placeholder="Max €" data-i18n-placeholder="ph_max_price" value="60 €">
-              </div>
+            <h3 data-i18n="filter_price_title">Tarif horaire</h3>
+            <div class="price-range-inputs">
+              <input type="text" id="priceMin" class="price-input" placeholder="Min €" data-i18n-placeholder="ph_min_price" value="0 €">
+              <input type="text" id="priceMax" class="price-input" placeholder="Max €" data-i18n-placeholder="ph_max_price" value="60 €">
+            </div>
           </div>
 
           <div class="filter-group">
-              <h3 data-i18n="filter_options_title">Options</h3>
-              <label class="filter-option">
-                  <input type="checkbox" id="filterVerified" class="filter-option-checkbox" value="verified"> <span data-i18n="opt_verified">Professeurs vérifiés ✓</span>
-              </label>
-              <label class="filter-option">
-                  <input type="checkbox" id="filterFastResponse" class="filter-option-checkbox" value="fast"> <span data-i18n="opt_fast">Réponse rapide ⚡</span>
-              </label>
+            <h3 data-i18n="filter_options_title">Options</h3>
+            <label class="filter-option">
+              <input type="checkbox" id="filterVerified" class="filter-option-checkbox" value="verified"> <span data-i18n="opt_verified">Professeurs vérifiés ✓</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" id="filterFastResponse" class="filter-option-checkbox" value="fast"> <span data-i18n="opt_fast">Réponse rapide ⚡</span>
+            </label>
           </div>
         </aside>
 
@@ -1068,6 +1067,8 @@
   </a>
 
 <script>
+  const WORKER_API_BASE = 'https://courslive-api.courslive-api.workers.dev';
+
   const CITY_TRANSLATIONS = {
     'toulouse': { fr: 'Toulouse', en: 'Toulouse', es: 'Toulouse', ary: 'تولوز' },
     'paris': { fr: 'Paris', en: 'Paris', es: 'París', ary: 'باريس' },
@@ -1336,6 +1337,35 @@
   let currentLang = 'fr';
   let loadedProfsData = [];
 
+  function parseJsonList(val, fallback = []) {
+    if (Array.isArray(val)) return val;
+    if (typeof val === 'string' && val.trim()) {
+      try {
+        const parsed = JSON.parse(val);
+        if (Array.isArray(parsed)) return parsed;
+      } catch (_) {}
+      return val.split(',').map(s => s.trim()).filter(Boolean);
+    }
+    return fallback;
+  }
+
+  function normalizeProfFromApi(prof) {
+    const modes = parseJsonList(prof.modes_json ?? prof.modes, ['En ligne']);
+    const niveauxArr = parseJsonList(prof.niveaux_json ?? prof.niveaux, []);
+    const tarifPrimaire = prof.tarif_en_ligne_primaire ?? prof.tarif_primaire ?? 0;
+    const tarifCollege = prof.tarif_en_ligne_college ?? prof.tarif_college ?? 0;
+    const tarifLycee = prof.tarif_en_ligne_lycee ?? prof.tarif_lycee ?? 0;
+
+    return {
+      ...prof,
+      modes,
+      niveaux: niveauxArr.length ? niveauxArr.join(' ').toLowerCase() : (prof.niveaux || 'primaire college lycee'),
+      tarif_primaire: tarifPrimaire,
+      tarif_college: tarifCollege,
+      tarif_lycee: tarifLycee
+    };
+  }
+
   function t(key, vars = {}) {
     const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.fr;
     let str = dict[key] || TRANSLATIONS.fr[key] || key;
@@ -1425,11 +1455,17 @@
 
     if (!profs || profs.length === 0) {
       grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; padding: 20px;">${t('no_profs_found')}</p>`;
+      window.dispatchEvent(new Event('apply-all-filters'));
       return;
     }
 
-    grid.innerHTML = profs.map((prof, index) => {
-      const price = prof.tarif_primaire || prof.tarif_college || prof.tarif_lycee || 20;
+    grid.innerHTML = profs.map((rawProf, index) => {
+      const prof = normalizeProfFromApi(rawProf);
+      const prices = [prof.tarif_primaire, prof.tarif_college, prof.tarif_lycee]
+        .map(v => parseFloat(v))
+        .filter(v => !Number.isNaN(v) && v > 0);
+      const price = prices.length ? Math.min(...prices) : 20;
+
       const mainSubject = prof.matieres || t('default_subjects');
       const photo = prof.photo_url || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80';
       const city = prof.ville ? getLocalizedCityName(prof.ville, currentLang) : t('default_country');
@@ -1437,19 +1473,19 @@
       const school = prof.etablissement || t('default_school');
       const headline = prof.titre_accroche || t('default_headline');
       const modes = prof.modes && prof.modes.length > 0 ? prof.modes : ['En ligne'];
-      const name = `${prof.prenom} ${prof.nom ? prof.nom.charAt(0) + '.' : ''}`;
+      const name = `${prof.prenom || ''} ${prof.nom ? prof.nom.charAt(0) + '.' : ''}`.trim();
       const formattedPrice = parseFloat(price).toFixed(2).replace('.', ',');
 
       return `
-        <article class="prof-card" 
+        <article class="prof-card"
                  data-original-index="${index}"
-                 data-price="${price}" 
-                 data-verified="true" 
+                 data-price="${price}"
+                 data-verified="true"
                  data-fast="true"
                  data-subject="${mainSubject}"
                  data-city="${rawCity}"
-                 data-levels="${prof.niveaux || 'primaire college lycee'}"
-                 onclick="window.location.href='template-professeur.html?id=${prof.id}'" 
+                 data-levels="${prof.niveaux}"
+                 onclick="window.location.href='template-professeur.html?id=${prof.id}'"
                  style="cursor:pointer;">
           <div class="prof-photo-wrap" style="background-image: url('${photo}');">
             <div class="prof-photo-overlay"></div>
@@ -1665,13 +1701,13 @@
         }
 
         if (isVisible) {
-          const isVerified = card.getAttribute('data-verified') === 'true' || 
-                             card.querySelector('.check-badge') !== null || 
+          const isVerified = card.getAttribute('data-verified') === 'true' ||
+                             card.querySelector('.check-badge') !== null ||
                              cardText.includes('✓');
 
-          const isFast = card.getAttribute('data-fast') === 'true' || 
-                         card.querySelector('.badge-fast') !== null || 
-                         cardText.includes('⚡') || 
+          const isFast = card.getAttribute('data-fast') === 'true' ||
+                         card.querySelector('.badge-fast') !== null ||
+                         cardText.includes('⚡') ||
                          cardText.includes('répond rapidement');
 
           if (needVerified && !isVerified) isVisible = false;
@@ -1724,7 +1760,7 @@
         const count = visibleCards.length;
 
         const labelProf = count > 1 ? t('prof_plural') : t('prof_singular');
-        
+
         resultsHeader.innerHTML = `<span id="profCount">${count}</span> ${labelProf}`;
       }
 
@@ -1734,31 +1770,33 @@
         updateProfCountMessage();
       });
 
-      observer.observe(profsContainer, { 
-        childList: true, 
-        subtree: true, 
-        attributes: true, 
-        attributeFilter: ['style', 'class'] 
+      observer.observe(profsContainer, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['style', 'class']
       });
 
       window.addEventListener('courslive-lang-changed', updateProfCountMessage);
     }
   });
 
-  // SCRIPT 5 : CHARGEMENT DES PROFESSEURS DEPUIS L'API
+  // SCRIPT 5 : CHARGEMENT DES PROFESSEURS DEPUIS L'API WORKER
   async function chargerProfesseurs() {
     const grid = document.querySelector('.profs-grid');
     if (!grid) return;
 
     try {
-      const response = await fetch('https://happy-cours-backend.onrender.com/api/annonces');
+      const response = await fetch(`${WORKER_API_BASE}/api/profs`);
       if (!response.ok) throw new Error('Erreur réseau');
-      
-      const profs = await response.json();
+
+      const payload = await response.json();
+      const profs = Array.isArray(payload) ? payload : (payload.professeurs || []);
       loadedProfsData = Array.isArray(profs) ? profs : [];
-      
+
       if (!loadedProfsData || loadedProfsData.length === 0) {
         grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; padding: 20px;">${t('no_profs_found')}</p>`;
+        window.dispatchEvent(new Event('apply-all-filters'));
         return;
       }
 
@@ -1766,6 +1804,8 @@
 
     } catch (err) {
       console.error('Erreur lors du chargement des professeurs:', err);
+      grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; padding: 20px;">${t('no_profs_found')}</p>`;
+      window.dispatchEvent(new Event('apply-all-filters'));
     }
   }
 
