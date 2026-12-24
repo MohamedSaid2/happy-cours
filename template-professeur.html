@@ -652,6 +652,13 @@
             <option value="lycee" selected data-i18n="lvl_high">Lycée</option>
           </select>
         </div>
+        <!-- NOUVEAU : Sélecteur de matière pour la réservation -->
+        <div class="form-group-modal">
+          <label for="resMatiere">Matière *</label>
+          <select id="resMatiere" required>
+            <option value="">Choisir une matière</option>
+          </select>
+        </div>
         <button type="submit" id="btnSubmitReservation" class="btn-cta" style="margin-top:10px;" data-i18n="modal_submit_btn">Valider la réservation</button>
       </form>
     </div>
@@ -841,7 +848,6 @@
         footer_cookies: 'Gérer les cookies',
         footer_follow: 'Suivez-nous',
         footer_rights: 'Tous droits réservés',
-        // Nouveaux textes pour le retour Stripe & Jitsi
         pay_confirmed_title: 'Réservation et paiement confirmés !',
         pay_confirmed_desc: 'Votre cours est bien enregistré. Vous allez recevoir un e-mail de confirmation avec votre lien de visioconférence.',
         pay_pending_title: 'Vérification du paiement en cours...',
@@ -1474,16 +1480,27 @@
       });
     }
 
+    function peuplerMatieresReservation() {
+      const select = document.getElementById('resMatiere');
+      if (!select) return;
+      const raw = (currentProfData && currentProfData.matieres) ? String(currentProfData.matieres) : '';
+      const list = raw.split(/[,;/|]+/).map(s => s.trim()).filter(Boolean);
+      const options = list.length ? list : ['Mathématiques', 'Physique-Chimie', 'Français', 'Anglais'];
+      select.innerHTML = options.map(m => `<option value="${m}">${m}</option>`).join('');
+    }
+
     function reserverSlot(date, heure) {
       selectedReservationSlot = { date, heure };
       // Correction du nom de variable : { date, hour: heure }
       document.getElementById('resSlotDisplay').value = t('modal_slot_value', { date, hour: heure });
+      peuplerMatieresReservation();
       document.getElementById('modalReservation').classList.add('active');
     }
 
     function ouvrirModalReservation() {
       document.getElementById('resSlotDisplay').value = t('modal_first_slot');
       selectedReservationSlot = { date: 'A convenir', heure: 'A convenir' };
+      peuplerMatieresReservation();
       document.getElementById('modalReservation').classList.add('active');
     }
 
@@ -1491,12 +1508,6 @@
       document.getElementById('modalReservation').classList.remove('active');
     }
 
-    /* =====================================================================
-       SOUMISSION DE LA RÉSERVATION VERS LE WORKER CLOUDFLARE + STRIPE
-       - Envoie les infos de réservation à POST /api/profs/:id/reservations
-       - Si le Worker renvoie { checkout_url } ou { url }, redirige vers Stripe Checkout
-       - Sinon, confirme directement et met à jour le calendrier
-       ===================================================================== */
     async function soumettreReservation(event) {
       event.preventDefault();
       const params = new URLSearchParams(window.location.search);
@@ -1520,11 +1531,11 @@
         heureCours: selectedReservationSlot ? selectedReservationSlot.heure : 'À définir',
         modeCours: modeSelect ? modeSelect.value : 'enligne',
         niveauEleve: niveauSelect ? niveauSelect.value : 'lycee',
+        matiere: document.getElementById('resMatiere') ? document.getElementById('resMatiere').value : '',
         returnUrl: window.location.href.split('#')[0]
       };
 
       try {
-        // Appel vers le Worker Cloudflare Cours Live
         const res = await fetch(`${WORKER_API_BASE}/api/profs/${encodeURIComponent(profId)}/reservations`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -1532,17 +1543,16 @@
         });
 
         const payload = await res.json().catch(() => ({}));
+        console.log('Réponse Worker réservation :', res.status, payload);
 
         if (res.ok) {
-          // Redirection automatique vers Stripe Checkout si une URL de paiement est renvoyée
           const stripeUrl = payload.checkout_url || payload.checkoutUrl || payload.url;
           if (stripeUrl) {
             window.location.href = stripeUrl;
             return;
           }
 
-          // Sinon (ex: cours d'essai gratuit sans checkout Stripe)
-          alert(t('res_success'));
+          alert(payload.message || "Réservation enregistrée, mais aucun lien de paiement Stripe n'a été renvoyé par le Worker.");
 
           if (selectedReservationSlot && selectedReservationSlot.date && selectedReservationSlot.heure) {
             profReservations.push({
@@ -1553,13 +1563,16 @@
             renderCalendar();
           }
 
-          // Si un lien Jitsi est déjà renvoyé immédiatement, on l'affiche dans le bandeau
-          if (payload.jitsi_url || payload.jitsiUrl) {
-            afficherBandeauPaiement('success', {
-              dateCours: data.dateCours,
-              heureCours: data.heureCours,
-              jitsi_url: payload.jitsi_url || payload.jitsiUrl
-            });
+          if (payload.jitsi_url || payload.jitsiUrl || payload.session_id) {
+            afficherBandeauPaiement(
+              (payload.jitsi_url || payload.jitsiUrl) ? 'success' : 'pending',
+              {
+                dateCours: data.dateCours,
+                heureCours: data.heureCours,
+                jitsi_url: payload.jitsi_url || payload.jitsiUrl
+              },
+              payload.session_id || null
+            );
           }
 
           fermerModalReservation();
@@ -1578,12 +1591,6 @@
       }
     }
 
-    /* =====================================================================
-       NOUVEAU : AFFICHAGE DU BANDEAU DE STATUT & VÉRIFICATION RETOUR STRIPE
-       - Détecte ?session_id=... ou ?status=success / ?status=cancel
-       - Interroge GET /api/reservations/status?session_id=...
-       - Affiche le lien Jitsi Meet et un bouton Actualiser si le webhook est en cours
-       ===================================================================== */
     function afficherBandeauPaiement(etat, details = {}, sessionId = null) {
       const box = document.getElementById('paymentStatusBox');
       const titleEl = document.getElementById('paymentStatusTitle');
@@ -1629,7 +1636,6 @@
       try {
         const res = await fetch(`${WORKER_API_BASE}/api/reservations/status?session_id=${encodeURIComponent(sessionId)}`);
         if (!res.ok) {
-          // Si le webhook n'a pas encore enregistré la session, on réessaie jusqu'à 3 fois
           if (attempt < 3) {
             setTimeout(() => verifierStatutPaiementStripe(sessionId, attempt + 1), 2000);
           }
@@ -1640,7 +1646,6 @@
 
         if (statut === 'confirmee' || statut === 'payee' || statut === 'paid' || statut === 'confirmed' || data.jitsi_url || data.jitsiUrl) {
           afficherBandeauPaiement('success', data, sessionId);
-          // Recharge le profil pour griser le créneau fraîchement réservé
           chargerProfilProfesseur();
         } else if (statut === 'annulee' || statut === 'cancelled') {
           afficherBandeauPaiement('cancel', data, sessionId);
@@ -1678,7 +1683,6 @@
       };
 
       try {
-        // Appel vers le Worker Cloudflare
         const res = await fetch(`${WORKER_API_BASE}/api/profs/${encodeURIComponent(profId)}/avis`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
