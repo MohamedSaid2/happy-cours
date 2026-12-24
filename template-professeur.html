@@ -169,6 +169,78 @@
 
     .profile-container { max-width: 1200px; margin: 30px auto 40px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 380px; gap: 30px; align-items: start; }
     .banner-offer { background-color: var(--happy-green-bg); color: var(--happy-green-text); text-align: center; padding: 12px 16px; font-weight: 700; border-radius: var(--radius-medium); margin-bottom: 24px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+    /* =====================================================================
+       NOUVEAU : STYLES DU BANDEAU DE STATUT DE PAIEMENT STRIPE / JITSI
+       ===================================================================== */
+    .payment-status-box {
+      display: none;
+      border-radius: var(--radius-medium);
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      border: 1px solid transparent;
+      box-shadow: var(--shadow-card);
+    }
+    .payment-status-box.show { display: block; }
+    .payment-status-box.success {
+      background: #ECFDF5;
+      border-color: #10B981;
+      color: #065F46;
+    }
+    .payment-status-box.pending {
+      background: #FFFBEB;
+      border-color: #F59E0B;
+      color: #92400E;
+    }
+    .payment-status-box.cancel {
+      background: #FEF2F2;
+      border-color: #EF4444;
+      color: #991B1B;
+    }
+    .payment-status-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .payment-status-details {
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+    .payment-status-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn-jitsi-join {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #10B981;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 10px 18px;
+      border-radius: 25px;
+      transition: background 0.2s;
+    }
+    .btn-jitsi-join:hover { background: #059669; }
+    .btn-status-refresh {
+      background: #FFFFFF;
+      color: var(--happy-text-dark);
+      border: 1px solid var(--happy-card-border);
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-status-refresh:hover { background: #F3F4F6; }
+
     .hero-header h1 { font-size: 2.2rem; color: var(--happy-text-dark); display: flex; align-items: center; gap: 10px; }
     .verified-icon { color: var(--happy-purple); font-size: 1.5rem; }
     .hero-subtitle { color: var(--happy-text-muted); font-weight: 600; margin: 4px 0 12px 0; }
@@ -257,6 +329,7 @@
     .free-trial-badge { background: var(--happy-purple-light); color: var(--happy-purple); border: 1px dashed var(--happy-purple); text-align: center; padding: 8px; border-radius: var(--radius-medium); font-weight: 700; font-size: 0.85rem; margin-bottom: 15px; }
     .btn-cta { width: 100%; background: var(--happy-purple); color: white; border: none; padding: 14px; border-radius: 25px; font-size: 1rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(124, 92, 252, 0.3); transition: background 0.3s; }
     .btn-cta:hover { background: var(--happy-purple-hover); }
+    .btn-cta:disabled { opacity: 0.65; cursor: not-allowed; }
 
     .modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 2000; align-items: center; justify-content: center; padding: 20px; }
     .modal-overlay.active { display: flex; }
@@ -264,7 +337,7 @@
     .modal-close { position: absolute; top: 15px; right: 15px; border: none; background: #F3F4F6; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-weight: bold; }
     .form-group-modal { margin-bottom: 14px; }
     .form-group-modal label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 5px; }
-    .form-group-modal input, .form-group-modal textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--happy-card-border); border-radius: 8px; font-size: 0.9rem; }
+    .form-group-modal input, .form-group-modal textarea, .form-group-modal select { width: 100%; padding: 10px 12px; border: 1px solid var(--happy-card-border); border-radius: 8px; font-size: 0.9rem; }
 
     footer {
       background-color: #160c28;
@@ -405,6 +478,16 @@
   <div class="profile-container">
 
     <main class="main-profile">
+      <!-- =================================================================
+           NOUVEAU : ZONE D'AFFICHAGE DU RETOUR STRIPE & DU LIEN JITSI MEET
+           Affichée automatiquement si l'URL contient ?session_id=... ou ?status=...
+           ================================================================= -->
+      <div id="paymentStatusBox" class="payment-status-box" role="status" aria-live="polite">
+        <div class="payment-status-title" id="paymentStatusTitle"></div>
+        <div class="payment-status-details" id="paymentStatusDetails"></div>
+        <div class="payment-status-actions" id="paymentStatusActions"></div>
+      </div>
+
       <div class="banner-offer">
         <i class="fa-solid fa-gift"></i> <span data-i18n="banner_free_trial">Cours d'essai offert par Cours Live 🎁</span>
       </div>
@@ -536,6 +619,7 @@
 
   </div>
 
+  <!-- MODALE DE RÉSERVATION -->
   <div class="modal-overlay" id="modalReservation">
     <div class="modal-card">
       <button class="modal-close" onclick="fermerModalReservation()">×</button>
@@ -559,7 +643,16 @@
           <label for="resPhone" data-i18n="modal_phone_lbl">Téléphone</label>
           <input type="tel" id="resPhone" placeholder="ex: 06 12 34 56 78" data-i18n-placeholder="ph_res_phone">
         </div>
-        <button type="submit" class="btn-cta" style="margin-top:10px;" data-i18n="modal_submit_btn">Valider la réservation</button>
+        <!-- NOUVEAU : Sélecteur de niveau pour transmettre le tarif exact à Stripe si applicable -->
+        <div class="form-group-modal">
+          <label for="resNiveau" data-i18n="modal_level_lbl">Niveau de l'élève</label>
+          <select id="resNiveau">
+            <option value="primaire" data-i18n="lvl_primary">Primaire</option>
+            <option value="college" data-i18n="lvl_middle">Collège</option>
+            <option value="lycee" selected data-i18n="lvl_high">Lycée</option>
+          </select>
+        </div>
+        <button type="submit" id="btnSubmitReservation" class="btn-cta" style="margin-top:10px;" data-i18n="modal_submit_btn">Valider la réservation</button>
       </form>
     </div>
   </div>
@@ -617,6 +710,7 @@
   </a>
 
   <script>
+    // URL de base de ton Worker Cloudflare (API Cours Live)
     const WORKER_API_BASE = 'https://courslive-api.courslive-api.workers.dev';
 
     const CITY_TRANSLATIONS = {
@@ -730,6 +824,7 @@
         ph_res_email: 'ex: jean.dupont@email.com',
         modal_phone_lbl: 'Téléphone',
         ph_res_phone: 'ex: 06 12 34 56 78',
+        modal_level_lbl: "Niveau de l'élève",
         modal_submit_btn: 'Valider la réservation',
         cookie_alert: 'Gestionnaire de cookies en cours de chargement.',
         res_success: "Votre demande de cours d'essai a bien été envoyée !",
@@ -745,7 +840,16 @@
         footer_privacy: 'Politique de confidentialité',
         footer_cookies: 'Gérer les cookies',
         footer_follow: 'Suivez-nous',
-        footer_rights: 'Tous droits réservés'
+        footer_rights: 'Tous droits réservés',
+        // Nouveaux textes pour le retour Stripe & Jitsi
+        pay_confirmed_title: 'Réservation et paiement confirmés !',
+        pay_confirmed_desc: 'Votre cours est bien enregistré. Vous allez recevoir un e-mail de confirmation avec votre lien de visioconférence.',
+        pay_pending_title: 'Vérification du paiement en cours...',
+        pay_pending_desc: 'Stripe confirme votre transaction (cela prend généralement quelques secondes).',
+        pay_cancel_title: 'Paiement annulé',
+        pay_cancel_desc: 'Aucun montant n’a été débité. Vous pouvez choisir un autre créneau quand vous le souhaitez.',
+        btn_join_jitsi: 'Rejoindre le cours (Jitsi Meet)',
+        btn_refresh_status: 'Actualiser le statut'
       },
       en: {
         dir: 'ltr',
@@ -812,6 +916,7 @@
         ph_res_email: 'e.g. john.doe@email.com',
         modal_phone_lbl: 'Phone',
         ph_res_phone: 'e.g. +33 6 12 34 56 78',
+        modal_level_lbl: 'Student level',
         modal_submit_btn: 'Confirm booking',
         cookie_alert: 'Cookie manager is loading.',
         res_success: 'Your trial lesson request has been sent!',
@@ -827,7 +932,15 @@
         footer_privacy: 'Privacy policy',
         footer_cookies: 'Manage cookies',
         footer_follow: 'Follow us',
-        footer_rights: 'All rights reserved'
+        footer_rights: 'All rights reserved',
+        pay_confirmed_title: 'Booking and payment confirmed!',
+        pay_confirmed_desc: 'Your lesson is confirmed. You will receive an email with your video conference link.',
+        pay_pending_title: 'Verifying payment...',
+        pay_pending_desc: 'Stripe is confirming your transaction (this usually takes a few seconds).',
+        pay_cancel_title: 'Payment cancelled',
+        pay_cancel_desc: 'No amount was charged. You can pick another slot whenever you like.',
+        btn_join_jitsi: 'Join lesson (Jitsi Meet)',
+        btn_refresh_status: 'Refresh status'
       },
       es: {
         dir: 'ltr',
@@ -894,6 +1007,7 @@
         ph_res_email: 'ej: juan.perez@email.com',
         modal_phone_lbl: 'Teléfono',
         ph_res_phone: 'ej: 612 34 56 78',
+        modal_level_lbl: 'Nivel del alumno',
         modal_submit_btn: 'Confirmar reserva',
         cookie_alert: 'Cargando gestor de cookies.',
         res_success: '¡Tu solicitud de clase de prueba se ha enviado correctamente!',
@@ -909,7 +1023,15 @@
         footer_privacy: 'Política de privacidad',
         footer_cookies: 'Gestionar cookies',
         footer_follow: 'Síguenos',
-        footer_rights: 'Todos los derechos reservados'
+        footer_rights: 'Todos los derechos reservados',
+        pay_confirmed_title: '¡Reserva y pago confirmados!',
+        pay_confirmed_desc: 'Tu clase está registrada. Recibirás un correo electrónico con tu enlace de videollamada.',
+        pay_pending_title: 'Verificando el pago...',
+        pay_pending_desc: 'Stripe está confirmando tu transacción (normalmente tarda unos segundos).',
+        pay_cancel_title: 'Pago cancelado',
+        pay_cancel_desc: 'No se ha realizado ningún cargo. Puedes elegir otra franja cuando quieras.',
+        btn_join_jitsi: 'Entrar a la clase (Jitsi Meet)',
+        btn_refresh_status: 'Actualizar estado'
       },
       ary: {
         dir: 'rtl',
@@ -976,6 +1098,7 @@
         ph_res_email: 'مثال: yassine@email.com',
         modal_phone_lbl: 'رقم الهاتف',
         ph_res_phone: 'مثال: 06 12 34 56 78',
+        modal_level_lbl: 'المستوى الدراسي',
         modal_submit_btn: 'تأكيد الحجز',
         cookie_alert: 'جاري تحميل إعدادات الكوكيز.',
         res_success: 'تم إرسال طلب الحصة التجريبية ديالك بنجاح!',
@@ -991,7 +1114,15 @@
         footer_privacy: 'سياسة الخصوصية',
         footer_cookies: 'إعدادات الكوكيز',
         footer_follow: 'تابعنا',
-        footer_rights: 'جميع الحقوق محفوظة'
+        footer_rights: 'جميع الحقوق محفوظة',
+        pay_confirmed_title: 'تم تأكيد الحجز والأداء!',
+        pay_confirmed_desc: 'الحصة ديالك تسجلات بنجاح. غادي توصلك رسالة فالإيميل فيها رابط الحصة.',
+        pay_pending_title: 'جاري التحقق من الأداء...',
+        pay_pending_desc: 'Stripe كيتحقق من العملية (غالباً كتستغرق غير ثواني قليلة).',
+        pay_cancel_title: 'تم إلغاء الأداء',
+        pay_cancel_desc: 'ما تقطع حتى مبلغ. تقدر تختار وقت آخر وقتما بغيتي.',
+        btn_join_jitsi: 'دخل للحصة (Jitsi Meet)',
+        btn_refresh_status: 'تحديث الحالة'
       }
     };
 
@@ -1326,7 +1457,7 @@
 
           const isReserved = profReservations.some(r => {
             if (r.statut && (r.statut === 'annulee' || r.statut === 'refusee')) return false;
-            return r.dateCours === dateISO && r.heureCours === heure;
+            return (r.dateCours === dateISO || r.date_cours === dateISO) && (r.heureCours === heure || r.heure_cours === heure);
           });
 
           if (isAvailable && !isReserved) {
@@ -1345,7 +1476,8 @@
 
     function reserverSlot(date, heure) {
       selectedReservationSlot = { date, heure };
-      document.getElementById('resSlotDisplay').value = t('modal_slot_value', { date, hour });
+      // Correction du nom de variable : { date, hour: heure }
+      document.getElementById('resSlotDisplay').value = t('modal_slot_value', { date, hour: heure });
       document.getElementById('modalReservation').classList.add('active');
     }
 
@@ -1359,27 +1491,57 @@
       document.getElementById('modalReservation').classList.remove('active');
     }
 
+    /* =====================================================================
+       SOUMISSION DE LA RÉSERVATION VERS LE WORKER CLOUDFLARE + STRIPE
+       - Envoie les infos de réservation à POST /api/profs/:id/reservations
+       - Si le Worker renvoie { checkout_url } ou { url }, redirige vers Stripe Checkout
+       - Sinon, confirme directement et met à jour le calendrier
+       ===================================================================== */
     async function soumettreReservation(event) {
       event.preventDefault();
       const params = new URLSearchParams(window.location.search);
       const profId = params.get('id');
+      const submitBtn = document.getElementById('btnSubmitReservation');
+      const originalText = submitBtn ? submitBtn.textContent : '';
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = t('loading_text');
+      }
+
+      const modeSelect = document.getElementById('modeTarifSelect');
+      const niveauSelect = document.getElementById('resNiveau');
 
       const data = {
-        nomEleve: document.getElementById('resNom').value,
-        emailEleve: document.getElementById('resEmail').value,
-        phoneEleve: document.getElementById('resPhone').value,
+        nomEleve: document.getElementById('resNom').value.trim(),
+        emailEleve: document.getElementById('resEmail').value.trim(),
+        phoneEleve: document.getElementById('resPhone').value.trim(),
         dateCours: selectedReservationSlot ? selectedReservationSlot.date : 'Prochaine disponibilité',
-        heureCours: selectedReservationSlot ? selectedReservationSlot.heure : 'À définir'
+        heureCours: selectedReservationSlot ? selectedReservationSlot.heure : 'À définir',
+        modeCours: modeSelect ? modeSelect.value : 'enligne',
+        niveauEleve: niveauSelect ? niveauSelect.value : 'lycee',
+        returnUrl: window.location.href.split('#')[0]
       };
 
       try {
-        const res = await fetch(`https://happy-cours-backend.onrender.com/api/annonces/${profId}/reservations`, {
+        // Appel vers le Worker Cloudflare Cours Live
+        const res = await fetch(`${WORKER_API_BASE}/api/profs/${encodeURIComponent(profId)}/reservations`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(data)
         });
 
+        const payload = await res.json().catch(() => ({}));
+
         if (res.ok) {
+          // Redirection automatique vers Stripe Checkout si une URL de paiement est renvoyée
+          const stripeUrl = payload.checkout_url || payload.checkoutUrl || payload.url;
+          if (stripeUrl) {
+            window.location.href = stripeUrl;
+            return;
+          }
+
+          // Sinon (ex: cours d'essai gratuit sans checkout Stripe)
           alert(t('res_success'));
 
           if (selectedReservationSlot && selectedReservationSlot.date && selectedReservationSlot.heure) {
@@ -1391,14 +1553,116 @@
             renderCalendar();
           }
 
+          // Si un lien Jitsi est déjà renvoyé immédiatement, on l'affiche dans le bandeau
+          if (payload.jitsi_url || payload.jitsiUrl) {
+            afficherBandeauPaiement('success', {
+              dateCours: data.dateCours,
+              heureCours: data.heureCours,
+              jitsi_url: payload.jitsi_url || payload.jitsiUrl
+            });
+          }
+
           fermerModalReservation();
           document.getElementById('formReservation').reset();
         } else {
-          alert(t('res_error'));
+          alert(payload.error || t('res_error'));
         }
       } catch (err) {
         console.error(err);
         alert(t('res_network_error'));
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }
+      }
+    }
+
+    /* =====================================================================
+       NOUVEAU : AFFICHAGE DU BANDEAU DE STATUT & VÉRIFICATION RETOUR STRIPE
+       - Détecte ?session_id=... ou ?status=success / ?status=cancel
+       - Interroge GET /api/reservations/status?session_id=...
+       - Affiche le lien Jitsi Meet et un bouton Actualiser si le webhook est en cours
+       ===================================================================== */
+    function afficherBandeauPaiement(etat, details = {}, sessionId = null) {
+      const box = document.getElementById('paymentStatusBox');
+      const titleEl = document.getElementById('paymentStatusTitle');
+      const detailsEl = document.getElementById('paymentStatusDetails');
+      const actionsEl = document.getElementById('paymentStatusActions');
+      if (!box || !titleEl || !detailsEl || !actionsEl) return;
+
+      box.className = `payment-status-box show ${etat}`;
+      actionsEl.innerHTML = '';
+
+      if (etat === 'success') {
+        titleEl.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${t('pay_confirmed_title')}`;
+        const slotInfo = (details.date_cours || details.dateCours)
+          ? `<br><strong>Créneau :</strong> ${details.date_cours || details.dateCours} à ${details.heure_cours || details.heureCours || ''}`
+          : '';
+        detailsEl.innerHTML = `${t('pay_confirmed_desc')}${slotInfo}`;
+
+        const jitsiUrl = details.jitsi_url || details.jitsiUrl;
+        if (jitsiUrl) {
+          actionsEl.innerHTML += `<a href="${jitsiUrl}" target="_blank" rel="noopener noreferrer" class="btn-jitsi-join"><i class="fa-solid fa-video"></i> ${t('btn_join_jitsi')}</a>`;
+        }
+      } else if (etat === 'pending') {
+        titleEl.innerHTML = `<i class="fa-solid fa-clock"></i> ${t('pay_pending_title')}`;
+        detailsEl.textContent = t('pay_pending_desc');
+        if (sessionId) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn-status-refresh';
+          btn.innerHTML = `<i class="fa-solid fa-rotate-right"></i> ${t('btn_refresh_status')}`;
+          btn.onclick = () => verifierStatutPaiementStripe(sessionId);
+          actionsEl.appendChild(btn);
+        }
+      } else if (etat === 'cancel') {
+        titleEl.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> ${t('pay_cancel_title')}`;
+        detailsEl.textContent = t('pay_cancel_desc');
+      }
+
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    async function verifierStatutPaiementStripe(sessionId, attempt = 0) {
+      afficherBandeauPaiement('pending', {}, sessionId);
+      try {
+        const res = await fetch(`${WORKER_API_BASE}/api/reservations/status?session_id=${encodeURIComponent(sessionId)}`);
+        if (!res.ok) {
+          // Si le webhook n'a pas encore enregistré la session, on réessaie jusqu'à 3 fois
+          if (attempt < 3) {
+            setTimeout(() => verifierStatutPaiementStripe(sessionId, attempt + 1), 2000);
+          }
+          return;
+        }
+        const data = await res.json();
+        const statut = (data.statut || data.status || '').toLowerCase();
+
+        if (statut === 'confirmee' || statut === 'payee' || statut === 'paid' || statut === 'confirmed' || data.jitsi_url || data.jitsiUrl) {
+          afficherBandeauPaiement('success', data, sessionId);
+          // Recharge le profil pour griser le créneau fraîchement réservé
+          chargerProfilProfesseur();
+        } else if (statut === 'annulee' || statut === 'cancelled') {
+          afficherBandeauPaiement('cancel', data, sessionId);
+        } else if (attempt < 3) {
+          setTimeout(() => verifierStatutPaiementStripe(sessionId, attempt + 1), 2000);
+        }
+      } catch (err) {
+        console.error('Erreur vérification statut Stripe:', err);
+      }
+    }
+
+    function gererRetourPaiementUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const sessionId = params.get('session_id');
+      const status = (params.get('status') || '').toLowerCase();
+
+      if (sessionId) {
+        verifierStatutPaiementStripe(sessionId);
+      } else if (status === 'success') {
+        afficherBandeauPaiement('success');
+      } else if (status === 'cancel' || status === 'cancelled') {
+        afficherBandeauPaiement('cancel');
       }
     }
 
@@ -1414,7 +1678,8 @@
       };
 
       try {
-        const res = await fetch(`https://happy-cours-backend.onrender.com/api/annonces/${profId}/avis`, {
+        // Appel vers le Worker Cloudflare
+        const res = await fetch(`${WORKER_API_BASE}/api/profs/${encodeURIComponent(profId)}/avis`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(data)
@@ -1522,6 +1787,7 @@
       }
 
       chargerProfilProfesseur();
+      gererRetourPaiementUrl();
     });
   </script>
 </body>
