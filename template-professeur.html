@@ -170,9 +170,6 @@
     .profile-container { max-width: 1200px; margin: 30px auto 40px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 380px; gap: 30px; align-items: start; }
     .banner-offer { background-color: var(--happy-green-bg); color: var(--happy-green-text); text-align: center; padding: 12px 16px; font-weight: 700; border-radius: var(--radius-medium); margin-bottom: 24px; display: flex; align-items: center; justify-content: center; gap: 8px; }
 
-    /* =====================================================================
-       NOUVEAU : STYLES DU BANDEAU DE STATUT DE PAIEMENT STRIPE / JITSI
-       ===================================================================== */
     .payment-status-box {
       display: none;
       border-radius: var(--radius-medium);
@@ -443,7 +440,6 @@
 </head>
 <body>
 
-  <!-- BANDEAU PROPOSITION DARIJA POUR LES VISITEURS AU MAROC -->
   <div class="morocco-darija-banner" id="moroccoDarijaBanner" role="region" aria-label="Option dialecte marocain">
     <span>🇲🇦 مرحبا بيك من المغرب! واش بغيتي تقرا الموقع بالدارجة المغربية؟</span>
     <div class="morocco-darija-actions">
@@ -478,10 +474,6 @@
   <div class="profile-container">
 
     <main class="main-profile">
-      <!-- =================================================================
-           NOUVEAU : ZONE D'AFFICHAGE DU RETOUR STRIPE & DU LIEN JITSI MEET
-           Affichée automatiquement si l'URL contient ?session_id=... ou ?status=...
-           ================================================================= -->
       <div id="paymentStatusBox" class="payment-status-box" role="status" aria-live="polite">
         <div class="payment-status-title" id="paymentStatusTitle"></div>
         <div class="payment-status-details" id="paymentStatusDetails"></div>
@@ -643,7 +635,6 @@
           <label for="resPhone" data-i18n="modal_phone_lbl">Téléphone</label>
           <input type="tel" id="resPhone" placeholder="ex: 06 12 34 56 78" data-i18n-placeholder="ph_res_phone">
         </div>
-        <!-- NOUVEAU : Sélecteur de niveau pour transmettre le tarif exact à Stripe si applicable -->
         <div class="form-group-modal">
           <label for="resNiveau" data-i18n="modal_level_lbl">Niveau de l'élève</label>
           <select id="resNiveau">
@@ -652,7 +643,6 @@
             <option value="lycee" selected data-i18n="lvl_high">Lycée</option>
           </select>
         </div>
-        <!-- NOUVEAU : Sélecteur de matière pour la réservation -->
         <div class="form-group-modal">
           <label for="resMatiere">Matière *</label>
           <select id="resMatiere" required>
@@ -717,7 +707,6 @@
   </a>
 
   <script>
-    // URL de base de ton Worker Cloudflare (API Cours Live)
     const WORKER_API_BASE = 'https://courslive-api.courslive-api.workers.dev';
 
     const CITY_TRANSLATIONS = {
@@ -1491,7 +1480,6 @@
 
     function reserverSlot(date, heure) {
       selectedReservationSlot = { date, heure };
-      // Correction du nom de variable : { date, hour: heure }
       document.getElementById('resSlotDisplay').value = t('modal_slot_value', { date, hour: heure });
       peuplerMatieresReservation();
       document.getElementById('modalReservation').classList.add('active');
@@ -1634,7 +1622,10 @@
     async function verifierStatutPaiementStripe(sessionId, attempt = 0) {
       afficherBandeauPaiement('pending', {}, sessionId);
       try {
-        const res = await fetch(`${WORKER_API_BASE}/api/reservations/status?session_id=${encodeURIComponent(sessionId)}`);
+        const res = await fetch(
+          `${WORKER_API_BASE}/api/reservations/status?session_id=${encodeURIComponent(sessionId)}`,
+          { cache: 'no-store' }
+        );
         if (!res.ok) {
           if (attempt < 3) {
             setTimeout(() => verifierStatutPaiementStripe(sessionId, attempt + 1), 2000);
@@ -1642,13 +1633,15 @@
           return;
         }
         const data = await res.json();
-        const statut = (data.statut || data.status || '').toLowerCase();
+        const r = data.reservation || data;
+        const statut = String(r.statut || r.status || data.statut || data.status || '').toLowerCase();
+        const jitsiUrl = r.jitsi_url || r.jitsiUrl || data.jitsi_url || data.jitsiUrl;
 
-        if (statut === 'confirmee' || statut === 'payee' || statut === 'paid' || statut === 'confirmed' || data.jitsi_url || data.jitsiUrl) {
-          afficherBandeauPaiement('success', data, sessionId);
+        if (statut === 'confirmee' || statut === 'payee' || statut === 'paid' || statut === 'confirmed' || jitsiUrl) {
+          afficherBandeauPaiement('success', { ...r, jitsi_url: jitsiUrl }, sessionId);
           chargerProfilProfesseur();
         } else if (statut === 'annulee' || statut === 'cancelled') {
-          afficherBandeauPaiement('cancel', data, sessionId);
+          afficherBandeauPaiement('cancel', r, sessionId);
         } else if (attempt < 3) {
           setTimeout(() => verifierStatutPaiementStripe(sessionId, attempt + 1), 2000);
         }
@@ -1660,7 +1653,7 @@
     function gererRetourPaiementUrl() {
       const params = new URLSearchParams(window.location.search);
       const sessionId = params.get('session_id');
-      const status = (params.get('status') || '').toLowerCase();
+      const status = (params.get('status') || params.get('checkout') || '').toLowerCase();
 
       if (sessionId) {
         verifierStatutPaiementStripe(sessionId);
