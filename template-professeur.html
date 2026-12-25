@@ -52,6 +52,8 @@
     html[dir="rtl"] .footer-col p,
     html[dir="rtl"] .footer-col a,
     html[dir="rtl"] .btn-cookie-manage { text-align: right; }
+    html[dir="rtl"] .stripe-address-wrap i { left: auto; right: 12px; }
+    html[dir="rtl"] .stripe-address-wrap input { padding-left: 12px; padding-right: 34px; }
 
     .lang-switcher {
       appearance: none;
@@ -235,11 +237,72 @@
 
     .modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 2000; align-items: center; justify-content: center; padding: 20px; }
     .modal-overlay.active { display: flex; }
-    .modal-card { background: white; border-radius: var(--radius-large); max-width: 480px; width: 100%; padding: 25px; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.2); max-height: 92vh; overflow-y: auto; }
+    .modal-card { background: white; border-radius: var(--radius-large); max-width: 560px; width: 100%; padding: 25px; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.2); max-height: 92vh; overflow-y: auto; }
     .modal-close { position: absolute; top: 15px; right: 15px; border: none; background: #F3F4F6; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-weight: bold; }
     .form-group-modal { margin-bottom: 14px; }
     .form-group-modal label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 5px; }
     .form-group-modal input, .form-group-modal textarea, .form-group-modal select { width: 100%; padding: 10px 12px; border: 1px solid var(--happy-card-border); border-radius: 8px; font-size: 0.9rem; }
+
+    .stripe-guarantee-box {
+      display: none;
+      margin-top: 14px;
+      padding: 16px;
+      border: 1px solid #E5E7EB;
+      border-radius: 14px;
+      background: #FFFFFF;
+    }
+    .stripe-guarantee-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--happy-text-dark);
+      margin-bottom: 10px;
+    }
+    .stripe-info-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #F3F4F6;
+      color: #374151;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    .stripe-field-group { margin-bottom: 12px; }
+    .stripe-field-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--happy-text-dark);
+      margin-bottom: 5px;
+    }
+    .stripe-row-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .stripe-input-shell,
+    .stripe-element-box {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #D1D5DB;
+      border-radius: 10px;
+      background: #FFFFFF;
+      font-size: 0.92rem;
+      color: var(--happy-text-dark);
+    }
+    .stripe-element-box { min-height: 42px; display: flex; align-items: center; }
+    .stripe-address-wrap { position: relative; }
+    .stripe-address-wrap i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #6B7280;
+      font-size: 0.9rem;
+    }
+    .stripe-address-wrap input { padding-left: 34px; }
 
     footer { background-color: #160c28; color: #ffffff; padding: 50px 20px 25px; margin-top: 60px; font-size: 14px; }
     .footer-content { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 35px; padding-bottom: 35px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
@@ -264,6 +327,7 @@
     @media (max-width: 600px) {
       .footer-content { grid-template-columns: 1fr; gap: 25px; }
       .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+      .stripe-row-2col { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -428,9 +492,9 @@
         </select>
 
         <div class="price-list" id="priceList">
-          <div class="price-row"><span data-i18n="lvl_primary">Primaire</span> <span class="price-val" id="price-primaire">-- €/h</span></div>
-          <div class="price-row"><span data-i18n="lvl_middle">Collège</span> <span class="price-val" id="price-college">-- €/h</span></div>
-          <div class="price-row"><span data-i18n="lvl_high">Lycée</span> <span class="price-val" id="price-lycee">-- €/h</span></div>
+          <div class="price-row"><span data-i18n="lvl_primary">Primaire</span> <span class="price-val" id="price-primaire">0,00 €/h</span></div>
+          <div class="price-row"><span data-i18n="lvl_middle">Collège</span> <span class="price-val" id="price-college">0,00 €/h</span></div>
+          <div class="price-row"><span data-i18n="lvl_high">Lycée</span> <span class="price-val" id="price-lycee">0,00 €/h</span></div>
         </div>
 
         <div class="free-trial-badge" id="freeTrialBadge" data-i18n="sidebar_free_trial">🎁 1er Cours d'essai offert (0,00 €)</div>
@@ -489,11 +553,42 @@
           </select>
         </div>
 
-        <div id="stripeStepBox" style="display:none; margin-top:14px; padding:14px; border:1px solid #E5E7EB; border-radius:12px; background:#FAFAFB;">
-          <div id="stripeStepLabel" style="font-size:0.88rem; font-weight:700; color:#0F0C20; margin-bottom:10px;">
-            Enregistrez votre carte bancaire
+        <div id="stripeStepBox" class="stripe-guarantee-box">
+          <div id="stripeStepLabel" class="stripe-guarantee-title">Garantir le créneau</div>
+          <div class="stripe-info-banner">
+            <i class="fa-solid fa-circle-info"></i>
+            <span id="stripePolicyNote">Seule une absence non prévenue est facturée.</span>
           </div>
-          <div id="stripeCardElement" style="padding:12px; background:#fff; border:1px solid #D1D5DB; border-radius:8px;"></div>
+
+          <div class="stripe-field-group">
+            <label for="stripeCardHolder">Nom sur la carte</label>
+            <input type="text" id="stripeCardHolder" class="stripe-input-shell" placeholder="Ex : John Doe">
+          </div>
+
+          <div class="stripe-field-group">
+            <label>Numéro de carte</label>
+            <div id="stripeCardNumber" class="stripe-element-box"></div>
+          </div>
+
+          <div class="stripe-row-2col">
+            <div class="stripe-field-group">
+              <label>Expire</label>
+              <div id="stripeCardExpiry" class="stripe-element-box"></div>
+            </div>
+            <div class="stripe-field-group">
+              <label>CVC</label>
+              <div id="stripeCardCvc" class="stripe-element-box"></div>
+            </div>
+          </div>
+
+          <div class="stripe-field-group" style="margin-bottom:4px;">
+            <label for="stripeBillingAddress">Adresse de facturation (facultatif)</label>
+            <div class="stripe-address-wrap">
+              <i class="fa-solid fa-location-dot"></i>
+              <input type="text" id="stripeBillingAddress" class="stripe-input-shell" placeholder="Indiquez votre adresse ici">
+            </div>
+          </div>
+
           <div id="stripeCardError" style="color:#DC2626; font-size:0.82rem; font-weight:600; margin-top:8px;"></div>
         </div>
 
@@ -624,6 +719,8 @@
 
     let currentLang = 'fr', currentDateOffset = 0, profDisponibilites = [], profReservations = [], currentProfData = null, selectedReservationSlot = null;
     let stripeState = null;
+    let paymentBannerTimer = null;
+    const PAYMENT_BANNER_TIMEOUT_MS = 15000;
     const defaultHours = ["08:00","08:30","09:00","09:30","10:00","10:30","11:00","11:30","12:00","12:30","13:00","13:30","14:00","14:30","15:00","15:30","16:00","16:30","17:00","17:30","18:00","18:30","19:00","19:30","20:00"];
 
     function parseJsonList(val, fallback = []) {
@@ -681,16 +778,32 @@
       return Number(currentProfData.propose_essai) === 1;
     }
 
+    function extraireTarifNiveau(prof, mode, niveau) {
+      if (!prof) return null;
+      const isDomicile = mode === 'domicile';
+      const candidates = isDomicile
+        ? [prof[`tarif_domicile_${niveau}`], prof[`tarif_en_ligne_${niveau}`], prof[`tarif_${niveau}`]]
+        : [prof[`tarif_en_ligne_${niveau}`], prof[`tarif_${niveau}`], prof[`tarif_domicile_${niveau}`]];
+      for (const raw of candidates) {
+        if (raw === undefined || raw === null || raw === '') continue;
+        const num = Number(String(raw).replace(',', '.'));
+        if (Number.isFinite(num) && num >= 0) return num;
+      }
+      return null;
+    }
+
+    function formaterPrixEuro(val, fallback = '0,00 €') {
+      if (val === null || val === undefined || val === '') return fallback;
+      const num = Number(String(val).replace(',', '.'));
+      if (!Number.isFinite(num) || num < 0) return fallback;
+      return `${num.toFixed(2).replace('.', ',')} €`;
+    }
+
     function obtenirPrixActuelPourModale() {
-      if (!currentProfData) return '25,00 €';
+      if (!currentProfData) return '0,00 €';
       const mode = document.getElementById('modeTarifSelect')?.value === 'domicile' ? 'domicile' : 'en_ligne';
       const niveau = document.getElementById('resNiveau')?.value || 'lycee';
-      const onlineVal = currentProfData[`tarif_en_ligne_${niveau}`] ?? currentProfData[`tarif_${niveau}`];
-      const rawVal = mode === 'domicile'
-        ? (currentProfData[`tarif_domicile_${niveau}`] || onlineVal)
-        : onlineVal;
-      const num = Number(rawVal);
-      return Number.isFinite(num) && num > 0 ? `${num.toFixed(2).replace('.', ',')} €` : '25,00 €';
+      return formaterPrixEuro(extraireTarifNiveau(currentProfData, mode, niveau), '0,00 €');
     }
 
     function appliquerOptionsEssaiProfesseur() {
@@ -923,16 +1036,27 @@
       document.getElementById('modalReservation').classList.add('active');
     }
 
+    function detruireElementsStripe() {
+      if (!stripeState) return;
+      ['cardNumber', 'cardExpiry', 'cardCvc'].forEach((k) => {
+        if (stripeState[k]) {
+          try { stripeState[k].destroy(); } catch (_) {}
+        }
+      });
+      stripeState = null;
+    }
+
     function fermerModalReservation() {
       document.getElementById('modalReservation').classList.remove('active');
       const box = document.getElementById('stripeStepBox');
       if (box) box.style.display = 'none';
       const errEl = document.getElementById('stripeCardError');
       if (errEl) errEl.textContent = '';
-      if (stripeState && stripeState.card) {
-        try { stripeState.card.destroy(); } catch (_) {}
-      }
-      stripeState = null;
+      const holderEl = document.getElementById('stripeCardHolder');
+      if (holderEl) holderEl.value = '';
+      const addrEl = document.getElementById('stripeBillingAddress');
+      if (addrEl) addrEl.value = '';
+      detruireElementsStripe();
       const btn = document.getElementById('btnSubmitReservation');
       if (btn) btn.disabled = false;
       mettreAJourLibelleBoutonReservation();
@@ -953,27 +1077,38 @@
           : 'Vérification du paiement Stripe...';
         const nomEleve = document.getElementById('resNom').value.trim();
         const emailEleve = document.getElementById('resEmail').value.trim();
+        const cardHolder = (document.getElementById('stripeCardHolder')?.value || '').trim() || nomEleve;
+        const billingAddress = (document.getElementById('stripeBillingAddress')?.value || '').trim();
+        const billingDetails = {
+          name: cardHolder,
+          email: emailEleve
+        };
+        if (billingAddress) {
+          billingDetails.address = { line1: billingAddress };
+        }
 
         try {
           const result = stripeState.typeSeance === 'essai'
             ? await stripeState.stripe.confirmCardSetup(stripeState.clientSecret, {
-                payment_method: { card: stripeState.card, billing_details: { name: nomEleve, email: emailEleve } }
+                payment_method: { card: stripeState.cardNumber, billing_details: billingDetails }
               })
             : await stripeState.stripe.confirmCardPayment(stripeState.clientSecret, {
-                payment_method: { card: stripeState.card, billing_details: { name: nomEleve, email: emailEleve } }
+                payment_method: { card: stripeState.cardNumber, billing_details: billingDetails }
               });
 
           if (result.error) {
             if (errEl) errEl.textContent = result.error.message || 'Carte refusée.';
             submitBtn.disabled = false;
-            mettreAJourLibelleBoutonReservation();
+            submitBtn.textContent = stripeState.typeSeance === 'essai'
+              ? "Confirmer la séance d'essai (0,00 €)"
+              : 'Payer et confirmer la séance';
             return;
           }
 
           if (stripeState.typeSeance === 'normale' && result.paymentIntent?.status !== 'succeeded') {
             if (errEl) errEl.textContent = "Le paiement n'a pas abouti. Séance non confirmée.";
             submitBtn.disabled = false;
-            mettreAJourLibelleBoutonReservation();
+            submitBtn.textContent = 'Payer et confirmer la séance';
             return;
           }
 
@@ -1049,22 +1184,44 @@
           return;
         }
 
+        detruireElementsStripe();
+
         const stripe = Stripe(payload.publishable_key);
         const elements = stripe.elements();
-        const card = elements.create('card', {
-          hidePostalCode: true,
-          style: { base: { fontSize: '15px', color: '#0F0C20', '::placeholder': { color: '#9CA3AF' } } }
-        });
+        const elementStyle = {
+          base: { fontSize: '15px', color: '#0F0C20', '::placeholder': { color: '#9CA3AF' } }
+        };
+        const cardNumber = elements.create('cardNumber', { style: elementStyle });
+        const cardExpiry = elements.create('cardExpiry', { style: elementStyle });
+        const cardCvc = elements.create('cardCvc', { style: elementStyle });
+
+        const holderInput = document.getElementById('stripeCardHolder');
+        if (holderInput && !holderInput.value.trim()) {
+          holderInput.value = document.getElementById('resNom').value.trim();
+        }
 
         document.getElementById('stripeStepBox').style.display = 'block';
-        document.getElementById('stripeStepLabel').textContent = payload.type_seance === 'essai'
-          ? "Séance d'essai (0,00 €) : enregistrez votre carte (0 € débité, confirmation auto)"
-          : `Séance normale : paiement de ${(Number(payload.montant_centimes) / 100).toFixed(2).replace('.', ',')} € (confirmation après succès)`;
-        card.mount('#stripeCardElement');
+        document.getElementById('stripeStepLabel').textContent = 'Garantir le créneau';
+        document.getElementById('stripePolicyNote').textContent = payload.type_seance === 'essai'
+          ? 'Seule une absence non prévenue est facturée (0,00 € débité aujourd’hui).'
+          : `Séance normale : ${(Number(payload.montant_centimes) / 100).toFixed(2).replace('.', ',')} € (confirmation après succès).`;
+
+        cardNumber.mount('#stripeCardNumber');
+        cardExpiry.mount('#stripeCardExpiry');
+        cardCvc.mount('#stripeCardCvc');
+
+        const onElementChange = (ev) => {
+          if (errEl) errEl.textContent = ev.error ? ev.error.message : '';
+        };
+        cardNumber.on('change', onElementChange);
+        cardExpiry.on('change', onElementChange);
+        cardCvc.on('change', onElementChange);
 
         stripeState = {
           stripe,
-          card,
+          cardNumber,
+          cardExpiry,
+          cardCvc,
           clientSecret: payload.client_secret,
           typeSeance: payload.type_seance,
           reservationId: payload.reservation_id
@@ -1082,12 +1239,26 @@
       }
     }
 
+    function masquerBandeauPaiement() {
+      if (paymentBannerTimer) {
+        clearTimeout(paymentBannerTimer);
+        paymentBannerTimer = null;
+      }
+      const box = document.getElementById('paymentStatusBox');
+      if (box) box.classList.remove('show');
+    }
+
     function afficherBandeauPaiement(etat, details = {}, sessionId = null) {
       const box = document.getElementById('paymentStatusBox');
       const titleEl = document.getElementById('paymentStatusTitle');
       const detailsEl = document.getElementById('paymentStatusDetails');
       const actionsEl = document.getElementById('paymentStatusActions');
       if (!box || !titleEl || !detailsEl || !actionsEl) return;
+
+      if (paymentBannerTimer) {
+        clearTimeout(paymentBannerTimer);
+        paymentBannerTimer = null;
+      }
 
       box.className = `payment-status-box show ${etat}`;
       actionsEl.innerHTML = '';
@@ -1103,6 +1274,10 @@
         if (jitsiUrl) {
           actionsEl.innerHTML += `<a href="${jitsiUrl}" target="_blank" rel="noopener noreferrer" class="btn-jitsi-join"><i class="fa-solid fa-video"></i> ${t('btn_join_jitsi')}</a>`;
         }
+
+        paymentBannerTimer = setTimeout(() => {
+          masquerBandeauPaiement();
+        }, PAYMENT_BANNER_TIMEOUT_MS);
       } else if (etat === 'pending') {
         titleEl.innerHTML = `<i class="fa-solid fa-clock"></i> ${t('pay_pending_title')}`;
         detailsEl.textContent = t('pay_pending_desc');
@@ -1117,6 +1292,9 @@
       } else if (etat === 'cancel') {
         titleEl.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> ${t('pay_cancel_title')}`;
         detailsEl.textContent = t('pay_cancel_desc');
+        paymentBannerTimer = setTimeout(() => {
+          masquerBandeauPaiement();
+        }, PAYMENT_BANNER_TIMEOUT_MS);
       }
 
       box.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1187,17 +1365,13 @@
       if (!currentProfData) return;
       const mode = document.getElementById('modeTarifSelect').value;
 
-      const onlinePrimaire = currentProfData.tarif_en_ligne_primaire ?? currentProfData.tarif_primaire;
-      const onlineCollege = currentProfData.tarif_en_ligne_college ?? currentProfData.tarif_college;
-      const onlineLycee = currentProfData.tarif_en_ligne_lycee ?? currentProfData.tarif_lycee;
+      const pPrimaire = extraireTarifNiveau(currentProfData, mode, 'primaire');
+      const pCollege = extraireTarifNiveau(currentProfData, mode, 'college');
+      const pLycee = extraireTarifNiveau(currentProfData, mode, 'lycee');
 
-      const pPrimaire = mode === 'domicile' ? (currentProfData.tarif_domicile_primaire || onlinePrimaire) : onlinePrimaire;
-      const pCollege = mode === 'domicile' ? (currentProfData.tarif_domicile_college || onlineCollege) : onlineCollege;
-      const pLycee = mode === 'domicile' ? (currentProfData.tarif_domicile_lycee || onlineLycee) : onlineLycee;
-
-      document.getElementById('price-primaire').textContent = pPrimaire ? `${parseFloat(pPrimaire).toFixed(2).replace('.', ',')} €/h` : t('not_specified');
-      document.getElementById('price-college').textContent = pCollege ? `${parseFloat(pCollege).toFixed(2).replace('.', ',')} €/h` : t('not_specified');
-      document.getElementById('price-lycee').textContent = pLycee ? `${parseFloat(pLycee).toFixed(2).replace('.', ',')} €/h` : t('not_specified');
+      document.getElementById('price-primaire').textContent = `${formaterPrixEuro(pPrimaire, '0,00 €')}/h`;
+      document.getElementById('price-college').textContent = `${formaterPrixEuro(pCollege, '0,00 €')}/h`;
+      document.getElementById('price-lycee').textContent = `${formaterPrixEuro(pLycee, '0,00 €')}/h`;
       mettreAJourLibelleBoutonReservation();
     }
 
