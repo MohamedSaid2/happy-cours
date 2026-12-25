@@ -282,8 +282,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 12px;
     }
-    .stripe-input-shell,
-    .stripe-element-box {
+    .stripe-input-shell {
       width: 100%;
       padding: 11px 12px;
       border: 1px solid #D1D5DB;
@@ -292,7 +291,22 @@
       font-size: 0.92rem;
       color: var(--happy-text-dark);
     }
-    .stripe-element-box { min-height: 42px; display: flex; align-items: center; }
+    .stripe-element-box {
+      display: block;
+      width: 100%;
+      min-height: 44px;
+      padding: 0 12px;
+      border: 1px solid #D1D5DB;
+      border-radius: 10px;
+      background: #FFFFFF;
+      overflow: hidden;
+    }
+    .stripe-element-box > div,
+    .stripe-element-box iframe {
+      width: 100% !important;
+      min-width: 100% !important;
+      height: 42px !important;
+    }
     .stripe-address-wrap { position: relative; }
     .stripe-address-wrap i {
       position: absolute;
@@ -557,7 +571,7 @@
           <div id="stripeStepLabel" class="stripe-guarantee-title">Garantir le créneau</div>
           <div class="stripe-info-banner">
             <i class="fa-solid fa-circle-info"></i>
-            <span id="stripePolicyNote">Seule une absence non prévenue est facturée.</span>
+            <span id="stripePolicyNote">Seule une absence non prévenue est facturée (0,00 € débité aujourd’hui).</span>
           </div>
 
           <div class="stripe-field-group">
@@ -1189,9 +1203,14 @@
         const stripe = Stripe(payload.publishable_key);
         const elements = stripe.elements();
         const elementStyle = {
-          base: { fontSize: '15px', color: '#0F0C20', '::placeholder': { color: '#9CA3AF' } }
+          base: {
+            fontSize: '15px',
+            lineHeight: '22px',
+            color: '#0F0C20',
+            '::placeholder': { color: '#9CA3AF' }
+          }
         };
-        const cardNumber = elements.create('cardNumber', { style: elementStyle });
+        const cardNumber = elements.create('cardNumber', { style: elementStyle, hidePostalCode: true });
         const cardExpiry = elements.create('cardExpiry', { style: elementStyle });
         const cardCvc = elements.create('cardCvc', { style: elementStyle });
 
