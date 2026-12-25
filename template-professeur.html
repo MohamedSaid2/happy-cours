@@ -310,7 +310,7 @@
       </div>
 
       <div class="banner-offer" id="bannerOffer">
-        <i class="fa-solid fa-gift"></i> <span data-i18n="banner_free_trial">Cours d'essai offert par Cours Live 🎁</span>
+        <i class="fa-solid fa-gift"></i> <span data-i18n="banner_free_trial">Cours d'essai offert (0,00 €) par Cours Live 🎁</span>
       </div>
 
       <header class="hero-header">
@@ -433,7 +433,7 @@
           <div class="price-row"><span data-i18n="lvl_high">Lycée</span> <span class="price-val" id="price-lycee">-- €/h</span></div>
         </div>
 
-        <div class="free-trial-badge" id="freeTrialBadge" data-i18n="sidebar_free_trial">🎁 1er Cours d'essai offert</div>
+        <div class="free-trial-badge" id="freeTrialBadge" data-i18n="sidebar_free_trial">🎁 1er Cours d'essai offert (0,00 €)</div>
         <button class="btn-cta" id="btnRequestTrial" onclick="ouvrirModalReservation()" data-i18n="btn_request_trial">Demander un cours d'essai</button>
       </div>
     </aside>
@@ -451,9 +451,12 @@
         <div class="form-group-modal">
           <label for="resTypeSeance">Type de séance</label>
           <select id="resTypeSeance" onchange="mettreAJourLibelleBoutonReservation()">
-            <option value="essai">🎁 Séance d'essai (0 € — carte enregistrée, confirmation auto)</option>
+            <option value="essai">🎁 Séance d'essai (0,00 € — carte enregistrée, confirmation auto)</option>
             <option value="normale">💳 Séance normale (paiement vérifié avant confirmation)</option>
           </select>
+          <div id="resTarifResume" style="font-size:0.88rem; font-weight:700; color:#137333; background:#E6F4EA; padding:8px 12px; border-radius:8px; margin-top:8px;">
+            Tarif de la séance : 0,00 € (essai offert — carte enregistrée)
+          </div>
         </div>
         <div class="form-group-modal">
           <label data-i18n="modal_slot_lbl">Créneau sélectionné</label>
@@ -473,7 +476,7 @@
         </div>
         <div class="form-group-modal">
           <label for="resNiveau" data-i18n="modal_level_lbl">Niveau de l'élève</label>
-          <select id="resNiveau">
+          <select id="resNiveau" onchange="mettreAJourLibelleBoutonReservation()">
             <option value="primaire" data-i18n="lvl_primary">Primaire</option>
             <option value="college" data-i18n="lvl_middle">Collège</option>
             <option value="lycee" selected data-i18n="lvl_high">Lycée</option>
@@ -597,7 +600,7 @@
     const TRANSLATIONS = {
       fr: {
         dir: 'ltr', doc_title: 'Profil Professeur ({city}) - Cours Live', nav_courses: 'Cours particuliers', nav_find_tutor: 'Trouver un professeur', nav_videos: 'Tutos vidéo', nav_reviews: 'Avis', nav_contact: 'Contact', nav_book: 'Réserver',
-        banner_free_trial: "Cours d'essai offert par Cours Live 🎁", loading_text: 'Chargement...', cert_title: 'Profil Certifié Cours Live', cert_sub: 'Ce professeur a été vérifié par notre équipe pédagogique Cours Live.',
+        banner_free_trial: "Cours d'essai offert (0,00 €) par Cours Live 🎁", loading_text: 'Chargement...', cert_title: 'Profil Certifié Cours Live', cert_sub: 'Ce professeur a été vérifié par notre équipe pédagogique Cours Live.',
         cert_id: 'Identité vérifiée', cert_diplomas: 'Diplômes contrôlés', cert_interview: 'Entretien pédagogique validé', dispo_title: 'Disponibilités pour un essai 🗓️', dispo_default_sub: 'Disponibilités du professeur',
         dispo_of_prof: 'Disponibilités de {prenom}', range_label: 'Du {start} au {end} {month}', btn_filter: 'Filtrer', filter_morning: 'Matin', filter_afternoon: 'Après-midi', filter_evening: 'Soir',
         slot_reserved: 'Réservé', slot_reserved_title: 'Déjà réservé', sec_method_title: 'Méthodologie 🧠', no_description: 'Aucune description disponible.', no_presentation: 'Aucune présentation renseignée.',
@@ -605,7 +608,7 @@
         sec_exp_title: 'Expériences professionnelles 🏢', no_experiences: 'Aucune expérience renseignée.', sec_reviews_title: 'Évaluations ⭐️', anonymous: 'Anonyme', no_reviews: 'Aucun avis pour le moment.',
         leave_review_title: 'Laisser un avis', ph_review_author: 'Votre prénom', ph_review_comment: 'Votre commentaire...', btn_publish_review: 'Publier mon avis', fast_response: 'Répond rapidement',
         city_unspecified: 'Ville non spécifiée', default_country: 'France', default_subjects: 'Matières non précisées', mode_select_online: '💻 Cours En ligne', mode_select_home: '🏠 Cours À domicile',
-        lvl_primary: 'Primaire', lvl_middle: 'Collège', lvl_high: 'Lycée', not_specified: 'Non renseigné', sidebar_free_trial: "🎁 1er Cours d'essai offert", btn_request_trial: "Demander un cours d'essai",
+        lvl_primary: 'Primaire', lvl_middle: 'Collège', lvl_high: 'Lycée', not_specified: 'Non renseigné', sidebar_free_trial: "🎁 1er Cours d'essai offert (0,00 €)", btn_request_trial: "Demander un cours d'essai",
         btn_book_normal: 'Réserver une séance',
         modal_title: "Réserver votre cours", modal_slot_lbl: 'Créneau sélectionné', modal_slot_value: 'Le {date} à {hour}', modal_first_slot: 'Premier créneau disponible', modal_name_lbl: 'Nom & Prénom *',
         ph_res_name: 'ex: Jean Dupont', modal_email_lbl: 'Email *', ph_res_email: 'ex: jean.dupont@email.com', modal_phone_lbl: 'Téléphone', ph_res_phone: 'ex: 06 12 34 56 78',
@@ -678,6 +681,18 @@
       return Number(currentProfData.propose_essai) === 1;
     }
 
+    function obtenirPrixActuelPourModale() {
+      if (!currentProfData) return '25,00 €';
+      const mode = document.getElementById('modeTarifSelect')?.value === 'domicile' ? 'domicile' : 'en_ligne';
+      const niveau = document.getElementById('resNiveau')?.value || 'lycee';
+      const onlineVal = currentProfData[`tarif_en_ligne_${niveau}`] ?? currentProfData[`tarif_${niveau}`];
+      const rawVal = mode === 'domicile'
+        ? (currentProfData[`tarif_domicile_${niveau}`] || onlineVal)
+        : onlineVal;
+      const num = Number(rawVal);
+      return Number.isFinite(num) && num > 0 ? `${num.toFixed(2).replace('.', ',')} €` : '25,00 €';
+    }
+
     function appliquerOptionsEssaiProfesseur() {
       const allowsTrial = profProposeEssai();
       const bannerOffer = document.getElementById('bannerOffer');
@@ -702,10 +717,25 @@
       if (stripeState) return;
       const typeSelect = document.getElementById('resTypeSeance');
       const btn = document.getElementById('btnSubmitReservation');
+      const resume = document.getElementById('resTarifResume');
       if (!btn || !typeSelect) return;
-      btn.textContent = typeSelect.value === 'essai'
-        ? 'Enregistrer la carte (essai 0 €) et confirmer'
-        : 'Payer et vérifier la séance';
+
+      if (typeSelect.value === 'essai') {
+        btn.textContent = 'Enregistrer la carte (essai 0,00 €) et confirmer';
+        if (resume) {
+          resume.style.background = '#E6F4EA';
+          resume.style.color = '#137333';
+          resume.textContent = 'Tarif de la séance : 0,00 € (essai offert — carte enregistrée)';
+        }
+      } else {
+        const prix = obtenirPrixActuelPourModale();
+        btn.textContent = `Payer ${prix} et vérifier la séance`;
+        if (resume) {
+          resume.style.background = '#F3F0FF';
+          resume.style.color = '#6442F5';
+          resume.textContent = `Tarif de la séance : ${prix}`;
+        }
+      }
     }
 
     function renderProfileDetails() {
@@ -1028,7 +1058,7 @@
 
         document.getElementById('stripeStepBox').style.display = 'block';
         document.getElementById('stripeStepLabel').textContent = payload.type_seance === 'essai'
-          ? "Séance d'essai : enregistrez votre carte (0 € débité, confirmation auto)"
+          ? "Séance d'essai (0,00 €) : enregistrez votre carte (0 € débité, confirmation auto)"
           : `Séance normale : paiement de ${(Number(payload.montant_centimes) / 100).toFixed(2).replace('.', ',')} € (confirmation après succès)`;
         card.mount('#stripeCardElement');
 
@@ -1042,7 +1072,7 @@
 
         submitBtn.disabled = false;
         submitBtn.textContent = payload.type_seance === 'essai'
-          ? 'Confirmer la séance d\'essai (0 €)'
+          ? "Confirmer la séance d'essai (0,00 €)"
           : 'Payer et confirmer la séance';
       } catch (err) {
         console.error(err);
@@ -1168,6 +1198,7 @@
       document.getElementById('price-primaire').textContent = pPrimaire ? `${parseFloat(pPrimaire).toFixed(2).replace('.', ',')} €/h` : t('not_specified');
       document.getElementById('price-college').textContent = pCollege ? `${parseFloat(pCollege).toFixed(2).replace('.', ',')} €/h` : t('not_specified');
       document.getElementById('price-lycee').textContent = pLycee ? `${parseFloat(pLycee).toFixed(2).replace('.', ',')} €/h` : t('not_specified');
+      mettreAJourLibelleBoutonReservation();
     }
 
     async function chargerProfilProfesseur() {
