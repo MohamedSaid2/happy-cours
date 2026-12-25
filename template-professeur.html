@@ -164,31 +164,131 @@
     .content-box { background: white; border: 1px solid var(--happy-card-border); border-radius: var(--radius-large); padding: 24px; margin-bottom: 25px; box-shadow: var(--shadow-card); }
     .content-box h2 { font-size: 1.4rem; color: var(--happy-text-dark); margin-bottom: 18px; display: flex; align-items: center; gap: 10px; font-weight: 800; }
 
-    .dispo-card { background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 18px; padding: 24px; }
-    .dispo-card h2 { font-size: 1.5rem; font-weight: 800; color: #111827; margin-bottom: 4px; }
-    .dispo-sub { color: #6B7280; font-size: 0.9rem; margin-bottom: 20px; }
-    .dispo-nav-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; position: relative; flex-wrap: wrap; gap: 10px; }
-    .nav-btn-group { display: flex; gap: 4px; }
-    .nav-arrow-btn { border: 1px solid #E5E7EB; background: white; width: 36px; height: 36px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; color: #374151; }
-    .nav-arrow-btn:hover { background: #F9FAFB; }
-    .current-range { font-weight: 700; font-size: 0.95rem; color: #111827; }
-    .tz-info { color: #2563EB; font-weight: 500; text-decoration: underline; font-size: 0.85rem; cursor: pointer; }
-    .filter-btn { border: 1px solid var(--happy-card-border); background: white; border-radius: 8px; padding: 6px 12px; font-weight: 600; font-size: 0.9rem; color: #374151; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+    /* Disponibilités dynamiques (style moderne + Voir plus / Voir moins) */
+    .dispo-card { background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 20px; padding: 28px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04); }
+    .dispo-card h2 { font-size: 1.65rem; font-weight: 800; color: #0F172A; margin-bottom: 4px; letter-spacing: -0.02em; }
+    .dispo-sub { color: #475569; font-size: 0.95rem; margin-bottom: 20px; }
+    .dispo-nav-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; position: relative; flex-wrap: wrap; gap: 12px; }
+    .nav-btn-group { display: inline-flex; border: 1px solid #E2E8F0; border-radius: 10px; overflow: hidden; background: #FFFFFF; }
+    .nav-arrow-btn { border: none; border-right: 1px solid #E2E8F0; background: #FFFFFF; width: 40px; height: 38px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; color: #334155; transition: background 0.15s ease; }
+    .nav-arrow-btn:last-child { border-right: none; }
+    .nav-arrow-btn:hover { background: #F8FAFC; }
+    .current-range { font-weight: 700; font-size: 1rem; color: #0F172A; }
+    .tz-info { color: #2563EB; font-weight: 600; text-decoration: underline; font-size: 0.92rem; cursor: pointer; }
+    .filter-btn { border: 1px solid #E2E8F0; background: #FFFFFF; border-radius: 10px; padding: 8px 14px; font-weight: 700; font-size: 0.92rem; color: #0F172A; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.15s ease; }
+    .filter-btn:hover { background: #F8FAFC; border-color: #CBD5E1; }
 
-    .filter-dropdown-menu { display: none; position: absolute; top: 110%; right: 0; background: white; border: 1px solid var(--happy-card-border); box-shadow: 0 10px 25px rgba(0,0,0,0.1); border-radius: var(--radius-medium); padding: 12px 16px; z-index: 100; width: 180px; }
+    .filter-dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+      border-radius: 14px;
+      padding: 8px;
+      z-index: 120;
+      width: 210px;
+    }
     .filter-dropdown-menu.show { display: block; }
-    .filter-option { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+    .filter-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #0F172A;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .filter-option:hover { background: #F8FAFC; }
+    .filter-option input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      cursor: pointer;
+      position: relative;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .filter-option input[type="checkbox"]:checked {
+      background: #16A34A;
+      border-color: #16A34A;
+    }
+    .filter-option input[type="checkbox"]:checked::after {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 2px;
+      width: 5px;
+      height: 10px;
+      border: solid #FFFFFF;
+      border-width: 0 2.2px 2.2px 0;
+      transform: rotate(42deg);
+    }
 
-    .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; text-align: center; }
-    .day-col-header { margin-bottom: 12px; }
-    .day-name { font-weight: 700; font-size: 0.9rem; color: #111827; text-transform: capitalize; }
-    .day-date { font-size: 0.8rem; color: #6B7280; }
+    .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; text-align: center; }
+    .day-col { display: flex; flex-direction: column; min-width: 0; }
+    .day-col-header { margin-bottom: 14px; }
+    .day-name { font-weight: 700; font-size: 0.95rem; color: #0F172A; text-transform: lowercase; line-height: 1.25; }
+    .day-date { font-size: 0.85rem; color: #64748B; margin-top: 2px; }
 
-    .slot-cell { background: #F9FAFB; border-radius: 8px; padding: 8px 4px; margin-bottom: 8px; font-size: 0.85rem; font-weight: 600; color: #111827; cursor: pointer; transition: all 0.2s; }
-    .slot-cell:hover { background: var(--happy-purple-light); color: var(--happy-purple); }
-    .slot-empty { background: transparent; color: #9CA3AF; cursor: default; }
+    .slot-cell {
+      background: #F3F4F6;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 13px 6px;
+      margin-bottom: 9px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #1E293B;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      user-select: none;
+    }
+    .slot-cell:hover {
+      background: var(--happy-purple-light);
+      border-color: rgba(124, 92, 252, 0.35);
+      color: var(--happy-purple);
+      transform: translateY(-1px);
+    }
+    .slot-empty { background: transparent; color: #CBD5E1; cursor: default; border-color: transparent; }
+    .slot-empty:hover { background: transparent; color: #CBD5E1; transform: none; }
     .slot-reserved { background: #FEE2E2; color: #B91C1C; cursor: not-allowed; }
-    .slot-reserved:hover { background: #FEE2E2; color: #B91C1C; }
+    .slot-reserved:hover { background: #FEE2E2; color: #B91C1C; transform: none; }
+
+    .dispo-footer-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 16px;
+      padding-top: 6px;
+    }
+    .btn-voir-plus {
+      background: transparent;
+      border: none;
+      color: #0F172A;
+      font-weight: 700;
+      font-size: 0.98rem;
+      padding: 8px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .btn-voir-plus:hover {
+      background: #F1F5F9;
+      color: var(--happy-purple);
+    }
 
     .timeline-item { margin-bottom: 20px; }
     .timeline-item:not(:last-child) { padding-bottom: 20px; border-bottom: 1px solid #F3F4F6; }
@@ -251,12 +351,7 @@
       border-radius: 14px;
       background: #FFFFFF;
     }
-    .stripe-guarantee-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--happy-text-dark);
-      margin-bottom: 10px;
-    }
+    .stripe-guarantee-title { font-size: 1.05rem; font-weight: 800; color: var(--happy-text-dark); margin-bottom: 10px; }
     .stripe-info-banner {
       display: flex;
       align-items: center;
@@ -270,52 +365,13 @@
       margin-bottom: 14px;
     }
     .stripe-field-group { margin-bottom: 12px; }
-    .stripe-field-group label {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--happy-text-dark);
-      margin-bottom: 5px;
-    }
-    .stripe-row-2col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .stripe-input-shell {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid #D1D5DB;
-      border-radius: 10px;
-      background: #FFFFFF;
-      font-size: 0.92rem;
-      color: var(--happy-text-dark);
-    }
-    .stripe-element-box {
-      display: block;
-      width: 100%;
-      min-height: 44px;
-      padding: 0 12px;
-      border: 1px solid #D1D5DB;
-      border-radius: 10px;
-      background: #FFFFFF;
-      overflow: hidden;
-    }
-    .stripe-element-box > div,
-    .stripe-element-box iframe {
-      width: 100% !important;
-      min-width: 100% !important;
-      height: 42px !important;
-    }
+    .stripe-field-group label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--happy-text-dark); margin-bottom: 5px; }
+    .stripe-row-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .stripe-input-shell { width: 100%; padding: 11px 12px; border: 1px solid #D1D5DB; border-radius: 10px; background: #FFFFFF; font-size: 0.92rem; color: var(--happy-text-dark); }
+    .stripe-element-box { display: block; width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #D1D5DB; border-radius: 10px; background: #FFFFFF; overflow: hidden; }
+    .stripe-element-box > div, .stripe-element-box iframe { width: 100% !important; min-width: 100% !important; height: 42px !important; }
     .stripe-address-wrap { position: relative; }
-    .stripe-address-wrap i {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: #6B7280;
-      font-size: 0.9rem;
-    }
+    .stripe-address-wrap i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #6B7280; font-size: 0.9rem; }
     .stripe-address-wrap input { padding-left: 34px; }
 
     footer { background-color: #160c28; color: #ffffff; padding: 50px 20px 25px; margin-top: 60px; font-size: 14px; }
@@ -334,11 +390,16 @@
     .whatsapp-exact-pill:hover { transform: scale(1.04); }
     .whatsapp-exact-pill svg { width: 20px; height: 20px; fill: currentColor; }
 
+    @media (max-width: 960px) {
+      .calendar-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
     @media (max-width: 850px) {
       .profile-container { grid-template-columns: 1fr; }
       .header-nav .nav-link, .header-nav .btn-header-reserve { display: none; }
     }
     @media (max-width: 600px) {
+      .calendar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dispo-card { padding: 18px; }
       .footer-content { grid-template-columns: 1fr; gap: 25px; }
       .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
       .stripe-row-2col { grid-template-columns: 1fr; }
@@ -415,13 +476,13 @@
         <div class="dispo-sub" id="dispo-prof-name" data-i18n="dispo_default_sub">Disponibilités du professeur</div>
 
         <div class="dispo-nav-bar">
-          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+          <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
             <div class="nav-btn-group">
-              <button class="nav-arrow-btn" onclick="changerSemaine(-7)" aria-label="Semaine précédente"><i class="fa-solid fa-chevron-left"></i></button>
-              <button class="nav-arrow-btn" onclick="changerSemaine(7)" aria-label="Semaine suivante"><i class="fa-solid fa-chevron-right"></i></button>
+              <button type="button" class="nav-arrow-btn" onclick="changerSemaine(-7)" aria-label="Semaine précédente"><i class="fa-solid fa-chevron-left"></i></button>
+              <button type="button" class="nav-arrow-btn" onclick="changerSemaine(7)" aria-label="Semaine suivante"><i class="fa-solid fa-chevron-right"></i></button>
             </div>
             <span class="current-range" id="date-range-label">-- au --</span>
-            <span class="tz-info">(GMT+02:00)</span>
+            <span class="tz-info" id="tz-label">(GMT+01:00)</span>
           </div>
 
           <div style="position: relative;">
@@ -443,6 +504,12 @@
         </div>
 
         <div class="calendar-grid" id="calendar-grid-container"></div>
+
+        <div class="dispo-footer-actions" id="dispo-footer-actions" style="display:none;">
+          <button type="button" class="btn-voir-plus" id="btnVoirPlusSlots" onclick="toggleVoirPlusSlots()">
+            Voir plus
+          </button>
+        </div>
       </section>
 
       <section class="content-box">
@@ -512,7 +579,7 @@
         </div>
 
         <div class="free-trial-badge" id="freeTrialBadge" data-i18n="sidebar_free_trial">🎁 1er Cours d'essai offert (0,00 €)</div>
-        <button class="btn-cta" id="btnRequestTrial" onclick="ouvrirModalReservation()" data-i18n="btn_request_trial">Demander un cours d'essai</button>
+        <button type="button" class="btn-cta" id="btnRequestTrial" onclick="ouvrirModalReservation()" data-i18n="btn_request_trial">Demander un cours d'essai</button>
       </div>
     </aside>
 
@@ -520,9 +587,9 @@
 
   <div class="modal-overlay" id="modalReservation">
     <div class="modal-card">
-      <button class="modal-close" onclick="fermerModalReservation()">×</button>
+      <button type="button" class="modal-close" onclick="fermerModalReservation()">×</button>
       <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:15px; color:var(--happy-purple);">
-        <i class="fa-solid fa-calendar-check"></i> <span data-i18n="modal_title">Réserver votre cours d'essai</span>
+        <i class="fa-solid fa-calendar-check"></i> <span data-i18n="modal_title">Réserver votre cours</span>
       </h3>
       <form id="formReservation" onsubmit="soumettreReservation(event)">
         <div class="form-group-modal">
@@ -664,6 +731,7 @@
 
   <script>
     const WORKER_API_BASE = 'https://courslive-api.courslive-api.workers.dev';
+    const INITIAL_SLOTS_PER_COL = 5;
 
     const CITY_TRANSLATIONS = {
       'toulouse': { fr: 'Toulouse', en: 'Toulouse', es: 'Toulouse', ary: 'تولوز' },
@@ -711,7 +779,8 @@
         banner_free_trial: "Cours d'essai offert (0,00 €) par Cours Live 🎁", loading_text: 'Chargement...', cert_title: 'Profil Certifié Cours Live', cert_sub: 'Ce professeur a été vérifié par notre équipe pédagogique Cours Live.',
         cert_id: 'Identité vérifiée', cert_diplomas: 'Diplômes contrôlés', cert_interview: 'Entretien pédagogique validé', dispo_title: 'Disponibilités pour un essai 🗓️', dispo_default_sub: 'Disponibilités du professeur',
         dispo_of_prof: 'Disponibilités de {prenom}', range_label: 'Du {start} au {end} {month}', btn_filter: 'Filtrer', filter_morning: 'Matin', filter_afternoon: 'Après-midi', filter_evening: 'Soir',
-        slot_reserved: 'Réservé', slot_reserved_title: 'Déjà réservé', sec_method_title: 'Méthodologie 🧠', no_description: 'Aucune description disponible.', no_presentation: 'Aucune présentation renseignée.',
+        slot_reserved: 'Réservé', slot_reserved_title: 'Déjà réservé', see_more: 'Voir plus', see_less: 'Voir moins',
+        sec_method_title: 'Méthodologie 🧠', no_description: 'Aucune description disponible.', no_presentation: 'Aucune présentation renseignée.',
         lbl_levels_taught: 'Niveau(x) enseigné(s)', sec_diplomas_title: 'Diplômes 🎓', view_proof: 'Voir le justificatif', verified_badge: 'Vérifié', no_diplomas: 'Aucun diplôme renseigné.',
         sec_exp_title: 'Expériences professionnelles 🏢', no_experiences: 'Aucune expérience renseignée.', sec_reviews_title: 'Évaluations ⭐️', anonymous: 'Anonyme', no_reviews: 'Aucun avis pour le moment.',
         leave_review_title: 'Laisser un avis', ph_review_author: 'Votre prénom', ph_review_comment: 'Votre commentaire...', btn_publish_review: 'Publier mon avis', fast_response: 'Répond rapidement',
@@ -731,10 +800,11 @@
     };
 
     let currentLang = 'fr', currentDateOffset = 0, profDisponibilites = [], profReservations = [], currentProfData = null, selectedReservationSlot = null;
+    let showAllSlots = false;
     let stripeState = null;
     let paymentBannerTimer = null;
     const PAYMENT_BANNER_TIMEOUT_MS = 15000;
-    const defaultHours = ["08:00","08:30","09:00","09:30","10:00","10:30","11:00","11:30","12:00","12:30","13:00","13:30","14:00","14:30","15:00","15:30","16:00","16:30","17:00","17:30","18:00","18:30","19:00","19:30","20:00"];
+    const defaultHours = ["08:00","08:30","09:00","09:30","10:00","10:30","11:00","11:30","12:00","12:30","13:00","13:30","14:00","14:30","15:00","15:30","16:00","16:30","17:00","17:30","18:00","18:30","19:00","19:30","20:00","20:30","21:00","21:30","22:00"];
 
     function parseJsonList(val, fallback = []) {
       if (Array.isArray(val)) return val;
@@ -750,6 +820,15 @@
       let str = dict[key] || TRANSLATIONS.fr[key] || key;
       Object.keys(vars).forEach(k => { str = str.replace(new RegExp(`\\{${k}\\}`, 'g'), vars[k]); });
       return str;
+    }
+
+    function getLocalGmtLabel(dateObj = new Date()) {
+      const offsetMin = -dateObj.getTimezoneOffset();
+      const sign = offsetMin >= 0 ? '+' : '-';
+      const absMin = Math.abs(offsetMin);
+      const hh = String(Math.floor(absMin / 60)).padStart(2, '0');
+      const mm = String(absMin % 60).padStart(2, '0');
+      return `(GMT${sign}${hh}:${mm})`;
     }
 
     function getLocalizedCityName(rawCity, lang = currentLang) {
@@ -964,6 +1043,8 @@
     function openCookieBanner() { alert(t('cookie_alert')); }
     function toggleCalendarFilterMenu() { document.getElementById('calFilterMenu').classList.toggle('show'); }
     function changerSemaine(days) { currentDateOffset += days; renderCalendar(); }
+    function toggleVoirPlusSlots() { showAllSlots = !showAllSlots; renderCalendar(); }
+
     function getTimeCategory(hourStr) {
       const hour = parseInt(hourStr.split(':')[0], 10);
       if (hour < 12) return 'matin';
@@ -977,6 +1058,9 @@
     function renderCalendar() {
       const container = document.getElementById('calendar-grid-container');
       const labelRange = document.getElementById('date-range-label');
+      const tzLabel = document.getElementById('tz-label');
+      const footerActions = document.getElementById('dispo-footer-actions');
+      const btnVoirPlus = document.getElementById('btnVoirPlusSlots');
       container.innerHTML = '';
 
       const showMatin = document.getElementById('cal-filter-matin')?.checked ?? true;
@@ -988,16 +1072,25 @@
       const daysOfWeek = Array.from({ length: 7 }, (_, i) => { const d = new Date(today); d.setDate(today.getDate() + i); return d; });
 
       const locale = LOCALE_MAP[currentLang] || 'fr-FR';
-      labelRange.textContent = t('range_label', { start: daysOfWeek[0].getDate(), end: daysOfWeek[6].getDate(), month: daysOfWeek[6].toLocaleDateString(locale, { month: 'long' }) });
+      const startDay = daysOfWeek[0].getDate();
+      const endDay = daysOfWeek[6].getDate();
+      const sameMonth = daysOfWeek[0].getMonth() === daysOfWeek[6].getMonth();
+      const startMonth = daysOfWeek[0].toLocaleDateString(locale, { month: 'long' });
+      const endMonth = daysOfWeek[6].toLocaleDateString(locale, { month: 'long' });
 
-      daysOfWeek.forEach((dateObj) => {
+      labelRange.textContent = sameMonth
+        ? t('range_label', { start: startDay, end: endDay, month: endMonth })
+        : `Du ${startDay} ${startMonth} au ${endDay} ${endMonth}`;
+      if (tzLabel) tzLabel.textContent = getLocalGmtLabel(today);
+
+      const columnsData = daysOfWeek.map((dateObj) => {
         const dateISO = formatLocalDateISO(dateObj);
         const dayNameStr = dateObj.toLocaleDateString(locale, { weekday: 'long' });
         const frenchDayNameStr = dateObj.toLocaleDateString('fr-FR', { weekday: 'long' });
         const dayDateStr = `${dateObj.getDate()} ${dateObj.toLocaleDateString(locale, { month: 'short' })}`;
 
-        let colHtml = `<div class="day-col"><div class="day-col-header"><div class="day-name">${dayNameStr}</div><div class="day-date">${dayDateStr}</div></div>`;
-        defaultHours.forEach(heure => {
+        const slots = [];
+        defaultHours.forEach((heure) => {
           const cat = getTimeCategory(heure);
           if ((cat === 'matin' && !showMatin) || (cat === 'apres-midi' && !showApresMidi) || (cat === 'soir' && !showSoir)) return;
 
@@ -1015,13 +1108,44 @@
             return (r.dateCours === dateISO || r.date_cours === dateISO) && (r.heureCours === heure || r.heure_cours === heure);
           });
 
-          if (isAvailable && !isReserved) colHtml += `<div class="slot-cell" onclick="reserverSlot('${dateISO}', '${heure}')">${heure}</div>`;
-          else if (isAvailable && isReserved) colHtml += `<div class="slot-cell slot-reserved" title="${t('slot_reserved_title')}">${t('slot_reserved')}</div>`;
-          else colHtml += `<div class="slot-cell slot-empty">—</div>`;
+          if (isAvailable) {
+            slots.push({ heure, reserved: isReserved });
+          }
         });
+
+        return { dateISO, dayNameStr, dayDateStr, slots };
+      });
+
+      const maxSlotsInAnyCol = Math.max(0, ...columnsData.map(c => c.slots.length));
+      const hasMoreThanInitial = maxSlotsInAnyCol > INITIAL_SLOTS_PER_COL;
+
+      columnsData.forEach((col) => {
+        let colHtml = `<div class="day-col"><div class="day-col-header"><div class="day-name">${col.dayNameStr}</div><div class="day-date">${col.dayDateStr}</div></div>`;
+        const visibleSlots = showAllSlots ? col.slots : col.slots.slice(0, INITIAL_SLOTS_PER_COL);
+
+        if (visibleSlots.length === 0) {
+          colHtml += `<div class="slot-cell slot-empty">—</div>`;
+        } else {
+          visibleSlots.forEach((slot) => {
+            if (!slot.reserved) {
+              colHtml += `<div class="slot-cell" onclick="reserverSlot('${col.dateISO}', '${slot.heure}')">${slot.heure}</div>`;
+            } else {
+              colHtml += `<div class="slot-cell slot-reserved" title="${t('slot_reserved_title')}">${t('slot_reserved')}</div>`;
+            }
+          });
+        }
         colHtml += `</div>`;
         container.innerHTML += colHtml;
       });
+
+      if (footerActions && btnVoirPlus) {
+        if (hasMoreThanInitial) {
+          footerActions.style.display = 'flex';
+          btnVoirPlus.textContent = showAllSlots ? t('see_less') : t('see_more');
+        } else {
+          footerActions.style.display = 'none';
+        }
+      }
     }
 
     function peuplerMatieresReservation() {
@@ -1115,13 +1239,8 @@
         const emailEleve = document.getElementById('resEmail').value.trim();
         const cardHolder = (document.getElementById('stripeCardHolder')?.value || '').trim() || nomEleve;
         const billingAddress = (document.getElementById('stripeBillingAddress')?.value || '').trim();
-        const billingDetails = {
-          name: cardHolder,
-          email: emailEleve
-        };
-        if (billingAddress) {
-          billingDetails.address = { line1: billingAddress };
-        }
+        const billingDetails = { name: cardHolder, email: emailEleve };
+        if (billingAddress) billingDetails.address = { line1: billingAddress };
 
         try {
           const result = stripeState.typeSeance === 'essai'
@@ -1226,12 +1345,7 @@
         const stripe = Stripe(payload.publishable_key);
         const elements = stripe.elements();
         const elementStyle = {
-          base: {
-            fontSize: '15px',
-            lineHeight: '22px',
-            color: '#0F0C20',
-            '::placeholder': { color: '#9CA3AF' }
-          }
+          base: { fontSize: '15px', lineHeight: '22px', color: '#0F0C20', '::placeholder': { color: '#9CA3AF' } }
         };
         const cardNumber = elements.create('cardNumber', { style: elementStyle, hidePostalCode: true });
         const cardExpiry = elements.create('cardExpiry', { style: elementStyle });
@@ -1252,9 +1366,7 @@
         cardExpiry.mount('#stripeCardExpiry');
         cardCvc.mount('#stripeCardCvc');
 
-        const onElementChange = (ev) => {
-          if (errEl) errEl.textContent = ev.error ? ev.error.message : '';
-        };
+        const onElementChange = (ev) => { if (errEl) errEl.textContent = ev.error ? ev.error.message : ''; };
         cardNumber.on('change', onElementChange);
         cardExpiry.on('change', onElementChange);
         cardCvc.on('change', onElementChange);
@@ -1282,10 +1394,7 @@
     }
 
     function masquerBandeauPaiement() {
-      if (paymentBannerTimer) {
-        clearTimeout(paymentBannerTimer);
-        paymentBannerTimer = null;
-      }
+      if (paymentBannerTimer) { clearTimeout(paymentBannerTimer); paymentBannerTimer = null; }
       const box = document.getElementById('paymentStatusBox');
       if (box) box.classList.remove('show');
     }
@@ -1297,10 +1406,7 @@
       const actionsEl = document.getElementById('paymentStatusActions');
       if (!box || !titleEl || !detailsEl || !actionsEl) return;
 
-      if (paymentBannerTimer) {
-        clearTimeout(paymentBannerTimer);
-        paymentBannerTimer = null;
-      }
+      if (paymentBannerTimer) { clearTimeout(paymentBannerTimer); paymentBannerTimer = null; }
 
       box.className = `payment-status-box show ${etat}`;
       actionsEl.innerHTML = '';
@@ -1320,10 +1426,7 @@
         if (gcalUrl) {
           actionsEl.innerHTML += `<a href="${gcalUrl}" target="_blank" rel="noopener noreferrer" class="btn-status-refresh" style="text-decoration:none;"><i class="fa-brands fa-google"></i> ${t('btn_add_gcal')}</a>`;
         }
-
-        paymentBannerTimer = setTimeout(() => {
-          masquerBandeauPaiement();
-        }, PAYMENT_BANNER_TIMEOUT_MS);
+        paymentBannerTimer = setTimeout(() => masquerBandeauPaiement(), PAYMENT_BANNER_TIMEOUT_MS);
       } else if (etat === 'pending') {
         titleEl.innerHTML = `<i class="fa-solid fa-clock"></i> ${t('pay_pending_title')}`;
         detailsEl.textContent = t('pay_pending_desc');
@@ -1338,9 +1441,7 @@
       } else if (etat === 'cancel') {
         titleEl.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> ${t('pay_cancel_title')}`;
         detailsEl.textContent = t('pay_cancel_desc');
-        paymentBannerTimer = setTimeout(() => {
-          masquerBandeauPaiement();
-        }, PAYMENT_BANNER_TIMEOUT_MS);
+        paymentBannerTimer = setTimeout(() => masquerBandeauPaiement(), PAYMENT_BANNER_TIMEOUT_MS);
       }
 
       box.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1349,10 +1450,7 @@
     async function verifierStatutPaiementStripe(sessionId, attempt = 0) {
       afficherBandeauPaiement('pending', {}, sessionId);
       try {
-        const res = await fetch(
-          `${WORKER_API_BASE}/api/reservations/status?session_id=${encodeURIComponent(sessionId)}`,
-          { cache: 'no-store' }
-        );
+        const res = await fetch(`${WORKER_API_BASE}/api/reservations/status?session_id=${encodeURIComponent(sessionId)}`, { cache: 'no-store' });
         if (!res.ok) {
           if (attempt < 3) setTimeout(() => verifierStatutPaiementStripe(sessionId, attempt + 1), 2000);
           return;
@@ -1379,7 +1477,6 @@
       const params = new URLSearchParams(window.location.search);
       const sessionId = params.get('session_id');
       const status = (params.get('status') || params.get('checkout') || '').toLowerCase();
-
       if (sessionId) verifierStatutPaiementStripe(sessionId);
       else if (status === 'success') afficherBandeauPaiement('success');
       else if (status === 'cancel' || status === 'cancelled') afficherBandeauPaiement('cancel');
@@ -1389,13 +1486,11 @@
       event.preventDefault();
       const params = new URLSearchParams(window.location.search);
       const profId = params.get('id');
-
       const data = {
         auteur: document.getElementById('avisAuteur').value,
         note: document.getElementById('avisNote').value,
         commentaire: document.getElementById('avisCommentaire').value
       };
-
       try {
         const res = await fetch(`${WORKER_API_BASE}/api/profs/${encodeURIComponent(profId)}/avis`, {
           method: 'POST',
@@ -1410,11 +1505,9 @@
     function mettreAJourTarifs() {
       if (!currentProfData) return;
       const mode = document.getElementById('modeTarifSelect').value;
-
       const pPrimaire = extraireTarifNiveau(currentProfData, mode, 'primaire');
       const pCollege = extraireTarifNiveau(currentProfData, mode, 'college');
       const pLycee = extraireTarifNiveau(currentProfData, mode, 'lycee');
-
       document.getElementById('price-primaire').textContent = `${formaterPrixEuro(pPrimaire, '0,00 €')}/h`;
       document.getElementById('price-college').textContent = `${formaterPrixEuro(pCollege, '0,00 €')}/h`;
       document.getElementById('price-lycee').textContent = `${formaterPrixEuro(pLycee, '0,00 €')}/h`;
@@ -1425,12 +1518,10 @@
       const params = new URLSearchParams(window.location.search);
       const profId = params.get('id');
       if (!profId) return;
-
       try {
         const res = await fetch(`${WORKER_API_BASE}/api/profs/${encodeURIComponent(profId)}`);
         if (!res.ok) return;
         const data = await res.json();
-
         const prof = data.professeur || data;
         currentProfData = {
           ...prof,
@@ -1440,10 +1531,9 @@
           experiences: data.experiences || prof.experiences || [],
           avis: data.avis || prof.avis || []
         };
-
         profDisponibilites = data.disponibilites || prof.disponibilites || [];
         profReservations = data.reservations || prof.reservations || [];
-
+        showAllSlots = false;
         renderProfileDetails();
         renderCalendar();
       } catch (err) { console.error('Erreur lors du chargement du profil:', err); }
@@ -1462,6 +1552,13 @@
       if (dismissDarijaBtn && moroccoDarijaBanner) {
         dismissDarijaBtn.addEventListener('click', () => { moroccoDarijaBanner.classList.remove('active'); localStorage.setItem('courslive_darija_dismissed', 'true'); });
       }
+      document.addEventListener('click', (e) => {
+        const menu = document.getElementById('calFilterMenu');
+        const btn = document.querySelector('.filter-btn');
+        if (menu && menu.classList.contains('show') && !menu.contains(e.target) && !btn?.contains(e.target)) {
+          menu.classList.remove('show');
+        }
+      });
       chargerProfilProfesseur();
       gererRetourPaiementUrl();
     });
