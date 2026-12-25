@@ -1,32 +1,24 @@
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
-
-  <!-- FAVICON / LOGO CL DANS L'ONGLET DU NAVIGATEUR -->
-  <link rel="icon" type="image/png" href="Logo_Cours_Live.png">
-  <link rel="shortcut icon" type="image/png" href="Logo_Cours_Live.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="Logo_Cours_Live.png">
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Profil Professeur - Cours Live</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <title>Profil Professeur (Toulouse) - Cours Live</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://js.stripe.com/v3/"></script>
   <style>
     :root {
       --happy-purple: #7C5CFC;
-      --happy-purple-hover: #6543ed;
-      --happy-purple-light: #F3EFFE;
-      --happy-dark-bg: #120D26;
-      --happy-text-dark: #0F0C20;
-      --happy-gray-bg: #FAFAFB;
-      --happy-card-border: #E5E7EB;
-      --happy-text-main: #2D3748;
-      --happy-text-muted: #6B7280;
-      --happy-green-bg: #DCFCE7;
-      --happy-green-text: #15803D;
+      --happy-purple-hover: #6442F5;
+      --happy-purple-light: #F3F0FF;
+      --happy-green-bg: #E6F4EA;
+      --happy-green-text: #137333;
+      --happy-gray-bg: #F8F9FA;
+      --happy-card-border: #EBEBF0;
+      --happy-text-dark: #120D26;
+      --happy-text-main: #3A354E;
+      --happy-text-muted: #726D85;
       --happy-yellow: #F59E0B;
       --radius-large: 18px;
       --radius-medium: 12px;
@@ -54,26 +46,12 @@
       font-family: 'Cairo', 'Segoe UI', system-ui, sans-serif;
     }
 
-    html[dir="rtl"] .filter-dropdown-menu {
-      right: auto;
-      left: 0;
-    }
-
-    html[dir="rtl"] .badge-fast-resp {
-      left: auto;
-      right: 12px;
-    }
-
-    html[dir="rtl"] .modal-close {
-      right: auto;
-      left: 15px;
-    }
-
+    html[dir="rtl"] .filter-dropdown-menu { right: auto; left: 0; }
+    html[dir="rtl"] .badge-fast-resp { left: auto; right: 12px; }
+    html[dir="rtl"] .modal-close { right: auto; left: 15px; }
     html[dir="rtl"] .footer-col p,
     html[dir="rtl"] .footer-col a,
-    html[dir="rtl"] .btn-cookie-manage {
-      text-align: right;
-    }
+    html[dir="rtl"] .btn-cookie-manage { text-align: right; }
 
     .lang-switcher {
       appearance: none;
@@ -88,9 +66,7 @@
       cursor: pointer;
       transition: all 0.2s ease;
     }
-
-    .lang-switcher:hover,
-    .lang-switcher:focus {
+    .lang-switcher:hover, .lang-switcher:focus {
       border-color: var(--happy-purple);
       background: var(--happy-purple-light);
       outline: none;
@@ -116,24 +92,9 @@
       gap: 12px;
       font-family: 'Cairo', sans-serif;
     }
-
-    .morocco-darija-banner.active {
-      display: flex !important;
-    }
-
-    .morocco-darija-banner span {
-      font-size: 0.92rem;
-      font-weight: 600;
-      line-height: 1.4;
-    }
-
-    .morocco-darija-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
+    .morocco-darija-banner.active { display: flex !important; }
+    .morocco-darija-banner span { font-size: 0.92rem; font-weight: 600; line-height: 1.4; }
+    .morocco-darija-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .btn-darija-yes {
       background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
       color: #ffffff;
@@ -145,7 +106,6 @@
       cursor: pointer;
       font-family: 'Cairo', sans-serif;
     }
-
     .btn-darija-close {
       background: rgba(255, 255, 255, 0.12);
       color: #e2e8f0;
@@ -170,72 +130,17 @@
     .profile-container { max-width: 1200px; margin: 30px auto 40px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 380px; gap: 30px; align-items: start; }
     .banner-offer { background-color: var(--happy-green-bg); color: var(--happy-green-text); text-align: center; padding: 12px 16px; font-weight: 700; border-radius: var(--radius-medium); margin-bottom: 24px; display: flex; align-items: center; justify-content: center; gap: 8px; }
 
-    .payment-status-box {
-      display: none;
-      border-radius: var(--radius-medium);
-      padding: 18px 20px;
-      margin-bottom: 24px;
-      border: 1px solid transparent;
-      box-shadow: var(--shadow-card);
-    }
+    .payment-status-box { display: none; border-radius: var(--radius-medium); padding: 18px 20px; margin-bottom: 24px; border: 1px solid transparent; box-shadow: var(--shadow-card); }
     .payment-status-box.show { display: block; }
-    .payment-status-box.success {
-      background: #ECFDF5;
-      border-color: #10B981;
-      color: #065F46;
-    }
-    .payment-status-box.pending {
-      background: #FFFBEB;
-      border-color: #F59E0B;
-      color: #92400E;
-    }
-    .payment-status-box.cancel {
-      background: #FEF2F2;
-      border-color: #EF4444;
-      color: #991B1B;
-    }
-    .payment-status-title {
-      font-size: 1.1rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .payment-status-details {
-      font-size: 0.92rem;
-      margin-bottom: 12px;
-    }
-    .payment-status-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-    .btn-jitsi-join {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #10B981;
-      color: #FFFFFF;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.92rem;
-      padding: 10px 18px;
-      border-radius: 25px;
-      transition: background 0.2s;
-    }
+    .payment-status-box.success { background: #ECFDF5; border-color: #10B981; color: #065F46; }
+    .payment-status-box.pending { background: #FFFBEB; border-color: #F59E0B; color: #92400E; }
+    .payment-status-box.cancel { background: #FEF2F2; border-color: #EF4444; color: #991B1B; }
+    .payment-status-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+    .payment-status-details { font-size: 0.92rem; margin-bottom: 12px; }
+    .payment-status-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn-jitsi-join { display: inline-flex; align-items: center; gap: 8px; background: #10B981; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 0.92rem; padding: 10px 18px; border-radius: 25px; transition: background 0.2s; }
     .btn-jitsi-join:hover { background: #059669; }
-    .btn-status-refresh {
-      background: #FFFFFF;
-      color: var(--happy-text-dark);
-      border: 1px solid var(--happy-card-border);
-      padding: 8px 14px;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .btn-status-refresh { background: #FFFFFF; color: var(--happy-text-dark); border: 1px solid var(--happy-card-border); padding: 8px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
     .btn-status-refresh:hover { background: #F3F4F6; }
 
     .hero-header h1 { font-size: 2.2rem; color: var(--happy-text-dark); display: flex; align-items: center; gap: 10px; }
@@ -330,101 +235,25 @@
 
     .modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 2000; align-items: center; justify-content: center; padding: 20px; }
     .modal-overlay.active { display: flex; }
-    .modal-card { background: white; border-radius: var(--radius-large); max-width: 480px; width: 100%; padding: 25px; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+    .modal-card { background: white; border-radius: var(--radius-large); max-width: 480px; width: 100%; padding: 25px; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.2); max-height: 92vh; overflow-y: auto; }
     .modal-close { position: absolute; top: 15px; right: 15px; border: none; background: #F3F4F6; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-weight: bold; }
     .form-group-modal { margin-bottom: 14px; }
     .form-group-modal label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 5px; }
     .form-group-modal input, .form-group-modal textarea, .form-group-modal select { width: 100%; padding: 10px 12px; border: 1px solid var(--happy-card-border); border-radius: 8px; font-size: 0.9rem; }
 
-    footer {
-      background-color: #160c28;
-      color: #ffffff;
-      padding: 50px 20px 25px;
-      margin-top: 60px;
-      font-size: 14px;
-    }
-
-    .footer-content {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 35px;
-      padding-bottom: 35px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
+    footer { background-color: #160c28; color: #ffffff; padding: 50px 20px 25px; margin-top: 60px; font-size: 14px; }
+    .footer-content { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 35px; padding-bottom: 35px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
     .footer-col h3 { margin: 0 0 10px 0; font-size: 20px; font-weight: 800; color: #ffffff; }
     .footer-col h4 { margin: 0 0 15px 0; font-size: 15px; font-weight: 700; color: #a78bfa; text-transform: uppercase; letter-spacing: 0.5px; }
     .footer-slogan { color: #a78bfa; margin: 0; font-size: 14px; }
-
-    .footer-col p, .footer-col a, .btn-cookie-manage {
-      color: #e2e8f0;
-      text-decoration: none;
-      display: block;
-      margin-bottom: 10px;
-      font-size: 14px;
-      background: none;
-      border: none;
-      padding: 0;
-      text-align: left;
-      cursor: pointer;
-      transition: color 0.2s ease-in-out;
-    }
-
+    .footer-col p, .footer-col a, .btn-cookie-manage { color: #e2e8f0; text-decoration: none; display: block; margin-bottom: 10px; font-size: 14px; background: none; border: none; padding: 0; text-align: left; cursor: pointer; transition: color 0.2s ease-in-out; }
     .footer-col a:hover, .btn-cookie-manage:hover { color: #a78bfa; text-decoration: underline; }
-
     .social-links { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-    .social-links a {
-      display: flex !important;
-      align-items: center;
-      justify-content: center;
-      width: 42px;
-      height: 42px;
-      background-color: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 50%;
-      margin-bottom: 0 !important;
-      transition: all 0.25s ease-in-out;
-    }
-
+    .social-links a { display: flex !important; align-items: center; justify-content: center; width: 42px; height: 42px; background-color: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 50%; margin-bottom: 0 !important; transition: all 0.25s ease-in-out; }
     .social-icon { width: 20px; height: 20px; color: #ffffff; }
-    .social-links a:hover {
-      background-color: #5c3ebd;
-      border-color: #5c3ebd;
-      transform: translateY(-4px);
-      box-shadow: 0 5px 15px rgba(92, 62, 189, 0.4);
-    }
-
-    .footer-bottom {
-      max-width: 1100px;
-      margin: 25px auto 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: #a78bfa;
-      font-size: 13px;
-    }
-
-    .whatsapp-exact-pill {
-      position: fixed;
-      bottom: 25px;
-      right: 25px;
-      background-color: #25d366;
-      color: white;
-      border-radius: 50px;
-      padding: 12px 22px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
-      z-index: 999;
-      font-weight: 700;
-      font-size: 14.5px;
-      text-decoration: none;
-      transition: transform 0.2s ease;
-    }
-
+    .social-links a:hover { background-color: #5c3ebd; border-color: #5c3ebd; transform: translateY(-4px); box-shadow: 0 5px 15px rgba(92, 62, 189, 0.4); }
+    .footer-bottom { max-width: 1100px; margin: 25px auto 0; display: flex; justify-content: space-between; align-items: center; color: #a78bfa; font-size: 13px; }
+    .whatsapp-exact-pill { position: fixed; bottom: 25px; right: 25px; background-color: #25d366; color: white; border-radius: 50px; padding: 12px 22px; display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3); z-index: 999; font-weight: 700; font-size: 14.5px; text-decoration: none; transition: transform 0.2s ease; }
     .whatsapp-exact-pill:hover { transform: scale(1.04); }
     .whatsapp-exact-pill svg { width: 20px; height: 20px; fill: currentColor; }
 
@@ -480,7 +309,7 @@
         <div class="payment-status-actions" id="paymentStatusActions"></div>
       </div>
 
-      <div class="banner-offer">
+      <div class="banner-offer" id="bannerOffer">
         <i class="fa-solid fa-gift"></i> <span data-i18n="banner_free_trial">Cours d'essai offert par Cours Live 🎁</span>
       </div>
 
@@ -604,14 +433,14 @@
           <div class="price-row"><span data-i18n="lvl_high">Lycée</span> <span class="price-val" id="price-lycee">-- €/h</span></div>
         </div>
 
-        <div class="free-trial-badge" data-i18n="sidebar_free_trial">🎁 1er Cours d'essai offert</div>
-        <button class="btn-cta" onclick="ouvrirModalReservation()" data-i18n="btn_request_trial">Demander un cours d'essai</button>
+        <div class="free-trial-badge" id="freeTrialBadge" data-i18n="sidebar_free_trial">🎁 1er Cours d'essai offert</div>
+        <button class="btn-cta" id="btnRequestTrial" onclick="ouvrirModalReservation()" data-i18n="btn_request_trial">Demander un cours d'essai</button>
       </div>
     </aside>
 
   </div>
 
-  <!-- MODALE DE RÉSERVATION -->
+  <!-- MODALE DE RÉSERVATION (SÉANCE D'ESSAI OU SÉANCE NORMALE) -->
   <div class="modal-overlay" id="modalReservation">
     <div class="modal-card">
       <button class="modal-close" onclick="fermerModalReservation()">×</button>
@@ -619,6 +448,13 @@
         <i class="fa-solid fa-calendar-check"></i> <span data-i18n="modal_title">Réserver votre cours d'essai</span>
       </h3>
       <form id="formReservation" onsubmit="soumettreReservation(event)">
+        <div class="form-group-modal">
+          <label for="resTypeSeance">Type de séance</label>
+          <select id="resTypeSeance" onchange="mettreAJourLibelleBoutonReservation()">
+            <option value="essai">🎁 Séance d'essai (0 € — carte enregistrée, confirmation auto)</option>
+            <option value="normale">💳 Séance normale (paiement vérifié avant confirmation)</option>
+          </select>
+        </div>
         <div class="form-group-modal">
           <label data-i18n="modal_slot_lbl">Créneau sélectionné</label>
           <input type="text" id="resSlotDisplay" readonly style="background:#F3F4F6; font-weight:700;">
@@ -649,7 +485,16 @@
             <option value="">Choisir une matière</option>
           </select>
         </div>
-        <button type="submit" id="btnSubmitReservation" class="btn-cta" style="margin-top:10px;" data-i18n="modal_submit_btn">Valider la réservation</button>
+
+        <div id="stripeStepBox" style="display:none; margin-top:14px; padding:14px; border:1px solid #E5E7EB; border-radius:12px; background:#FAFAFB;">
+          <div id="stripeStepLabel" style="font-size:0.88rem; font-weight:700; color:#0F0C20; margin-bottom:10px;">
+            Enregistrez votre carte bancaire
+          </div>
+          <div id="stripeCardElement" style="padding:12px; background:#fff; border:1px solid #D1D5DB; border-radius:8px;"></div>
+          <div id="stripeCardError" style="color:#DC2626; font-size:0.82rem; font-weight:600; margin-top:8px;"></div>
+        </div>
+
+        <button type="submit" id="btnSubmitReservation" class="btn-cta" style="margin-top:12px;" data-i18n="modal_submit_btn">Valider la réservation</button>
       </form>
     </div>
   </div>
@@ -747,400 +592,41 @@
       'lycee': { fr: 'Lycée', en: 'High School', es: 'Bachillerato', ary: 'الثانوي' }
     };
 
-    const LOCALE_MAP = {
-      fr: 'fr-FR',
-      en: 'en-US',
-      es: 'es-ES',
-      ary: 'ar-MA'
-    };
+    const LOCALE_MAP = { fr: 'fr-FR', en: 'en-US', es: 'es-ES', ary: 'ar-MA' };
 
     const TRANSLATIONS = {
       fr: {
-        dir: 'ltr',
-        doc_title: 'Profil Professeur ({city}) - Cours Live',
-        nav_courses: 'Cours particuliers',
-        nav_find_tutor: 'Trouver un professeur',
-        nav_videos: 'Tutos vidéo',
-        nav_reviews: 'Avis',
-        nav_contact: 'Contact',
-        nav_book: 'Réserver',
-        banner_free_trial: "Cours d'essai offert par Cours Live 🎁",
-        loading_text: 'Chargement...',
-        cert_title: 'Profil Certifié Cours Live',
-        cert_sub: 'Ce professeur a été vérifié par notre équipe pédagogique Cours Live.',
-        cert_id: 'Identité vérifiée',
-        cert_diplomas: 'Diplômes contrôlés',
-        cert_interview: 'Entretien pédagogique validé',
-        dispo_title: 'Disponibilités pour un essai 🗓️',
-        dispo_default_sub: 'Disponibilités du professeur',
-        dispo_of_prof: 'Disponibilités de {prenom}',
-        range_label: 'Du {start} au {end} {month}',
-        btn_filter: 'Filtrer',
-        filter_morning: 'Matin',
-        filter_afternoon: 'Après-midi',
-        filter_evening: 'Soir',
-        slot_reserved: 'Réservé',
-        slot_reserved_title: 'Déjà réservé',
-        sec_method_title: 'Méthodologie 🧠',
-        no_description: 'Aucune description disponible.',
-        no_presentation: 'Aucune présentation renseignée.',
-        lbl_levels_taught: 'Niveau(x) enseigné(s)',
-        sec_diplomas_title: 'Diplômes 🎓',
-        view_proof: 'Voir le justificatif',
-        verified_badge: 'Vérifié',
-        no_diplomas: 'Aucun diplôme renseigné.',
-        sec_exp_title: 'Expériences professionnelles 🏢',
-        no_experiences: 'Aucune expérience renseignée.',
-        sec_reviews_title: 'Évaluations ⭐️',
-        anonymous: 'Anonyme',
-        no_reviews: 'Aucun avis pour le moment.',
-        leave_review_title: 'Laisser un avis',
-        ph_review_author: 'Votre prénom',
-        ph_review_comment: 'Votre commentaire...',
-        btn_publish_review: 'Publier mon avis',
-        fast_response: 'Répond rapidement',
-        city_unspecified: 'Ville non spécifiée',
-        default_country: 'France',
-        default_subjects: 'Matières non précisées',
-        mode_select_online: '💻 Cours En ligne',
-        mode_select_home: '🏠 Cours À domicile',
-        lvl_primary: 'Primaire',
-        lvl_middle: 'Collège',
-        lvl_high: 'Lycée',
-        not_specified: 'Non renseigné',
-        sidebar_free_trial: "🎁 1er Cours d'essai offert",
-        btn_request_trial: "Demander un cours d'essai",
-        modal_title: "Réserver votre cours d'essai",
-        modal_slot_lbl: 'Créneau sélectionné',
-        modal_slot_value: 'Le {date} à {hour}',
-        modal_first_slot: 'Premier créneau disponible',
-        modal_name_lbl: 'Nom & Prénom *',
-        ph_res_name: 'ex: Jean Dupont',
-        modal_email_lbl: 'Email *',
-        ph_res_email: 'ex: jean.dupont@email.com',
-        modal_phone_lbl: 'Téléphone',
-        ph_res_phone: 'ex: 06 12 34 56 78',
-        modal_level_lbl: "Niveau de l'élève",
-        modal_submit_btn: 'Valider la réservation',
-        cookie_alert: 'Gestionnaire de cookies en cours de chargement.',
-        res_success: "Votre demande de cours d'essai a bien été envoyée !",
-        res_error: 'Erreur lors de la réservation.',
-        res_network_error: 'Erreur réseau lors de la réservation.',
-        review_success: 'Merci ! Votre avis a été publié.',
-        review_error: "Erreur lors de l'envoi de l'avis.",
-        network_error: 'Erreur réseau.',
-        footer_slogan: 'Réfléchir, Comprendre, Réussir.',
-        footer_contact: 'Contact',
-        footer_info: 'Informations',
-        footer_legal: 'Mentions légales',
-        footer_privacy: 'Politique de confidentialité',
-        footer_cookies: 'Gérer les cookies',
-        footer_follow: 'Suivez-nous',
-        footer_rights: 'Tous droits réservés',
-        pay_confirmed_title: 'Réservation et paiement confirmés !',
-        pay_confirmed_desc: 'Votre cours est bien enregistré. Vous allez recevoir un e-mail de confirmation avec votre lien de visioconférence.',
-        pay_pending_title: 'Vérification du paiement en cours...',
-        pay_pending_desc: 'Stripe confirme votre transaction (cela prend généralement quelques secondes).',
-        pay_cancel_title: 'Paiement annulé',
-        pay_cancel_desc: 'Aucun montant n’a été débité. Vous pouvez choisir un autre créneau quand vous le souhaitez.',
-        btn_join_jitsi: 'Rejoindre le cours (Jitsi Meet)',
-        btn_refresh_status: 'Actualiser le statut'
-      },
-      en: {
-        dir: 'ltr',
-        doc_title: 'Tutor Profile ({city}) - Cours Live',
-        nav_courses: 'Private Tutoring',
-        nav_find_tutor: 'Find a Tutor',
-        nav_videos: 'Video Tutorials',
-        nav_reviews: 'Reviews',
-        nav_contact: 'Contact',
-        nav_book: 'Book Now',
-        banner_free_trial: 'Free trial lesson offered by Cours Live 🎁',
-        loading_text: 'Loading...',
-        cert_title: 'Cours Live Certified Profile',
-        cert_sub: 'This tutor has been verified by our Cours Live academic team.',
-        cert_id: 'Identity verified',
-        cert_diplomas: 'Degrees checked',
-        cert_interview: 'Teaching interview passed',
-        dispo_title: 'Availability for a trial lesson 🗓️',
-        dispo_default_sub: "Tutor's availability",
-        dispo_of_prof: "{prenom}'s availability",
-        range_label: '{start} to {end} {month}',
-        btn_filter: 'Filter',
-        filter_morning: 'Morning',
-        filter_afternoon: 'Afternoon',
-        filter_evening: 'Evening',
-        slot_reserved: 'Booked',
-        slot_reserved_title: 'Already booked',
-        sec_method_title: 'Methodology 🧠',
-        no_description: 'No description available.',
-        no_presentation: 'No presentation provided.',
-        lbl_levels_taught: 'Level(s) taught',
-        sec_diplomas_title: 'Degrees 🎓',
-        view_proof: 'View certificate',
-        verified_badge: 'Verified',
-        no_diplomas: 'No degrees listed.',
-        sec_exp_title: 'Work Experience 🏢',
-        no_experiences: 'No work experience listed.',
-        sec_reviews_title: 'Reviews ⭐️',
-        anonymous: 'Anonymous',
-        no_reviews: 'No reviews yet.',
-        leave_review_title: 'Leave a review',
-        ph_review_author: 'Your first name',
-        ph_review_comment: 'Your comment...',
-        btn_publish_review: 'Publish my review',
-        fast_response: 'Fast response',
-        city_unspecified: 'City not specified',
-        default_country: 'France',
-        default_subjects: 'Subjects not specified',
-        mode_select_online: '💻 Online Lessons',
-        mode_select_home: '🏠 In-person Lessons',
-        lvl_primary: 'Primary',
-        lvl_middle: 'Middle School',
-        lvl_high: 'High School',
-        not_specified: 'Not specified',
-        sidebar_free_trial: '🎁 1st Trial Lesson Free',
-        btn_request_trial: 'Request a trial lesson',
-        modal_title: 'Book your trial lesson',
-        modal_slot_lbl: 'Selected time slot',
-        modal_slot_value: 'On {date} at {hour}',
-        modal_first_slot: 'First available slot',
-        modal_name_lbl: 'Full Name *',
-        ph_res_name: 'e.g. John Doe',
-        modal_email_lbl: 'Email *',
-        ph_res_email: 'e.g. john.doe@email.com',
-        modal_phone_lbl: 'Phone',
-        ph_res_phone: 'e.g. +33 6 12 34 56 78',
-        modal_level_lbl: 'Student level',
-        modal_submit_btn: 'Confirm booking',
-        cookie_alert: 'Cookie manager is loading.',
-        res_success: 'Your trial lesson request has been sent!',
-        res_error: 'Error while booking.',
-        res_network_error: 'Network error while booking.',
-        review_success: 'Thank you! Your review has been published.',
-        review_error: 'Error while submitting review.',
-        network_error: 'Network error.',
-        footer_slogan: 'Think, Understand, Succeed.',
-        footer_contact: 'Contact',
-        footer_info: 'Information',
-        footer_legal: 'Legal notice',
-        footer_privacy: 'Privacy policy',
-        footer_cookies: 'Manage cookies',
-        footer_follow: 'Follow us',
-        footer_rights: 'All rights reserved',
-        pay_confirmed_title: 'Booking and payment confirmed!',
-        pay_confirmed_desc: 'Your lesson is confirmed. You will receive an email with your video conference link.',
-        pay_pending_title: 'Verifying payment...',
-        pay_pending_desc: 'Stripe is confirming your transaction (this usually takes a few seconds).',
-        pay_cancel_title: 'Payment cancelled',
-        pay_cancel_desc: 'No amount was charged. You can pick another slot whenever you like.',
-        btn_join_jitsi: 'Join lesson (Jitsi Meet)',
-        btn_refresh_status: 'Refresh status'
-      },
-      es: {
-        dir: 'ltr',
-        doc_title: 'Perfil del Profesor ({city}) - Cours Live',
-        nav_courses: 'Clases particulares',
-        nav_find_tutor: 'Buscar profesor',
-        nav_videos: 'Tutoriales en vídeo',
-        nav_reviews: 'Opiniones',
-        nav_contact: 'Contacto',
-        nav_book: 'Reservar',
-        banner_free_trial: 'Clase de prueba gratis ofrecida por Cours Live 🎁',
-        loading_text: 'Cargando...',
-        cert_title: 'Perfil Certificado Cours Live',
-        cert_sub: 'Este profesor ha sido verificado por nuestro equipo pedagógico de Cours Live.',
-        cert_id: 'Identidad verificada',
-        cert_diplomas: 'Títulos comprobados',
-        cert_interview: 'Entrevista pedagógica aprobada',
-        dispo_title: 'Disponibilidad para una prueba 🗓️',
-        dispo_default_sub: 'Disponibilidad del profesor',
-        dispo_of_prof: 'Disponibilidad de {prenom}',
-        range_label: 'Del {start} al {end} de {month}',
-        btn_filter: 'Filtrar',
-        filter_morning: 'Mañana',
-        filter_afternoon: 'Tarde',
-        filter_evening: 'Noche',
-        slot_reserved: 'Reservado',
-        slot_reserved_title: 'Ya reservado',
-        sec_method_title: 'Metodología 🧠',
-        no_description: 'No hay descripción disponible.',
-        no_presentation: 'No hay presentación indicada.',
-        lbl_levels_taught: 'Nivel(es) impartido(s)',
-        sec_diplomas_title: 'Títulos 🎓',
-        view_proof: 'Ver justificante',
-        verified_badge: 'Verificado',
-        no_diplomas: 'No hay títulos indicados.',
-        sec_exp_title: 'Experiencia profesional 🏢',
-        no_experiences: 'No hay experiencia indicada.',
-        sec_reviews_title: 'Valoraciones ⭐️',
-        anonymous: 'Anónimo',
-        no_reviews: 'Aún no hay opiniones.',
-        leave_review_title: 'Dejar una opinión',
-        ph_review_author: 'Tu nombre',
-        ph_review_comment: 'Tu comentario...',
-        btn_publish_review: 'Publicar mi opinión',
-        fast_response: 'Responde rápido',
-        city_unspecified: 'Ciudad no especificada',
-        default_country: 'Francia',
-        default_subjects: 'Asignaturas no especificadas',
-        mode_select_online: '💻 Clases En línea',
-        mode_select_home: '🏠 Clases A domicilio',
-        lvl_primary: 'Primaria',
-        lvl_middle: 'Secundaria',
-        lvl_high: 'Bachillerato',
-        not_specified: 'No indicado',
-        sidebar_free_trial: '🎁 1.ª Clase de prueba gratis',
-        btn_request_trial: 'Solicitar clase de prueba',
-        modal_title: 'Reservar tu clase de prueba',
-        modal_slot_lbl: 'Franja seleccionada',
-        modal_slot_value: 'El {date} a las {hour}',
-        modal_first_slot: 'Primera franja disponible',
-        modal_name_lbl: 'Nombre y Apellidos *',
-        ph_res_name: 'ej: Juan Pérez',
-        modal_email_lbl: 'Correo electrónico *',
-        ph_res_email: 'ej: juan.perez@email.com',
-        modal_phone_lbl: 'Teléfono',
-        ph_res_phone: 'ej: 612 34 56 78',
-        modal_level_lbl: 'Nivel del alumno',
-        modal_submit_btn: 'Confirmar reserva',
-        cookie_alert: 'Cargando gestor de cookies.',
-        res_success: '¡Tu solicitud de clase de prueba se ha enviado correctamente!',
-        res_error: 'Error al realizar la reserva.',
-        res_network_error: 'Error de red al reservar.',
-        review_success: '¡Gracias! Tu opinión se ha publicado.',
-        review_error: 'Error al enviar la opinión.',
-        network_error: 'Error de red.',
-        footer_slogan: 'Reflexionar, Comprender, Triunfar.',
-        footer_contact: 'Contacto',
-        footer_info: 'Información',
-        footer_legal: 'Aviso legal',
-        footer_privacy: 'Política de privacidad',
-        footer_cookies: 'Gestionar cookies',
-        footer_follow: 'Síguenos',
-        footer_rights: 'Todos los derechos reservados',
-        pay_confirmed_title: '¡Reserva y pago confirmados!',
-        pay_confirmed_desc: 'Tu clase está registrada. Recibirás un correo electrónico con tu enlace de videollamada.',
-        pay_pending_title: 'Verificando el pago...',
-        pay_pending_desc: 'Stripe está confirmando tu transacción (normalmente tarda unos segundos).',
-        pay_cancel_title: 'Pago cancelado',
-        pay_cancel_desc: 'No se ha realizado ningún cargo. Puedes elegir otra franja cuando quieras.',
-        btn_join_jitsi: 'Entrar a la clase (Jitsi Meet)',
-        btn_refresh_status: 'Actualizar estado'
-      },
-      ary: {
-        dir: 'rtl',
-        doc_title: 'بروفيل الأستاذ ({city}) - Cours Live',
-        nav_courses: 'الدروس الخصوصية',
-        nav_find_tutor: 'قلب على أستاذ',
-        nav_videos: 'فيديوهات الشرح',
-        nav_reviews: 'آراء التلاميذ',
-        nav_contact: 'تواصل معنا',
-        nav_book: 'حجز حصة',
-        banner_free_trial: 'حصة تجريبية فابور من Cours Live 🎁',
-        loading_text: 'جاري التحميل...',
-        cert_title: 'بروفيل موثق من Cours Live',
-        cert_sub: 'تم التحقق من هاد الأستاذ من طرف الفريق البيداغوجي ديال Cours Live.',
-        cert_id: 'الهوية مؤكدة',
-        cert_diplomas: 'الدبلومات مراقبة',
-        cert_interview: 'مقابلة بيداغوجية ناجحة',
-        dispo_title: 'الأوقات المتاحة لحصة تجريبية 🗓️',
-        dispo_default_sub: 'أوقات الأستاذ',
-        dispo_of_prof: 'أوقات {prenom}',
-        range_label: 'من {start} إلى {end} {month}',
-        btn_filter: 'تصفية',
-        filter_morning: 'الصباح',
-        filter_afternoon: 'العشية',
-        filter_evening: 'الليل',
-        slot_reserved: 'محجوز',
-        slot_reserved_title: 'محجوز من قبل',
-        sec_method_title: 'المنهجية 🧠',
-        no_description: 'ما كاينش وصف متوفر.',
-        no_presentation: 'ما كاينش تقديم.',
-        lbl_levels_taught: 'المستويات اللي كيقري',
-        sec_diplomas_title: 'الدبلومات 🎓',
-        view_proof: 'شوف الشهادة',
-        verified_badge: 'موثق',
-        no_diplomas: 'ما كاين حتى دبلوم مسجل.',
-        sec_exp_title: 'التجارب المهنية 🏢',
-        no_experiences: 'ما كاينة حتى تجربة مسجلة.',
-        sec_reviews_title: 'التقييمات ⭐️',
-        anonymous: 'مجهول',
-        no_reviews: 'ما كاين حتى رأي دابا.',
-        leave_review_title: 'خلي رأيك',
-        ph_review_author: 'الاسم الشخصي ديالك',
-        ph_review_comment: 'التعليق ديالك...',
-        btn_publish_review: 'نشر الرأي ديالي',
-        fast_response: 'كيجاوب دغيا',
-        city_unspecified: 'المدينة غير محددة',
-        default_country: 'فرنسا',
-        default_subjects: 'المواد غير محددة',
-        mode_select_online: '💻 دروس أونلاين',
-        mode_select_home: '🏠 دروس فـ الدار',
-        lvl_primary: 'الابتدائي',
-        lvl_middle: 'الإعدادي',
-        lvl_high: 'الثانوي',
-        not_specified: 'غير محدد',
-        sidebar_free_trial: '🎁 أول حصة تجريبية فابور',
-        btn_request_trial: 'اطلب حصة تجريبية',
-        modal_title: 'احجز الحصة التجريبية ديالك',
-        modal_slot_lbl: 'التوقيت المختار',
-        modal_slot_value: 'نهار {date} مع {hour}',
-        modal_first_slot: 'أول توقيت متاح',
-        modal_name_lbl: 'الاسم الكامل *',
-        ph_res_name: 'مثال: ياسين العلوي',
-        modal_email_lbl: 'البريد الإلكتروني *',
-        ph_res_email: 'مثال: yassine@email.com',
-        modal_phone_lbl: 'رقم الهاتف',
-        ph_res_phone: 'مثال: 06 12 34 56 78',
-        modal_level_lbl: 'المستوى الدراسي',
-        modal_submit_btn: 'تأكيد الحجز',
-        cookie_alert: 'جاري تحميل إعدادات الكوكيز.',
-        res_success: 'تم إرسال طلب الحصة التجريبية ديالك بنجاح!',
-        res_error: 'وقع مشكل أثناء الحجز.',
-        res_network_error: 'وقع مشكل فـ الكونيكسيون أثناء الحجز.',
-        review_success: 'شكرا! تم نشر الرأي ديالك.',
-        review_error: 'وقع مشكل أثناء إرسال الرأي.',
-        network_error: 'وقع مشكل فـ الكونيكسيون.',
-        footer_slogan: 'فكّر، افهم، وانجح.',
-        footer_contact: 'تواصل معنا',
-        footer_info: 'معلومات',
-        footer_legal: 'إشعارات قانونية',
-        footer_privacy: 'سياسة الخصوصية',
-        footer_cookies: 'إعدادات الكوكيز',
-        footer_follow: 'تابعنا',
-        footer_rights: 'جميع الحقوق محفوظة',
-        pay_confirmed_title: 'تم تأكيد الحجز والأداء!',
-        pay_confirmed_desc: 'الحصة ديالك تسجلات بنجاح. غادي توصلك رسالة فالإيميل فيها رابط الحصة.',
-        pay_pending_title: 'جاري التحقق من الأداء...',
-        pay_pending_desc: 'Stripe كيتحقق من العملية (غالباً كتستغرق غير ثواني قليلة).',
-        pay_cancel_title: 'تم إلغاء الأداء',
-        pay_cancel_desc: 'ما تقطع حتى مبلغ. تقدر تختار وقت آخر وقتما بغيتي.',
-        btn_join_jitsi: 'دخل للحصة (Jitsi Meet)',
-        btn_refresh_status: 'تحديث الحالة'
+        dir: 'ltr', doc_title: 'Profil Professeur ({city}) - Cours Live', nav_courses: 'Cours particuliers', nav_find_tutor: 'Trouver un professeur', nav_videos: 'Tutos vidéo', nav_reviews: 'Avis', nav_contact: 'Contact', nav_book: 'Réserver',
+        banner_free_trial: "Cours d'essai offert par Cours Live 🎁", loading_text: 'Chargement...', cert_title: 'Profil Certifié Cours Live', cert_sub: 'Ce professeur a été vérifié par notre équipe pédagogique Cours Live.',
+        cert_id: 'Identité vérifiée', cert_diplomas: 'Diplômes contrôlés', cert_interview: 'Entretien pédagogique validé', dispo_title: 'Disponibilités pour un essai 🗓️', dispo_default_sub: 'Disponibilités du professeur',
+        dispo_of_prof: 'Disponibilités de {prenom}', range_label: 'Du {start} au {end} {month}', btn_filter: 'Filtrer', filter_morning: 'Matin', filter_afternoon: 'Après-midi', filter_evening: 'Soir',
+        slot_reserved: 'Réservé', slot_reserved_title: 'Déjà réservé', sec_method_title: 'Méthodologie 🧠', no_description: 'Aucune description disponible.', no_presentation: 'Aucune présentation renseignée.',
+        lbl_levels_taught: 'Niveau(x) enseigné(s)', sec_diplomas_title: 'Diplômes 🎓', view_proof: 'Voir le justificatif', verified_badge: 'Vérifié', no_diplomas: 'Aucun diplôme renseigné.',
+        sec_exp_title: 'Expériences professionnelles 🏢', no_experiences: 'Aucune expérience renseignée.', sec_reviews_title: 'Évaluations ⭐️', anonymous: 'Anonyme', no_reviews: 'Aucun avis pour le moment.',
+        leave_review_title: 'Laisser un avis', ph_review_author: 'Votre prénom', ph_review_comment: 'Votre commentaire...', btn_publish_review: 'Publier mon avis', fast_response: 'Répond rapidement',
+        city_unspecified: 'Ville non spécifiée', default_country: 'France', default_subjects: 'Matières non précisées', mode_select_online: '💻 Cours En ligne', mode_select_home: '🏠 Cours À domicile',
+        lvl_primary: 'Primaire', lvl_middle: 'Collège', lvl_high: 'Lycée', not_specified: 'Non renseigné', sidebar_free_trial: "🎁 1er Cours d'essai offert", btn_request_trial: "Demander un cours d'essai",
+        btn_book_normal: 'Réserver une séance',
+        modal_title: "Réserver votre cours", modal_slot_lbl: 'Créneau sélectionné', modal_slot_value: 'Le {date} à {hour}', modal_first_slot: 'Premier créneau disponible', modal_name_lbl: 'Nom & Prénom *',
+        ph_res_name: 'ex: Jean Dupont', modal_email_lbl: 'Email *', ph_res_email: 'ex: jean.dupont@email.com', modal_phone_lbl: 'Téléphone', ph_res_phone: 'ex: 06 12 34 56 78',
+        modal_level_lbl: "Niveau de l'élève", modal_submit_btn: 'Valider la réservation', cookie_alert: 'Gestionnaire de cookies en cours de chargement.', res_success: "Votre demande a bien été envoyée !",
+        res_error: 'Erreur lors de la réservation.', res_network_error: 'Erreur réseau lors de la réservation.', review_success: 'Merci ! Votre avis a été publié.', review_error: "Erreur lors de l'envoi de l'avis.",
+        network_error: 'Erreur réseau.', footer_slogan: 'Réfléchir, Comprendre, Réussir.', footer_contact: 'Contact', footer_info: 'Informations', footer_legal: 'Mentions légales', footer_privacy: 'Politique de confidentialité',
+        footer_cookies: 'Gérer les cookies', footer_follow: 'Suivez-nous', footer_rights: 'Tous droits réservés', pay_confirmed_title: 'Réservation confirmée !',
+        pay_confirmed_desc: 'Votre séance est enregistrée. Les e-mails avec le lien de visioconférence ont été envoyés.', pay_pending_title: 'Vérification en cours...',
+        pay_pending_desc: 'Stripe vérifie votre transaction (cela prend généralement quelques secondes).', pay_cancel_title: 'Paiement annulé', pay_cancel_desc: 'Aucun montant n’a été débité. Vous pouvez choisir un autre créneau quand vous le souhaitez.',
+        btn_join_jitsi: 'Rejoindre le cours (Jitsi Meet)', btn_refresh_status: 'Actualiser le statut'
       }
     };
 
-    let currentLang = 'fr';
-    let currentDateOffset = 0;
-    let profDisponibilites = [];
-    let profReservations = [];
-    let currentProfData = null;
-    let selectedReservationSlot = null;
-
-    const defaultHours = [
-      "08:00", "08:30", "09:00", "09:30", "10:00", "10:30", "11:00", "11:30",
-      "12:00", "12:30", "13:00", "13:30", "14:00", "14:30", "15:00", "15:30",
-      "16:00", "16:30", "17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00"
-    ];
+    let currentLang = 'fr', currentDateOffset = 0, profDisponibilites = [], profReservations = [], currentProfData = null, selectedReservationSlot = null;
+    let stripeState = null;
+    const defaultHours = ["08:00","08:30","09:00","09:30","10:00","10:30","11:00","11:30","12:00","12:30","13:00","13:30","14:00","14:30","15:00","15:30","16:00","16:30","17:00","17:30","18:00","18:30","19:00","19:30","20:00"];
 
     function parseJsonList(val, fallback = []) {
       if (Array.isArray(val)) return val;
       if (typeof val === 'string' && val.trim()) {
-        try {
-          const parsed = JSON.parse(val);
-          if (Array.isArray(parsed)) return parsed;
-        } catch (_) {}
+        try { const parsed = JSON.parse(val); if (Array.isArray(parsed)) return parsed; } catch (_) {}
         return val.split(',').map(s => s.trim()).filter(Boolean);
       }
       return fallback;
@@ -1149,22 +635,15 @@
     function t(key, vars = {}) {
       const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.fr;
       let str = dict[key] || TRANSLATIONS.fr[key] || key;
-      Object.keys(vars).forEach(k => {
-        str = str.replace(new RegExp(`\\{${k}\\}`, 'g'), vars[k]);
-      });
+      Object.keys(vars).forEach(k => { str = str.replace(new RegExp(`\\{${k}\\}`, 'g'), vars[k]); });
       return str;
     }
 
     function getLocalizedCityName(rawCity, lang = currentLang) {
-      if (!rawCity || !rawCity.trim()) {
-        return lang === 'ary' ? 'تولوز' : 'Toulouse';
-      }
+      if (!rawCity || !rawCity.trim()) return 'Toulouse';
       const trimmed = rawCity.trim();
       const normalized = trimmed.toLowerCase();
-      if (CITY_TRANSLATIONS[normalized] && CITY_TRANSLATIONS[normalized][lang]) {
-        return CITY_TRANSLATIONS[normalized][lang];
-      }
-      return trimmed;
+      return (CITY_TRANSLATIONS[normalized] && CITY_TRANSLATIONS[normalized][lang]) || trimmed;
     }
 
     function detectCityName(lang = currentLang) {
@@ -1175,30 +654,9 @@
         localStorage.setItem('courslive_city', cleanCity);
         return getLocalizedCityName(cleanCity, lang);
       }
-
       const savedCity = localStorage.getItem('courslive_city');
-      if (savedCity && savedCity.trim()) {
-        return getLocalizedCityName(savedCity.trim(), lang);
-      }
-
-      if (currentProfData && currentProfData.ville) {
-        return getLocalizedCityName(currentProfData.ville, lang);
-      }
-
-      try {
-        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-        if (tz.includes('Casablanca') || tz.includes('El_Aaiun')) {
-          return getLocalizedCityName('Casablanca', lang);
-        }
-        if (tz.includes('Europe/')) {
-          const parts = tz.split('/');
-          const tzCity = parts[parts.length - 1].replace(/_/g, ' ');
-          if (CITY_TRANSLATIONS[tzCity.toLowerCase()]) {
-            return getLocalizedCityName(tzCity, lang);
-          }
-        }
-      } catch (e) {}
-
+      if (savedCity && savedCity.trim()) return getLocalizedCityName(savedCity.trim(), lang);
+      if (currentProfData && currentProfData.ville) return getLocalizedCityName(currentProfData.ville, lang);
       return getLocalizedCityName('Toulouse', lang);
     }
 
@@ -1214,29 +672,40 @@
       return (LEVEL_TRANSLATIONS[key] && LEVEL_TRANSLATIONS[key][currentLang]) || levelStr;
     }
 
-    function isVisitorInMorocco() {
-      try {
-        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-        const langs = (navigator.languages || [navigator.language || '']).join(',').toLowerCase();
-        return tz.includes('Casablanca') || tz.includes('El_Aaiun') || langs.includes('-ma') || langs.startsWith('ar');
-      } catch (e) {
-        return false;
-      }
+    function profProposeEssai() {
+      if (!currentProfData) return true;
+      if (currentProfData.propose_essai === undefined || currentProfData.propose_essai === null) return true;
+      return Number(currentProfData.propose_essai) === 1;
     }
 
-    function detectInitialLanguage() {
-      const urlParams = new URLSearchParams(window.location.search);
-      const paramLang = urlParams.get('lang');
-      if (paramLang && TRANSLATIONS[paramLang]) return paramLang;
+    function appliquerOptionsEssaiProfesseur() {
+      const allowsTrial = profProposeEssai();
+      const bannerOffer = document.getElementById('bannerOffer');
+      const freeTrialBadge = document.getElementById('freeTrialBadge');
+      const btnRequestTrial = document.getElementById('btnRequestTrial');
+      const typeSelect = document.getElementById('resTypeSeance');
 
-      const saved = localStorage.getItem('courslive_lang');
-      if (saved && TRANSLATIONS[saved]) return saved;
+      if (bannerOffer) bannerOffer.style.display = allowsTrial ? 'flex' : 'none';
+      if (freeTrialBadge) freeTrialBadge.style.display = allowsTrial ? 'block' : 'none';
+      if (btnRequestTrial) {
+        btnRequestTrial.textContent = allowsTrial ? t('btn_request_trial') : t('btn_book_normal');
+      }
+      if (typeSelect) {
+        const essaiOpt = typeSelect.querySelector('option[value="essai"]');
+        if (essaiOpt) essaiOpt.disabled = !allowsTrial;
+        typeSelect.value = allowsTrial ? 'essai' : 'normale';
+      }
+      mettreAJourLibelleBoutonReservation();
+    }
 
-      const rawLang = (navigator.languages && navigator.languages[0]) || navigator.language || 'fr';
-      const lower = rawLang.toLowerCase();
-      if (lower.startsWith('ary') || lower === 'ar-ma') return 'ary';
-      const shortLang = lower.slice(0, 2);
-      return TRANSLATIONS[shortLang] ? shortLang : 'fr';
+    function mettreAJourLibelleBoutonReservation() {
+      if (stripeState) return;
+      const typeSelect = document.getElementById('resTypeSeance');
+      const btn = document.getElementById('btnSubmitReservation');
+      if (!btn || !typeSelect) return;
+      btn.textContent = typeSelect.value === 'essai'
+        ? 'Enregistrer la carte (essai 0 €) et confirmer'
+        : 'Payer et vérifier la séance';
     }
 
     function renderProfileDetails() {
@@ -1244,7 +713,6 @@
         document.getElementById('prof-sidebar-meta').innerHTML = `<i class="fa-solid fa-location-dot"></i> ${t('city_unspecified')}`;
         return;
       }
-
       const prof = currentProfData;
       const localizedCity = prof.ville ? getLocalizedCityName(prof.ville, currentLang) : t('default_country');
 
@@ -1255,79 +723,58 @@
       document.getElementById('prof-sidebar-name').textContent = `${prof.prenom || ''} ${prof.nom ? prof.nom.charAt(0) + '.' : ''} ✓`;
       document.getElementById('prof-sidebar-meta').innerHTML = `<i class="fa-solid fa-location-dot"></i> ${localizedCity} ${prof.etablissement ? '• ' + prof.etablissement : ''}`;
 
-      if (prof.photo_url) {
-        document.getElementById('prof-photo').src = prof.photo_url;
-      }
+      if (prof.photo_url) document.getElementById('prof-photo').src = prof.photo_url;
 
       const modesContainer = document.getElementById('prof-modes');
-      if (prof.modes && prof.modes.length > 0) {
-        modesContainer.innerHTML = prof.modes.map(m => {
-          const isOnline = m.trim().toLowerCase() === 'en ligne';
-          return `<span class="tag-item"><i class="fa-solid ${isOnline ? 'fa-video' : 'fa-house'}"></i> ${translateModeValue(m)}</span>`;
-        }).join('');
-      } else {
-        modesContainer.innerHTML = '';
-      }
+      modesContainer.innerHTML = (prof.modes && prof.modes.length > 0)
+        ? prof.modes.map(m => `<span class="tag-item"><i class="fa-solid ${m.trim().toLowerCase() === 'en ligne' ? 'fa-video' : 'fa-house'}"></i> ${translateModeValue(m)}</span>`).join('')
+        : '';
 
       document.getElementById('prof-methodologie').textContent = prof.methodologie || t('no_presentation');
 
       const niveauxContainer = document.getElementById('prof-niveaux');
-      if (prof.niveaux && prof.niveaux.length > 0) {
-        niveauxContainer.innerHTML = prof.niveaux.map(n => `
-          <span class="level-pill"><i class="fa-solid fa-building-columns"></i> ${translateLevelValue(n)}</span>
-        `).join('');
-      } else {
-        niveauxContainer.innerHTML = '';
-      }
+      niveauxContainer.innerHTML = (prof.niveaux && prof.niveaux.length > 0)
+        ? prof.niveaux.map(n => `<span class="level-pill"><i class="fa-solid fa-building-columns"></i> ${translateLevelValue(n)}</span>`).join('')
+        : '';
 
       mettreAJourTarifs();
+      appliquerOptionsEssaiProfesseur();
 
       const diplomesContainer = document.getElementById('diplomes-list');
-      if (prof.diplomes && prof.diplomes.length > 0) {
-        diplomesContainer.innerHTML = prof.diplomes.map(d => `
-          <div class="timeline-item">
-            <div class="item-title">${d.ecole || ''}</div>
-            <div class="item-subtitle">${d.titre || ''} ${d.dates ? '- ' + d.dates : ''}</div>
-            <div class="item-desc">${d.description || ''}</div>
-            ${d.justificatif_url ? `<a href="${d.justificatif_url}" target="_blank" class="verified-badge-pill" style="text-decoration:none;"><i class="fa-solid fa-file-pdf"></i> ${t('view_proof')}</a>` : `<span class="verified-badge-pill"><i class="fa-solid fa-circle-check"></i> ${t('verified_badge')}</span>`}
-          </div>
-        `).join('');
-      } else {
-        diplomesContainer.innerHTML = `<p style="color:var(--happy-text-muted);">${t('no_diplomas')}</p>`;
-      }
+      diplomesContainer.innerHTML = (prof.diplomes && prof.diplomes.length > 0)
+        ? prof.diplomes.map(d => `
+            <div class="timeline-item">
+              <div class="item-title">${d.ecole || ''}</div>
+              <div class="item-subtitle">${d.titre || ''} ${d.dates ? '- ' + d.dates : ''}</div>
+              <div class="item-desc">${d.description || ''}</div>
+              ${d.justificatif_url ? `<a href="${d.justificatif_url}" target="_blank" class="verified-badge-pill" style="text-decoration:none;"><i class="fa-solid fa-file-pdf"></i> ${t('view_proof')}</a>` : `<span class="verified-badge-pill"><i class="fa-solid fa-circle-check"></i> ${t('verified_badge')}</span>`}
+            </div>`).join('')
+        : `<p style="color:var(--happy-text-muted);">${t('no_diplomas')}</p>`;
 
       const expContainer = document.getElementById('exp-list');
-      if (prof.experiences && prof.experiences.length > 0) {
-        expContainer.innerHTML = prof.experiences.map(e => `
-          <div class="timeline-item">
-            <div class="item-title">${e.titre || ''}</div>
-            <div class="item-subtitle">${e.structure || ''} ${e.dates ? '- ' + e.dates : ''}</div>
-            <div class="item-desc">${e.description || ''}</div>
-          </div>
-        `).join('');
-      } else {
-        expContainer.innerHTML = `<p style="color:var(--happy-text-muted);">${t('no_experiences')}</p>`;
-      }
+      expContainer.innerHTML = (prof.experiences && prof.experiences.length > 0)
+        ? prof.experiences.map(e => `
+            <div class="timeline-item">
+              <div class="item-title">${e.titre || ''}</div>
+              <div class="item-subtitle">${e.structure || ''} ${e.dates ? '- ' + e.dates : ''}</div>
+              <div class="item-desc">${e.description || ''}</div>
+            </div>`).join('')
+        : `<p style="color:var(--happy-text-muted);">${t('no_experiences')}</p>`;
 
       const avisContainer = document.getElementById('avis-list');
-      if (prof.avis && prof.avis.length > 0) {
-        avisContainer.innerHTML = prof.avis.map(a => `
-          <div class="review-card-item">
-            <div class="review-user-info">
-              <div class="user-left">
-                <div class="avatar-circle">${a.auteur ? a.auteur.charAt(0).toUpperCase() : 'A'}</div>
-                <div>
-                  <div class="user-name">${a.auteur || t('anonymous')}</div>
+      avisContainer.innerHTML = (prof.avis && prof.avis.length > 0)
+        ? prof.avis.map(a => `
+            <div class="review-card-item">
+              <div class="review-user-info">
+                <div class="user-left">
+                  <div class="avatar-circle">${a.auteur ? a.auteur.charAt(0).toUpperCase() : 'A'}</div>
+                  <div><div class="user-name">${a.auteur || t('anonymous')}</div></div>
                 </div>
+                <div class="star-score">★ ${a.note}</div>
               </div>
-              <div class="star-score">★ ${a.note}</div>
-            </div>
-            <p style="font-size:0.9rem;">${a.commentaire || ''}</p>
-          </div>
-        `).join('');
-      } else {
-        avisContainer.innerHTML = `<p style="color:var(--happy-text-muted);">${t('no_reviews')}</p>`;
-      }
+              <p style="font-size:0.9rem;">${a.commentaire || ''}</p>
+            </div>`).join('')
+        : `<p style="color:var(--happy-text-muted);">${t('no_reviews')}</p>`;
     }
 
     function applyLanguage(lang, saveChoice = false) {
@@ -1345,7 +792,6 @@
         const key = el.getAttribute('data-i18n');
         if (dict[key]) el.textContent = t(key, { city: activeCity });
       });
-
       document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
         const key = el.getAttribute('data-i18n-placeholder');
         if (dict[key]) el.setAttribute('placeholder', t(key, { city: activeCity }));
@@ -1353,39 +799,23 @@
 
       if (languageSelector) languageSelector.value = currentLang;
       if (saveChoice) localStorage.setItem('courslive_lang', currentLang);
-      if (currentLang === 'ary' && moroccoDarijaBanner) {
-        moroccoDarijaBanner.classList.remove('active');
-      }
+      if (currentLang === 'ary' && moroccoDarijaBanner) moroccoDarijaBanner.classList.remove('active');
 
       renderProfileDetails();
       renderCalendar();
     }
 
-    function openCookieBanner() {
-      alert(t('cookie_alert'));
-    }
-
-    function toggleCalendarFilterMenu() {
-      document.getElementById('calFilterMenu').classList.toggle('show');
-    }
-
-    function changerSemaine(days) {
-      currentDateOffset += days;
-      renderCalendar();
-    }
-
+    function openCookieBanner() { alert(t('cookie_alert')); }
+    function toggleCalendarFilterMenu() { document.getElementById('calFilterMenu').classList.toggle('show'); }
+    function changerSemaine(days) { currentDateOffset += days; renderCalendar(); }
     function getTimeCategory(hourStr) {
       const hour = parseInt(hourStr.split(':')[0], 10);
       if (hour < 12) return 'matin';
       if (hour >= 12 && hour < 17) return 'apres-midi';
       return 'soir';
     }
-
     function formatLocalDateISO(d) {
-      const year = d.getFullYear();
-      const month = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${year}-${month}-${day}`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
     function renderCalendar() {
@@ -1393,77 +823,46 @@
       const labelRange = document.getElementById('date-range-label');
       container.innerHTML = '';
 
-      const showMatin = document.getElementById('cal-filter-matin') ? document.getElementById('cal-filter-matin').checked : true;
-      const showApresMidi = document.getElementById('cal-filter-apres-midi') ? document.getElementById('cal-filter-apres-midi').checked : true;
-      const showSoir = document.getElementById('cal-filter-soir') ? document.getElementById('cal-filter-soir').checked : true;
+      const showMatin = document.getElementById('cal-filter-matin')?.checked ?? true;
+      const showApresMidi = document.getElementById('cal-filter-apres-midi')?.checked ?? true;
+      const showSoir = document.getElementById('cal-filter-soir')?.checked ?? true;
 
       const today = new Date();
       today.setDate(today.getDate() + currentDateOffset);
-
-      const daysOfWeek = [];
-      for (let i = 0; i < 7; i++) {
-        const d = new Date(today);
-        d.setDate(today.getDate() + i);
-        daysOfWeek.push(d);
-      }
+      const daysOfWeek = Array.from({ length: 7 }, (_, i) => { const d = new Date(today); d.setDate(today.getDate() + i); return d; });
 
       const locale = LOCALE_MAP[currentLang] || 'fr-FR';
-      const optionsDay = { weekday: 'long' };
-      const optionsMonth = { month: 'long' };
-
-      const startDayNum = daysOfWeek[0].getDate();
-      const endDayNum = daysOfWeek[6].getDate();
-      const monthName = daysOfWeek[6].toLocaleDateString(locale, optionsMonth);
-
-      labelRange.textContent = t('range_label', { start: startDayNum, end: endDayNum, month: monthName });
+      labelRange.textContent = t('range_label', { start: daysOfWeek[0].getDate(), end: daysOfWeek[6].getDate(), month: daysOfWeek[6].toLocaleDateString(locale, { month: 'long' }) });
 
       daysOfWeek.forEach((dateObj) => {
         const dateISO = formatLocalDateISO(dateObj);
-        const dayNameStr = dateObj.toLocaleDateString(locale, optionsDay);
-        const frenchDayNameStr = dateObj.toLocaleDateString('fr-FR', optionsDay);
+        const dayNameStr = dateObj.toLocaleDateString(locale, { weekday: 'long' });
+        const frenchDayNameStr = dateObj.toLocaleDateString('fr-FR', { weekday: 'long' });
         const dayDateStr = `${dateObj.getDate()} ${dateObj.toLocaleDateString(locale, { month: 'short' })}`;
 
-        let colHtml = `<div class="day-col">
-          <div class="day-col-header">
-            <div class="day-name">${dayNameStr}</div>
-            <div class="day-date">${dayDateStr}</div>
-          </div>`;
-
+        let colHtml = `<div class="day-col"><div class="day-col-header"><div class="day-name">${dayNameStr}</div><div class="day-date">${dayDateStr}</div></div>`;
         defaultHours.forEach(heure => {
           const cat = getTimeCategory(heure);
-          if ((cat === 'matin' && !showMatin) || (cat === 'apres-midi' && !showApresMidi) || (cat === 'soir' && !showSoir)) {
-            return;
-          }
+          if ((cat === 'matin' && !showMatin) || (cat === 'apres-midi' && !showApresMidi) || (cat === 'soir' && !showSoir)) return;
 
           const isAvailable = profDisponibilites.some(d => {
             if (d.statut && d.statut !== 'disponible') return false;
-
-            if (d.date) {
-              const dDate = new Date(d.date).toISOString().split('T')[0];
-              return dDate === dateISO && d.heure === heure;
-            }
-
+            if (d.date) return new Date(d.date).toISOString().split('T')[0] === dateISO && d.heure === heure;
             if (d.jour) {
               const targetJour = d.jour.trim().toLowerCase();
               return (targetJour === frenchDayNameStr.trim().toLowerCase() || targetJour === dayNameStr.trim().toLowerCase()) && d.heure === heure;
             }
             return false;
           });
-
           const isReserved = profReservations.some(r => {
             if (r.statut && (r.statut === 'annulee' || r.statut === 'refusee')) return false;
             return (r.dateCours === dateISO || r.date_cours === dateISO) && (r.heureCours === heure || r.heure_cours === heure);
           });
 
-          if (isAvailable && !isReserved) {
-            colHtml += `<div class="slot-cell" onclick="reserverSlot('${dateISO}', '${heure}')">${heure}</div>`;
-          } else if (isAvailable && isReserved) {
-            colHtml += `<div class="slot-cell slot-reserved" title="${t('slot_reserved_title')}">${t('slot_reserved')}</div>`;
-          } else {
-            colHtml += `<div class="slot-cell slot-empty">—</div>`;
-          }
+          if (isAvailable && !isReserved) colHtml += `<div class="slot-cell" onclick="reserverSlot('${dateISO}', '${heure}')">${heure}</div>`;
+          else if (isAvailable && isReserved) colHtml += `<div class="slot-cell slot-reserved" title="${t('slot_reserved_title')}">${t('slot_reserved')}</div>`;
+          else colHtml += `<div class="slot-cell slot-empty">—</div>`;
         });
-
         colHtml += `</div>`;
         container.innerHTML += colHtml;
       });
@@ -1482,6 +881,7 @@
       selectedReservationSlot = { date, heure };
       document.getElementById('resSlotDisplay').value = t('modal_slot_value', { date, hour: heure });
       peuplerMatieresReservation();
+      appliquerOptionsEssaiProfesseur();
       document.getElementById('modalReservation').classList.add('active');
     }
 
@@ -1489,11 +889,23 @@
       document.getElementById('resSlotDisplay').value = t('modal_first_slot');
       selectedReservationSlot = { date: 'A convenir', heure: 'A convenir' };
       peuplerMatieresReservation();
+      appliquerOptionsEssaiProfesseur();
       document.getElementById('modalReservation').classList.add('active');
     }
 
     function fermerModalReservation() {
       document.getElementById('modalReservation').classList.remove('active');
+      const box = document.getElementById('stripeStepBox');
+      if (box) box.style.display = 'none';
+      const errEl = document.getElementById('stripeCardError');
+      if (errEl) errEl.textContent = '';
+      if (stripeState && stripeState.card) {
+        try { stripeState.card.destroy(); } catch (_) {}
+      }
+      stripeState = null;
+      const btn = document.getElementById('btnSubmitReservation');
+      if (btn) btn.disabled = false;
+      mettreAJourLibelleBoutonReservation();
     }
 
     async function soumettreReservation(event) {
@@ -1501,15 +913,84 @@
       const params = new URLSearchParams(window.location.search);
       const profId = params.get('id');
       const submitBtn = document.getElementById('btnSubmitReservation');
-      const originalText = submitBtn ? submitBtn.textContent : '';
+      const errEl = document.getElementById('stripeCardError');
+      if (errEl) errEl.textContent = '';
 
-      if (submitBtn) {
+      if (stripeState) {
         submitBtn.disabled = true;
-        submitBtn.textContent = t('loading_text');
+        submitBtn.textContent = stripeState.typeSeance === 'essai'
+          ? 'Enregistrement de la carte...'
+          : 'Vérification du paiement Stripe...';
+        const nomEleve = document.getElementById('resNom').value.trim();
+        const emailEleve = document.getElementById('resEmail').value.trim();
+
+        try {
+          const result = stripeState.typeSeance === 'essai'
+            ? await stripeState.stripe.confirmCardSetup(stripeState.clientSecret, {
+                payment_method: { card: stripeState.card, billing_details: { name: nomEleve, email: emailEleve } }
+              })
+            : await stripeState.stripe.confirmCardPayment(stripeState.clientSecret, {
+                payment_method: { card: stripeState.card, billing_details: { name: nomEleve, email: emailEleve } }
+              });
+
+          if (result.error) {
+            if (errEl) errEl.textContent = result.error.message || 'Carte refusée.';
+            submitBtn.disabled = false;
+            mettreAJourLibelleBoutonReservation();
+            return;
+          }
+
+          if (stripeState.typeSeance === 'normale' && result.paymentIntent?.status !== 'succeeded') {
+            if (errEl) errEl.textContent = "Le paiement n'a pas abouti. Séance non confirmée.";
+            submitBtn.disabled = false;
+            mettreAJourLibelleBoutonReservation();
+            return;
+          }
+
+          const confirmRes = await fetch(`${WORKER_API_BASE}/api/reservations/confirm`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ reservation_id: stripeState.reservationId })
+          });
+          const confirmed = await confirmRes.json().catch(() => ({}));
+          if (!confirmRes.ok) {
+            if (errEl) errEl.textContent = confirmed.error || 'Vérification serveur impossible.';
+            submitBtn.disabled = false;
+            return;
+          }
+
+          if (selectedReservationSlot?.date && selectedReservationSlot?.heure) {
+            profReservations.push({
+              dateCours: selectedReservationSlot.date,
+              heureCours: selectedReservationSlot.heure,
+              statut: 'confirmee'
+            });
+            renderCalendar();
+          }
+
+          afficherBandeauPaiement('success', {
+            date_cours: confirmed.date_cours,
+            heure_cours: confirmed.heure_cours,
+            jitsi_url: confirmed.jitsi_url
+          });
+          fermerModalReservation();
+          document.getElementById('formReservation').reset();
+        } catch (e) {
+          if (errEl) errEl.textContent = t('res_network_error');
+        } finally {
+          submitBtn.disabled = false;
+        }
+        return;
       }
+
+      submitBtn.disabled = true;
+      const originalText = submitBtn.textContent;
+      submitBtn.textContent = t('loading_text');
 
       const modeSelect = document.getElementById('modeTarifSelect');
       const niveauSelect = document.getElementById('resNiveau');
+      const typeSelect = document.getElementById('resTypeSeance');
+      const typeSeance = (typeSelect && typeSelect.value === 'essai' && profProposeEssai()) ? 'essai' : 'normale';
 
       const data = {
         nomEleve: document.getElementById('resNom').value.trim(),
@@ -1517,10 +998,10 @@
         phoneEleve: document.getElementById('resPhone').value.trim(),
         dateCours: selectedReservationSlot ? selectedReservationSlot.date : 'Prochaine disponibilité',
         heureCours: selectedReservationSlot ? selectedReservationSlot.heure : 'À définir',
-        modeCours: modeSelect ? modeSelect.value : 'enligne',
+        modeCours: modeSelect && modeSelect.value === 'domicile' ? 'domicile' : 'en_ligne',
         niveauEleve: niveauSelect ? niveauSelect.value : 'lycee',
         matiere: document.getElementById('resMatiere') ? document.getElementById('resMatiere').value : '',
-        returnUrl: window.location.href.split('#')[0]
+        typeSeance
       };
 
       try {
@@ -1529,53 +1010,45 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(data)
         });
-
         const payload = await res.json().catch(() => ({}));
-        console.log('Réponse Worker réservation :', res.status, payload);
 
-        if (res.ok) {
-          const stripeUrl = payload.checkout_url || payload.checkoutUrl || payload.url;
-          if (stripeUrl) {
-            window.location.href = stripeUrl;
-            return;
-          }
-
-          alert(payload.message || "Réservation enregistrée, mais aucun lien de paiement Stripe n'a été renvoyé par le Worker.");
-
-          if (selectedReservationSlot && selectedReservationSlot.date && selectedReservationSlot.heure) {
-            profReservations.push({
-              dateCours: selectedReservationSlot.date,
-              heureCours: selectedReservationSlot.heure,
-              statut: 'en_attente'
-            });
-            renderCalendar();
-          }
-
-          if (payload.jitsi_url || payload.jitsiUrl || payload.session_id) {
-            afficherBandeauPaiement(
-              (payload.jitsi_url || payload.jitsiUrl) ? 'success' : 'pending',
-              {
-                dateCours: data.dateCours,
-                heureCours: data.heureCours,
-                jitsi_url: payload.jitsi_url || payload.jitsiUrl
-              },
-              payload.session_id || null
-            );
-          }
-
-          fermerModalReservation();
-          document.getElementById('formReservation').reset();
-        } else {
-          alert(payload.error || t('res_error'));
+        if (!res.ok || !payload.client_secret || !payload.publishable_key) {
+          alert(payload.error || 'Configuration Stripe incomplète côté Worker.');
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+          return;
         }
+
+        const stripe = Stripe(payload.publishable_key);
+        const elements = stripe.elements();
+        const card = elements.create('card', {
+          hidePostalCode: true,
+          style: { base: { fontSize: '15px', color: '#0F0C20', '::placeholder': { color: '#9CA3AF' } } }
+        });
+
+        document.getElementById('stripeStepBox').style.display = 'block';
+        document.getElementById('stripeStepLabel').textContent = payload.type_seance === 'essai'
+          ? "Séance d'essai : enregistrez votre carte (0 € débité, confirmation auto)"
+          : `Séance normale : paiement de ${(Number(payload.montant_centimes) / 100).toFixed(2).replace('.', ',')} € (confirmation après succès)`;
+        card.mount('#stripeCardElement');
+
+        stripeState = {
+          stripe,
+          card,
+          clientSecret: payload.client_secret,
+          typeSeance: payload.type_seance,
+          reservationId: payload.reservation_id
+        };
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = payload.type_seance === 'essai'
+          ? 'Confirmer la séance d\'essai (0 €)'
+          : 'Payer et confirmer la séance';
       } catch (err) {
         console.error(err);
         alert(t('res_network_error'));
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = originalText;
-        }
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
       }
     }
 
@@ -1627,9 +1100,7 @@
           { cache: 'no-store' }
         );
         if (!res.ok) {
-          if (attempt < 3) {
-            setTimeout(() => verifierStatutPaiementStripe(sessionId, attempt + 1), 2000);
-          }
+          if (attempt < 3) setTimeout(() => verifierStatutPaiementStripe(sessionId, attempt + 1), 2000);
           return;
         }
         const data = await res.json();
@@ -1655,13 +1126,9 @@
       const sessionId = params.get('session_id');
       const status = (params.get('status') || params.get('checkout') || '').toLowerCase();
 
-      if (sessionId) {
-        verifierStatutPaiementStripe(sessionId);
-      } else if (status === 'success') {
-        afficherBandeauPaiement('success');
-      } else if (status === 'cancel' || status === 'cancelled') {
-        afficherBandeauPaiement('cancel');
-      }
+      if (sessionId) verifierStatutPaiementStripe(sessionId);
+      else if (status === 'success') afficherBandeauPaiement('success');
+      else if (status === 'cancel' || status === 'cancelled') afficherBandeauPaiement('cancel');
     }
 
     async function soumettreAvis(event) {
@@ -1681,18 +1148,9 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(data)
         });
-
-        if (res.ok) {
-          alert(t('review_success'));
-          document.getElementById('formAvis').reset();
-          chargerProfilProfesseur();
-        } else {
-          alert(t('review_error'));
-        }
-      } catch (err) {
-        console.error(err);
-        alert(t('network_error'));
-      }
+        if (res.ok) { alert(t('review_success')); document.getElementById('formAvis').reset(); chargerProfilProfesseur(); }
+        else alert(t('review_error'));
+      } catch (err) { console.error(err); alert(t('network_error')); }
     }
 
     function mettreAJourTarifs() {
@@ -1703,17 +1161,9 @@
       const onlineCollege = currentProfData.tarif_en_ligne_college ?? currentProfData.tarif_college;
       const onlineLycee = currentProfData.tarif_en_ligne_lycee ?? currentProfData.tarif_lycee;
 
-      let pPrimaire, pCollege, pLycee;
-
-      if (mode === 'domicile') {
-        pPrimaire = currentProfData.tarif_domicile_primaire || onlinePrimaire;
-        pCollege = currentProfData.tarif_domicile_college || onlineCollege;
-        pLycee = currentProfData.tarif_domicile_lycee || onlineLycee;
-      } else {
-        pPrimaire = onlinePrimaire;
-        pCollege = onlineCollege;
-        pLycee = onlineLycee;
-      }
+      const pPrimaire = mode === 'domicile' ? (currentProfData.tarif_domicile_primaire || onlinePrimaire) : onlinePrimaire;
+      const pCollege = mode === 'domicile' ? (currentProfData.tarif_domicile_college || onlineCollege) : onlineCollege;
+      const pLycee = mode === 'domicile' ? (currentProfData.tarif_domicile_lycee || onlineLycee) : onlineLycee;
 
       document.getElementById('price-primaire').textContent = pPrimaire ? `${parseFloat(pPrimaire).toFixed(2).replace('.', ',')} €/h` : t('not_specified');
       document.getElementById('price-college').textContent = pCollege ? `${parseFloat(pCollege).toFixed(2).replace('.', ',')} €/h` : t('not_specified');
@@ -1745,44 +1195,22 @@
 
         renderProfileDetails();
         renderCalendar();
-
-      } catch (err) {
-        console.error('Erreur lors du chargement du profil:', err);
-      }
+      } catch (err) { console.error('Erreur lors du chargement du profil:', err); }
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      const initialLang = detectInitialLanguage();
+      const initialLang = 'fr';
       const languageSelector = document.getElementById('languageSelector');
       const moroccoDarijaBanner = document.getElementById('moroccoDarijaBanner');
       const switchToDarijaBtn = document.getElementById('switchToDarijaBtn');
       const dismissDarijaBtn = document.getElementById('dismissDarijaBtn');
 
       applyLanguage(initialLang, false);
-
-      if (isVisitorInMorocco() && initialLang !== 'ary' && !localStorage.getItem('courslive_darija_dismissed') && moroccoDarijaBanner) {
-        moroccoDarijaBanner.classList.add('active');
-      }
-
-      if (languageSelector) {
-        languageSelector.addEventListener('change', (e) => {
-          applyLanguage(e.target.value, true);
-        });
-      }
-
-      if (switchToDarijaBtn) {
-        switchToDarijaBtn.addEventListener('click', () => {
-          applyLanguage('ary', true);
-        });
-      }
-
+      if (languageSelector) languageSelector.addEventListener('change', (e) => applyLanguage(e.target.value, true));
+      if (switchToDarijaBtn) switchToDarijaBtn.addEventListener('click', () => applyLanguage('ary', true));
       if (dismissDarijaBtn && moroccoDarijaBanner) {
-        dismissDarijaBtn.addEventListener('click', () => {
-          moroccoDarijaBanner.classList.remove('active');
-          localStorage.setItem('courslive_darija_dismissed', 'true');
-        });
+        dismissDarijaBtn.addEventListener('click', () => { moroccoDarijaBanner.classList.remove('active'); localStorage.setItem('courslive_darija_dismissed', 'true'); });
       }
-
       chargerProfilProfesseur();
       gererRetourPaiementUrl();
     });
