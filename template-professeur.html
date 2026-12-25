@@ -518,7 +518,6 @@
 
   </div>
 
-  <!-- MODALE DE RÉSERVATION (SÉANCE D'ESSAI OU SÉANCE NORMALE) -->
   <div class="modal-overlay" id="modalReservation">
     <div class="modal-card">
       <button class="modal-close" onclick="fermerModalReservation()">×</button>
@@ -725,9 +724,9 @@
         res_error: 'Erreur lors de la réservation.', res_network_error: 'Erreur réseau lors de la réservation.', review_success: 'Merci ! Votre avis a été publié.', review_error: "Erreur lors de l'envoi de l'avis.",
         network_error: 'Erreur réseau.', footer_slogan: 'Réfléchir, Comprendre, Réussir.', footer_contact: 'Contact', footer_info: 'Informations', footer_legal: 'Mentions légales', footer_privacy: 'Politique de confidentialité',
         footer_cookies: 'Gérer les cookies', footer_follow: 'Suivez-nous', footer_rights: 'Tous droits réservés', pay_confirmed_title: 'Réservation confirmée !',
-        pay_confirmed_desc: 'Votre séance est enregistrée. Les e-mails avec le lien de visioconférence ont été envoyés.', pay_pending_title: 'Vérification en cours...',
+        pay_confirmed_desc: 'Votre séance est enregistrée. Les e-mails avec le lien de visioconférence et Google Agenda ont été envoyés.', pay_pending_title: 'Vérification en cours...',
         pay_pending_desc: 'Stripe vérifie votre transaction (cela prend généralement quelques secondes).', pay_cancel_title: 'Paiement annulé', pay_cancel_desc: 'Aucun montant n’a été débité. Vous pouvez choisir un autre créneau quand vous le souhaitez.',
-        btn_join_jitsi: 'Rejoindre le cours (Jitsi Meet)', btn_refresh_status: 'Actualiser le statut'
+        btn_join_jitsi: 'Rejoindre le cours (Jitsi Meet)', btn_add_gcal: 'Ajouter à Google Agenda', btn_refresh_status: 'Actualiser le statut'
       }
     };
 
@@ -1076,6 +1075,29 @@
       mettreAJourLibelleBoutonReservation();
     }
 
+    function construireLienGoogleAgenda(details = {}) {
+      const dateCours = String(details.date_cours || details.dateCours || '').trim();
+      const heureCours = String(details.heure_cours || details.heureCours || '').trim();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateCours) || !/^\d{2}:\d{2}$/.test(heureCours)) {
+        return null;
+      }
+      const [y, m, d] = dateCours.split('-').map(Number);
+      const [hh, mm] = heureCours.split(':').map(Number);
+      const start = new Date(Date.UTC(y, m - 1, d, hh, mm, 0));
+      const end = new Date(start.getTime() + 60 * 60000);
+      const fmt = (dt) => dt.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+
+      const profNom = currentProfData ? `${currentProfData.prenom || ''} ${currentProfData.nom || ''}`.trim() : 'Professeur';
+      const jitsiUrl = details.jitsi_url || details.jitsiUrl || '';
+      const url = new URL('https://calendar.google.com/calendar/render');
+      url.searchParams.set('action', 'TEMPLATE');
+      url.searchParams.set('text', `Cours Live — ${profNom}`);
+      url.searchParams.set('dates', `${fmt(start)}/${fmt(end)}`);
+      url.searchParams.set('details', jitsiUrl ? `Lien du cours : ${jitsiUrl}` : 'Cours particulier Cours Live');
+      if (jitsiUrl) url.searchParams.set('location', jitsiUrl);
+      return url.toString();
+    }
+
     async function soumettreReservation(event) {
       event.preventDefault();
       const params = new URLSearchParams(window.location.search);
@@ -1150,7 +1172,8 @@
           afficherBandeauPaiement('success', {
             date_cours: confirmed.date_cours,
             heure_cours: confirmed.heure_cours,
-            jitsi_url: confirmed.jitsi_url
+            jitsi_url: confirmed.jitsi_url,
+            google_calendar_url: confirmed.google_calendar_url
           });
           fermerModalReservation();
           document.getElementById('formReservation').reset();
@@ -1292,6 +1315,10 @@
         const jitsiUrl = details.jitsi_url || details.jitsiUrl;
         if (jitsiUrl) {
           actionsEl.innerHTML += `<a href="${jitsiUrl}" target="_blank" rel="noopener noreferrer" class="btn-jitsi-join"><i class="fa-solid fa-video"></i> ${t('btn_join_jitsi')}</a>`;
+        }
+        const gcalUrl = details.google_calendar_url || construireLienGoogleAgenda(details);
+        if (gcalUrl) {
+          actionsEl.innerHTML += `<a href="${gcalUrl}" target="_blank" rel="noopener noreferrer" class="btn-status-refresh" style="text-decoration:none;"><i class="fa-brands fa-google"></i> ${t('btn_add_gcal')}</a>`;
         }
 
         paymentBannerTimer = setTimeout(() => {
