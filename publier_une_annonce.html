@@ -287,6 +287,67 @@
       border-color: var(--happy-purple);
     }
 
+    .field-hint {
+      font-size: 0.85rem;
+      color: var(--happy-text-muted);
+      margin-bottom: 14px;
+      background: var(--happy-purple-light);
+      padding: 10px 14px;
+      border-radius: 10px;
+      border-left: 3px solid var(--happy-purple);
+    }
+
+    .connect-box {
+      margin-top: 24px;
+      padding: 24px;
+      border-radius: var(--radius-medium);
+      border: 1px solid var(--happy-purple);
+      background: #FAF8FF;
+    }
+
+    .connect-box h3 {
+      color: var(--happy-text-dark);
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    #connect-bank-feedback {
+      display: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .connect-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+      align-items: center;
+    }
+
+    .btn-secondary-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 20px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 1px solid var(--happy-purple);
+      color: var(--happy-purple);
+      background: white;
+      cursor: pointer;
+    }
+
+    .btn-secondary-link.primary {
+      background: var(--happy-purple);
+      color: white;
+    }
+
     .file-upload-box {
       border: 2px dashed var(--happy-purple);
       padding: 20px;
@@ -815,6 +876,30 @@
             <input type="number" step="0.1" id="tarif_domicile_lycee" placeholder="35.00">
           </div>
         </div>
+
+        <!-- BLOC RIB CONDITIONNEL (AFFICHÉ DÈS QU'UN TARIF > 0 €) -->
+        <div id="section-coordonnees-bancaires" style="display:none; margin-top:20px;">
+          <h3 style="font-size:1rem; color:var(--happy-purple); margin-bottom:10px;">
+            <i class="fa-solid fa-building-columns"></i> Coordonnées bancaires (versements J+3)
+          </h3>
+          <p class="field-hint">
+            Votre IBAN est masqué côté serveur (seuls les 4 derniers caractères sont enregistrés en base). Après publication, vous finaliserez votre compte Stripe Connect directement ci-dessous.
+          </p>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="titulaire_compte">Titulaire du compte *</label>
+              <input type="text" id="titulaire_compte" placeholder="ex: Prénom Nom">
+            </div>
+            <div class="form-group">
+              <label for="bic_swift">BIC / SWIFT (optionnel)</label>
+              <input type="text" id="bic_swift" placeholder="ex: BNPAFRPPXXX">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="iban">IBAN *</label>
+            <input type="text" id="iban" placeholder="FR76 •••• •••• •••• •••• •••• •••" autocomplete="off">
+          </div>
+        </div>
       </div>
 
       <!-- SECTION 5 : DIPLÔMES -->
@@ -833,6 +918,22 @@
 
       <button type="submit" class="btn-submit" data-i18n="btn_submit">Publier mon annonce</button>
     </form>
+
+    <!-- COMPOSANT STRIPE CONNECT INTÉGRÉ (APRÈS CRÉATION D'UNE ANNONCE PAYANTE) -->
+    <div id="connect-embedded-section" class="connect-box" style="display:none;">
+      <h3><i class="fa-solid fa-shield-halved" style="color:var(--happy-purple);"></i> Finaliser votre compte Stripe Connect</h3>
+      <div id="connect-bank-feedback" role="status" aria-live="polite"></div>
+      <p id="connect-status-msg" style="font-size:0.92rem; color:var(--happy-text-main);"></p>
+      <div id="stripe-connect-container" style="margin-top:14px;"></div>
+      <div class="connect-actions">
+        <a id="connect-fallback-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary-link" style="display:none;">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> Ouvrir l'onboarding Stripe
+        </a>
+        <a id="go-to-profile-link" href="#" class="btn-secondary-link primary">
+          <i class="fa-solid fa-user-check"></i> Voir mon profil professeur
+        </a>
+      </div>
+    </div>
   </div>
 
   <footer class="happy-footer">
@@ -1561,7 +1662,6 @@
         if (dict[key]) el.setAttribute('placeholder', t(key, { city: activeCity }));
       });
 
-      // Met à jour les éléments dynamiques déjà rendus (créneaux, aperçu photo, justificatifs)
       renderRegisteredSlots();
 
       const photoInfo = document.getElementById('photoInfo');
@@ -1672,12 +1772,154 @@
 
     const CLOUDFLARE_API_BASE = 'https://courslive-api.courslive-api.workers.dev';
 
+    // RIB conditionnel (> 0 €)
+    const TARIF_INPUT_IDS = [
+      'tarif_primaire',
+      'tarif_college',
+      'tarif_lycee',
+      'tarif_domicile_primaire',
+      'tarif_domicile_college',
+      'tarif_domicile_lycee'
+    ];
+
+    function hasPaidTarifSelected() {
+      return TARIF_INPUT_IDS.some((id) => {
+        const el = document.getElementById(id);
+        return el && Number(el.value || 0) > 0;
+      });
+    }
+
+    function syncRibSectionVisibility() {
+      const section = document.getElementById('section-coordonnees-bancaires');
+      const ibanInput = document.getElementById('iban');
+      const titulaireInput = document.getElementById('titulaire_compte');
+      if (!section) return;
+      const paid = hasPaidTarifSelected();
+      section.style.display = paid ? 'block' : 'none';
+      if (ibanInput) ibanInput.required = paid;
+      if (titulaireInput) titulaireInput.required = paid;
+    }
+
+    TARIF_INPUT_IDS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', syncRibSectionVisibility);
+    });
+    syncRibSectionVisibility();
+
+    // Message de statut (succès / avertissement / erreur) pour le professeur
+    function setBankFeedback(type, message) {
+      const box = document.getElementById('connect-bank-feedback');
+      if (!box) return;
+      box.style.display = 'block';
+      if (type === 'ok') {
+        box.style.background = '#DCFCE7';
+        box.style.color = '#15803D';
+        box.style.border = '1px solid #86EFAC';
+      } else if (type === 'warn') {
+        box.style.background = '#FEF3C7';
+        box.style.color = '#92400E';
+        box.style.border = '1px solid #FCD34D';
+      } else {
+        box.style.background = '#FEE2E2';
+        box.style.color = '#B91C1C';
+        box.style.border = '1px solid #FCA5A5';
+      }
+      box.textContent = message;
+    }
+
+    // Chargement et montage du composant intégré Stripe Connect
+    let connectJsPromise = null;
+    function loadConnectJs() {
+      if (window.StripeConnect && typeof window.StripeConnect.init === 'function') {
+        return Promise.resolve(window.StripeConnect);
+      }
+      if (connectJsPromise) return connectJsPromise;
+      connectJsPromise = new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = 'https://connect-js.stripe.com/v1.0/connect.js';
+        s.async = true;
+        s.onload = () => (window.StripeConnect ? resolve(window.StripeConnect) : reject(new Error('StripeConnect indisponible')));
+        s.onerror = () => reject(new Error('Erreur chargement Stripe Connect JS'));
+        document.head.appendChild(s);
+      });
+      return connectJsPromise;
+    }
+
+    async function mountConnectOnboarding(result) {
+      const section = document.getElementById('connect-embedded-section');
+      const container = document.getElementById('stripe-connect-container');
+      const statusMsg = document.getElementById('connect-status-msg');
+      const fallbackLink = document.getElementById('connect-fallback-link');
+      const profileLink = document.getElementById('go-to-profile-link');
+
+      if (!section || !container) return;
+      section.style.display = 'block';
+      if (profileLink && result.id) {
+        profileLink.href = `template-professeur.html?id=${result.id}`;
+      }
+      if (fallbackLink && result.connect_onboarding_url) {
+        fallbackLink.href = result.connect_onboarding_url;
+        fallbackLink.style.display = 'inline-flex';
+      }
+
+      setBankFeedback('warn', 'Compte Stripe Connect initialisé. Finalisez vos coordonnées bancaires ci-dessous.');
+
+      const publishableKey = result.publishable_key || '';
+      if (!publishableKey || !result.stripe_account_id) {
+        setBankFeedback('warn', 'Annonce publiée, mais la session intégrée Stripe Connect est incomplète.');
+        if (statusMsg) {
+          statusMsg.textContent = 'Utilisez le lien de secours ci-dessous pour finaliser votre compte Stripe Connect.';
+        }
+        return;
+      }
+
+      let initialSecret = result.connect_session_client_secret || null;
+      const fetchClientSecret = async () => {
+        if (initialSecret) {
+          const s = initialSecret;
+          initialSecret = null;
+          return s;
+        }
+        const r = await fetch(`${CLOUDFLARE_API_BASE}/api/profs/${result.id}/connect-session`, {
+          method: 'POST'
+        });
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok || !data.client_secret) {
+          throw new Error(data.error || 'Session Stripe Connect indisponible.');
+        }
+        return data.client_secret;
+      };
+
+      try {
+        const StripeConnect = await loadConnectJs();
+        const instance = StripeConnect.init({
+          publishableKey,
+          fetchClientSecret,
+          appearance: { overlays: 'dialog' }
+        });
+        const onboarding = instance.create('account-onboarding');
+        onboarding.setOnExit(() => {
+          setBankFeedback('ok', 'Coordonnées enregistrées côté Stripe Connect (vérification finale en cours via webhook).');
+          if (statusMsg) {
+            statusMsg.textContent = 'Onboarding fermé. Vous pouvez consulter votre profil ou rouvrir Stripe Connect à tout moment.';
+          }
+        });
+        container.innerHTML = '';
+        container.appendChild(onboarding);
+        if (statusMsg) {
+          statusMsg.textContent = 'Complétez votre vérification Stripe Connect ci-dessous pour activer vos virements.';
+        }
+      } catch (err) {
+        setBankFeedback('error', "L'enregistrement Stripe Connect n'a pas pu s'ouvrir. Utilisez le lien de secours ci-dessous.");
+        if (statusMsg) {
+          statusMsg.textContent = `Composant intégré indisponible (${err.message}).`;
+        }
+      }
+    }
+
     document.getElementById('formAnnonce').addEventListener('submit', async (e) => {
         e.preventDefault();
 
-        // Sécurité : si l'utilisateur a sélectionné des créneaux horaires sans
-        // cliquer sur "Ajouter ces créneaux à la semaine type", on les récupère
-        // quand même ici pour éviter de perdre silencieusement ces disponibilités.
         const pendingPills = document.querySelectorAll('.time-slot-pill.selected');
         if (pendingPills.length > 0) {
           const pendingJour = document.getElementById('dispo-jour-select').value;
@@ -1717,6 +1959,13 @@
         formData.append('tarif_domicile_college', document.getElementById('tarif_domicile_college').value || 0);
         formData.append('tarif_domicile_lycee', document.getElementById('tarif_domicile_lycee').value || 0);
 
+        // Coordonnées bancaires conditionnelles (masquées côté Worker)
+        if (hasPaidTarifSelected()) {
+          formData.append('titulaire_compte', document.getElementById('titulaire_compte').value.trim());
+          formData.append('iban', document.getElementById('iban').value.trim());
+          formData.append('bic_swift', document.getElementById('bic_swift').value.trim());
+        }
+
         document.querySelectorAll('input[name="modes"]:checked').forEach(cb => formData.append('modes[]', cb.value));
         document.querySelectorAll('input[name="niveaux"]:checked').forEach(cb => formData.append('niveaux[]', cb.value));
 
@@ -1749,7 +1998,6 @@
         }));
         formData.append('experiences', JSON.stringify(experiences));
 
-        // Disponibilités envoyées dans la même requête que l'annonce
         formData.append('slots', JSON.stringify(registeredSlots));
 
         try {
@@ -1761,7 +2009,12 @@
           if (response.ok) {
               const result = await response.json();
               alert(t('alert_success'));
-              window.location.href = `template-professeur.html?id=${result.id}`;
+              if (result.stripe_account_id) {
+                await mountConnectOnboarding(result);
+                document.getElementById('connect-embedded-section').scrollIntoView({ behavior: 'smooth' });
+              } else {
+                window.location.href = `template-professeur.html?id=${result.id}`;
+              }
           } else {
               const errData = await response.json().catch(() => ({}));
               alert(errData.error || t('alert_create_err'));
