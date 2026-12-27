@@ -841,6 +841,7 @@
               <div class="form-group">
                 <label for="iban">IBAN *</label>
                 <input type="text" id="iban" maxlength="42" placeholder="FR76 •••• •••• •••• •••• •••• •••" autocomplete="off">
+                <div class="field-meta-row"><span class="field-error" id="err-iban"></span></div>
               </div>
               <div class="form-group">
                 <label for="bic_swift">BIC / SWIFT (optionnel)</label>
@@ -953,6 +954,10 @@
     const CLOUDFLARE_API_BASE = 'https://courslive-api.courslive-api.workers.dev';
     const IBAN_REGISTRY_CACHE_KEY = 'courslive_iban_lengths_v1';
     const IBAN_REGISTRY_TTL_MS = 7 * 86400 * 1000;
+
+    const FALLBACK_IBAN_LENGTHS = {
+      FR: 27, BE: 16, DE: 22, ES: 24, IT: 27, NL: 18, PT: 25, GB: 22, CH: 21
+    };
 
     let dynamicIbanLengths = null;
     let dynamicConnectCountries = new Set(['FR', 'BE', 'DE', 'ES', 'IT', 'NL', 'PT', 'GB', 'CH']);
@@ -1495,9 +1500,16 @@
       return toNum(m[1]) > 0 && toNum(m[2]) >= toNum(m[1]);
     }
 
+    function normalizeIban(raw) {
+      return String(raw || '').replace(/[\s-]/g, '').toUpperCase();
+    }
+
     function mod97Check(iban) {
       const rearranged = iban.slice(4) + iban.slice(0, 4);
       const numeric = rearranged.replace(/[A-Z]/g, ch => String(ch.charCodeAt(0) - 55));
+      if (typeof BigInt === 'function') {
+        return BigInt(numeric) % 97n === 1n;
+      }
       let remainder = 0;
       for (let i = 0; i < numeric.length; i += 7) {
         remainder = Number(String(remainder) + numeric.slice(i, i + 7)) % 97;
@@ -1505,22 +1517,46 @@
       return remainder === 1;
     }
 
+    function getExpectedIbanLength(country) {
+      if (dynamicIbanLengths && typeof dynamicIbanLengths[country] === 'number') {
+        return dynamicIbanLengths[country];
+      }
+      if (typeof FALLBACK_IBAN_LENGTHS[country] === 'number') {
+        return FALLBACK_IBAN_LENGTHS[country];
+      }
+      return null;
+    }
+
     function validateIbanDynamic(raw) {
-      const iban = String(raw || '').replace(/\s+/g, '').toUpperCase();
+      const iban = normalizeIban(raw);
       const match = iban.match(/^([A-Z]{2})(\d{2})([A-Z0-9]{10,30})$/);
       if (!match) return { valid: false, country: '', status: 'format_invalid', expectedLength: null };
       const country = match[1];
-      if (!mod97Check(iban)) return { valid: false, country, status: 'checksum_invalid', expectedLength: null };
-      const expectedLength = dynamicIbanLengths && typeof dynamicIbanLengths[country] === 'number'
-        ? dynamicIbanLengths[country]
-        : null;
+      const expectedLength = getExpectedIbanLength(country);
+      if (expectedLength !== null && iban.length !== expectedLength) {
+        return { valid: false, country, status: 'length_mismatch', expectedLength };
+      }
+      if (!mod97Check(iban)) return { valid: false, country, status: 'checksum_invalid', expectedLength };
       if (expectedLength !== null) {
-        if (iban.length !== expectedLength) {
-          return { valid: false, country, status: 'length_mismatch', expectedLength };
-        }
         return { valid: true, country, status: 'verified', expectedLength };
       }
       return { valid: true, country, status: 'unknown_country_length', expectedLength: null };
+    }
+
+    function getIbanErrorMessage(ibanCheck, country) {
+      if (ibanCheck.status === 'length_mismatch' && ibanCheck.expectedLength) {
+        return `Longueur IBAN invalide pour ${ibanCheck.country} (${ibanCheck.expectedLength} caractères attendus).`;
+      }
+      if (ibanCheck.status === 'checksum_invalid') {
+        return 'Clé de contrôle IBAN invalide (échec mod-97). Vérifiez les chiffres après FR ou recopiez votre RIB.';
+      }
+      if (ibanCheck.status === 'format_invalid') {
+        return 'Format IBAN invalide (attendu : 2 lettres + 2 chiffres + caractères alphanumériques).';
+      }
+      if (ibanCheck.country && country && ibanCheck.country !== country) {
+        return `L'IBAN (${ibanCheck.country}) ne correspond pas au pays sélectionné (${country}).`;
+      }
+      return 'IBAN invalide.';
     }
 
     async function loadDynamicIbanRegistry() {
@@ -1528,7 +1564,7 @@
       try {
         const cached = JSON.parse(localStorage.getItem(IBAN_REGISTRY_CACHE_KEY) || 'null');
         if (cached && Date.now() - cached.ts < IBAN_REGISTRY_TTL_MS && cached.lengths) {
-          dynamicIbanLengths = cached.lengths;
+          dynamicIbanLengths = { ...FALLBACK_IBAN_LENGTHS, ...cached.lengths };
           if (Array.isArray(cached.connectCountries) && cached.connectCountries.length) {
             dynamicConnectCountries = new Set(cached.connectCountries);
           }
@@ -1542,7 +1578,7 @@
         if (res.ok) {
           const data = await res.json();
           if (data && typeof data.lengths === 'object' && Object.keys(data.lengths).length > 0) {
-            dynamicIbanLengths = data.lengths;
+            dynamicIbanLengths = { ...FALLBACK_IBAN_LENGTHS, ...data.lengths };
             if (Array.isArray(data.connect_countries) && data.connect_countries.length) {
               dynamicConnectCountries = new Set(data.connect_countries);
             }
@@ -1556,7 +1592,8 @@
           }
         }
       } catch (_) {}
-      return null;
+      dynamicIbanLengths = { ...FALLBACK_IBAN_LENGTHS };
+      return dynamicIbanLengths;
     }
 
     const initialLang = detectInitialLanguage();
@@ -1675,23 +1712,29 @@
         if (!supported) {
           feedback.style.background = '#FEF3C7'; feedback.style.color = '#92400E'; feedback.style.border = '1px solid #FCD34D';
           feedback.textContent = `Versement en attente de validation administrative pour ${country}.`;
+          setFieldError('iban', '');
         } else if (ibanCheck.country && ibanCheck.country !== country) {
+          const msg = getIbanErrorMessage(ibanCheck, country);
           feedback.style.background = '#FEE2E2'; feedback.style.color = '#B91C1C'; feedback.style.border = '1px solid #FCA5A5';
-          feedback.textContent = `IBAN (${ibanCheck.country}) incompatible avec le pays sélectionné (${country}).`;
+          feedback.textContent = msg;
+          setFieldError('iban', msg);
         } else if (ibanRaw && !ibanCheck.valid) {
+          const msg = getIbanErrorMessage(ibanCheck, country);
           feedback.style.background = '#FEF3C7'; feedback.style.color = '#92400E'; feedback.style.border = '1px solid #FCD34D';
-          feedback.textContent = ibanCheck.status === 'length_mismatch' && ibanCheck.expectedLength
-            ? `Longueur IBAN attendue pour ${ibanCheck.country} : ${ibanCheck.expectedLength} caractères.`
-            : 'Format ou clé de contrôle IBAN à vérifier.';
+          feedback.textContent = msg;
+          setFieldError('iban', msg);
         } else if (ibanCheck.status === 'unknown_country_length') {
           feedback.style.background = '#FEF3C7'; feedback.style.color = '#92400E'; feedback.style.border = '1px solid #FCD34D';
           feedback.textContent = `Clé mod-97 valide (${ibanCheck.country}), longueur non figée au référentiel : vérification manuelle possible.`;
+          setFieldError('iban', '');
         } else if (ibanCheck.valid) {
           feedback.style.background = '#DCFCE7'; feedback.style.color = '#15803D'; feedback.style.border = '1px solid #86EFAC';
           feedback.textContent = `Coordonnées bancaires valides (${ibanCheck.country}).`;
+          setFieldError('iban', '');
         } else {
           feedback.style.background = '#FEF3C7'; feedback.style.color = '#92400E'; feedback.style.border = '1px solid #FCD34D';
           feedback.textContent = "Renseignez l'IBAN et les informations KYC.";
+          setFieldError('iban', '');
         }
       }
     }
@@ -1782,7 +1825,7 @@
         if (!firstInvalid) firstInvalid = document.getElementById(id);
       };
 
-      ['prenom', 'nom', 'email', 'phone', 'ville', 'etablissement', 'matieres', 'titre_accroche', 'methodologie', 'tarifs'].forEach(k => setFieldError(k, ''));
+      ['prenom', 'nom', 'email', 'phone', 'ville', 'etablissement', 'matieres', 'titre_accroche', 'methodologie', 'tarifs', 'iban'].forEach(k => setFieldError(k, ''));
 
       const prenom = document.getElementById('prenom').value.trim();
       const nom = document.getElementById('nom').value.trim();
@@ -1858,13 +1901,19 @@
         const dobVal = document.getElementById('kyc_dob').value;
         const maxDob = document.getElementById('kyc_dob').max;
         if (!ibanCheck.valid) {
-          alert(ibanCheck.status === 'length_mismatch' && ibanCheck.expectedLength
-            ? `Longueur IBAN invalide pour ${ibanCheck.country} (${ibanCheck.expectedLength} caractères attendus).`
-            : 'IBAN invalide (clé de contrôle ou format incorrect).');
+          const msg = getIbanErrorMessage(ibanCheck, country);
+          setFieldError('iban', msg);
+          syncRibSectionVisibility();
+          alert(msg);
+          document.getElementById('iban')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
           return;
         }
         if (ibanCheck.country && ibanCheck.country !== country) {
-          alert(`L'IBAN (${ibanCheck.country}) ne correspond pas au pays sélectionné (${country}).`);
+          const msg = `L'IBAN (${ibanCheck.country}) ne correspond pas au pays sélectionné (${country}).`;
+          setFieldError('iban', msg);
+          syncRibSectionVisibility();
+          alert(msg);
+          document.getElementById('iban')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
           return;
         }
         if (!dobVal || (maxDob && dobVal > maxDob)) { alert('Vous devez avoir au moins 18 ans.'); return; }
@@ -1910,7 +1959,7 @@
           ['titulaire_compte', 'kyc_dob', 'bic_swift', 'kyc_adresse', 'kyc_cp', 'kyc_ville'].forEach(id => {
             formData.append(id, document.getElementById(id).value.trim());
           });
-          formData.append('iban', document.getElementById('iban').value.replace(/\s+/g, '').toUpperCase());
+          formData.append('iban', normalizeIban(document.getElementById('iban').value));
           const kycIdFile = document.getElementById('kyc_id_file').files[0];
           if (kycIdFile) formData.append('kyc_id_file', kycIdFile);
         }
