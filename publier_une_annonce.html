@@ -712,6 +712,12 @@
           <div class="field-meta-row"><span class="field-error" id="err-niveaux"></span></div>
         </div>
         <div class="form-group">
+          <label class="checkbox-item">
+            <input type="checkbox" id="propose_essai" checked>
+            <span>Proposer une première séance d'essai gratuite (empreinte carte 0 €)</span>
+          </label>
+        </div>
+        <div class="form-group">
           <label for="methodologie" data-i18n="lbl_methodology">Méthodologie & Présentation *</label>
           <textarea id="methodologie" rows="4" required minlength="60" maxlength="2000" placeholder="Décrivez votre méthode d'enseignement, le déroulé d'un cours..." data-i18n-placeholder="ph_methodology"></textarea>
           <div class="field-meta-row"><span class="field-error" id="err-methodologie"></span><span class="char-counter" data-counter-for="methodologie">0/2000</span></div>
@@ -856,7 +862,7 @@
               </div>
             </div>
             <div class="form-group">
-              <label for="kyc_id_file">Pièce d'identité (passeport ou CNI — PDF/Image, max 8 Mo)</label>
+              <label for="kyc_id_file">Pièce d'identité (passeport ou CNI — PDF/Image, max 5 Mo)</label>
               <input type="file" id="kyc_id_file" accept=".pdf,image/jpeg,image/png,image/webp">
             </div>
           </div>
@@ -894,7 +900,7 @@
       <div id="stripe-connect-container" style="margin-top:14px;"></div>
       <div class="connect-actions">
         <button type="button" id="resend-onboarding-btn" class="btn-secondary-link" style="display:none;">
-          <i class="fa-solid fa-envelope"></i> Renvoyer le lien par e-mail
+          <i class="fa-solid fa-envelope"></i> Actualiser la session Connect
         </button>
         <a id="connect-fallback-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary-link" style="display:none;">
           <i class="fa-solid fa-arrow-up-right-from-square"></i> Terminer l'activation des versements
@@ -944,6 +950,13 @@
   </footer>
 
   <script>
+    const CLOUDFLARE_API_BASE = 'https://courslive-api.courslive-api.workers.dev';
+    const IBAN_REGISTRY_CACHE_KEY = 'courslive_iban_lengths_v1';
+    const IBAN_REGISTRY_TTL_MS = 7 * 86400 * 1000;
+
+    let dynamicIbanLengths = null;
+    let dynamicConnectCountries = new Set(['FR', 'BE', 'DE', 'ES', 'IT', 'NL', 'PT', 'GB', 'CH']);
+
     const CITY_TRANSLATIONS = {
       'toulouse': { fr: 'Toulouse', en: 'Toulouse', es: 'Toulouse', ary: 'تولوز' },
       'paris': { fr: 'Paris', en: 'Paris', es: 'París', ary: 'باريس' },
@@ -1009,7 +1022,7 @@
         sec5_title: 'Diplômes & Justificatifs', btn_add_diploma: 'Ajouter un diplôme',
         ph_dip_title: 'Intitulé du diplôme (ex: Master en Physique)', ph_dip_school: 'Université / Établissement',
         ph_dip_dates: 'Dates (ex: 09/2015 - 06/2016)', ph_dip_desc: 'Description de la formation (min 15 car.)...',
-        dip_upload_cta: 'Joindre un justificatif (PDF ou Image, max 8 Mo)', dip_file_selected: 'Fichier sélectionné :',
+        dip_upload_cta: 'Joindre un justificatif (PDF ou Image, max 5 Mo)', dip_file_selected: 'Fichier sélectionné :',
         sec6_title: 'Expériences Professionnelles', btn_add_exp: 'Ajouter une expérience', ph_exp_title: 'Intitulé du poste',
         ph_exp_org: 'Structure / Établissement', ph_exp_dates: 'Dates (ex: 09/2021 - 06/2024)',
         ph_exp_desc: 'Missions et compétences (min 15 car.)...', btn_submit: 'Publier mon annonce',
@@ -1045,7 +1058,7 @@
         sub_home_rates: 'In-person Rates', rate_primary: 'Primary (€)', rate_middle: 'Middle School (€)', rate_high: 'High School (€)',
         sec5_title: 'Degrees & Supporting Documents', btn_add_diploma: 'Add a degree',
         ph_dip_title: 'Degree title', ph_dip_school: 'University / Institution', ph_dip_dates: 'Dates (e.g. 09/2015 - 06/2016)',
-        ph_dip_desc: 'Program description...', dip_upload_cta: 'Attach proof (PDF or Image, max 8 MB)', dip_file_selected: 'Selected file:',
+        ph_dip_desc: 'Program description...', dip_upload_cta: 'Attach proof (PDF or Image, max 5 MB)', dip_file_selected: 'Selected file:',
         sec6_title: 'Work Experience', btn_add_exp: 'Add an experience', ph_exp_title: 'Job title',
         ph_exp_org: 'Organization / Institution', ph_exp_dates: 'Dates (e.g. 09/2021 - 06/2024)',
         ph_exp_desc: 'Responsibilities...', btn_submit: 'Publish my listing',
@@ -1254,8 +1267,8 @@
     function handleDiplomaFileChange(event, uniqueId) {
       const file = event.target.files[0];
       if (!file) return;
-      if (file.size > 8 * 1024 * 1024) {
-        alert('Le justificatif ne doit pas dépasser 8 Mo.');
+      if (file.size > 5 * 1024 * 1024) {
+        alert('Le justificatif ne doit pas dépasser 5 Mo.');
         event.target.value = '';
         return;
       }
@@ -1319,7 +1332,6 @@
       if (currentLang === 'ary' && moroccoDarijaBanner) moroccoDarijaBanner.classList.remove('active');
     }
 
-    // 1. API DATE
     let referenceToday = new Date();
     async function syncReferenceDateApi() {
       try {
@@ -1340,7 +1352,6 @@
       }
     }
 
-    // 2. INDICATIFS TÉLÉPHONIQUES (sans doublon MA MA)
     const PHONE_COUNTRIES = [
       { code: 'FR', name: 'France', dial: '+33' },
       { code: 'BE', name: 'Belgique', dial: '+32' },
@@ -1406,7 +1417,7 @@
       if (opt) sel.value = opt.value;
     }
 
-    function toE164Phone(raw, countryCode) {
+    function toE164Phone(raw) {
       const dial = document.getElementById('phone_dial')?.value || '+33';
       let s = String(raw || '').trim().replace(/[\s().-]/g, '');
       if (!s) return '';
@@ -1447,7 +1458,6 @@
       });
     }
 
-    const CLOUDFLARE_API_BASE = 'https://courslive-api.courslive-api.workers.dev';
     let emailDuplicateFlag = false;
 
     async function checkEmailDuplicateOnBlur() {
@@ -1485,9 +1495,7 @@
       return toNum(m[1]) > 0 && toNum(m[2]) >= toNum(m[1]);
     }
 
-    function isValidIbanMod97(raw) {
-      const iban = String(raw || '').replace(/\s+/g, '').toUpperCase();
-      if (!/^[A-Z]{2}\d{2}[A-Z0-9]{10,30}$/.test(iban)) return false;
+    function mod97Check(iban) {
       const rearranged = iban.slice(4) + iban.slice(0, 4);
       const numeric = rearranged.replace(/[A-Z]/g, ch => String(ch.charCodeAt(0) - 55));
       let remainder = 0;
@@ -1495,6 +1503,60 @@
         remainder = Number(String(remainder) + numeric.slice(i, i + 7)) % 97;
       }
       return remainder === 1;
+    }
+
+    function validateIbanDynamic(raw) {
+      const iban = String(raw || '').replace(/\s+/g, '').toUpperCase();
+      const match = iban.match(/^([A-Z]{2})(\d{2})([A-Z0-9]{10,30})$/);
+      if (!match) return { valid: false, country: '', status: 'format_invalid', expectedLength: null };
+      const country = match[1];
+      if (!mod97Check(iban)) return { valid: false, country, status: 'checksum_invalid', expectedLength: null };
+      const expectedLength = dynamicIbanLengths && typeof dynamicIbanLengths[country] === 'number'
+        ? dynamicIbanLengths[country]
+        : null;
+      if (expectedLength !== null) {
+        if (iban.length !== expectedLength) {
+          return { valid: false, country, status: 'length_mismatch', expectedLength };
+        }
+        return { valid: true, country, status: 'verified', expectedLength };
+      }
+      return { valid: true, country, status: 'unknown_country_length', expectedLength: null };
+    }
+
+    async function loadDynamicIbanRegistry() {
+      if (dynamicIbanLengths) return dynamicIbanLengths;
+      try {
+        const cached = JSON.parse(localStorage.getItem(IBAN_REGISTRY_CACHE_KEY) || 'null');
+        if (cached && Date.now() - cached.ts < IBAN_REGISTRY_TTL_MS && cached.lengths) {
+          dynamicIbanLengths = cached.lengths;
+          if (Array.isArray(cached.connectCountries) && cached.connectCountries.length) {
+            dynamicConnectCountries = new Set(cached.connectCountries);
+          }
+          syncRibSectionVisibility();
+          return dynamicIbanLengths;
+        }
+      } catch (_) {}
+
+      try {
+        const res = await fetch(`${CLOUDFLARE_API_BASE}/api/iban-lengths`, { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && typeof data.lengths === 'object' && Object.keys(data.lengths).length > 0) {
+            dynamicIbanLengths = data.lengths;
+            if (Array.isArray(data.connect_countries) && data.connect_countries.length) {
+              dynamicConnectCountries = new Set(data.connect_countries);
+            }
+            localStorage.setItem(IBAN_REGISTRY_CACHE_KEY, JSON.stringify({
+              ts: Date.now(),
+              lengths: dynamicIbanLengths,
+              connectCountries: [...dynamicConnectCountries],
+            }));
+            syncRibSectionVisibility();
+            return dynamicIbanLengths;
+          }
+        }
+      } catch (_) {}
+      return null;
     }
 
     const initialLang = detectInitialLanguage();
@@ -1505,6 +1567,7 @@
     bindCounters();
     applyLanguage(initialLang, false);
     syncReferenceDateApi();
+    loadDynamicIbanRegistry();
     initPhoneDialApi().then(syncDialWithResidenceCountry);
 
     const languageSelector = document.getElementById('languageSelector');
@@ -1578,23 +1641,17 @@
       });
     }
 
-    const STRIPE_CONNECT_COUNTRIES = new Set(['FR', 'BE', 'DE', 'ES', 'IT', 'NL', 'PT', 'GB', 'CH']);
     const TARIF_INPUT_IDS = ['tarif_primaire', 'tarif_college', 'tarif_lycee', 'tarif_domicile_primaire', 'tarif_domicile_college', 'tarif_domicile_lycee'];
 
     function hasPaidTarifSelected() {
       return TARIF_INPUT_IDS.some(id => Number(document.getElementById(id)?.value || 0) > 0);
     }
 
-    function extractIbanCountry(raw) {
-      const m = String(raw || '').replace(/\s+/g, '').toUpperCase().match(/^([A-Z]{2})\d{2}/);
-      return m ? m[1] : '';
-    }
-
     function syncRibSectionVisibility() {
       const section = document.getElementById('section-coordonnees-bancaires');
       const country = document.getElementById('pays_residence')?.value || 'FR';
       const ibanRaw = document.getElementById('iban')?.value || '';
-      const ibanCountry = extractIbanCountry(ibanRaw);
+      const ibanCheck = validateIbanDynamic(ibanRaw);
       const feedback = document.getElementById('iban-country-feedback');
       const stripeBlock = document.getElementById('stripe-kyc-block');
       const holdBlock = document.getElementById('unsupported-country-hold');
@@ -1604,7 +1661,7 @@
       section.style.display = paid ? 'block' : 'none';
       if (!paid) return;
 
-      const supported = STRIPE_CONNECT_COUNTRIES.has(country);
+      const supported = dynamicConnectCountries.has(country);
       if (stripeBlock) stripeBlock.style.display = supported ? 'block' : 'none';
       if (holdBlock) holdBlock.style.display = supported ? 'none' : 'block';
 
@@ -1618,18 +1675,23 @@
         if (!supported) {
           feedback.style.background = '#FEF3C7'; feedback.style.color = '#92400E'; feedback.style.border = '1px solid #FCD34D';
           feedback.textContent = `Versement en attente de validation administrative pour ${country}.`;
-        } else if (ibanCountry && ibanCountry !== country) {
+        } else if (ibanCheck.country && ibanCheck.country !== country) {
           feedback.style.background = '#FEE2E2'; feedback.style.color = '#B91C1C'; feedback.style.border = '1px solid #FCA5A5';
-          feedback.textContent = `IBAN (${ibanCountry}) incompatible avec le pays sélectionné (${country}).`;
-        } else if (ibanRaw && !isValidIbanMod97(ibanRaw)) {
+          feedback.textContent = `IBAN (${ibanCheck.country}) incompatible avec le pays sélectionné (${country}).`;
+        } else if (ibanRaw && !ibanCheck.valid) {
           feedback.style.background = '#FEF3C7'; feedback.style.color = '#92400E'; feedback.style.border = '1px solid #FCD34D';
-          feedback.textContent = `Format ou clé de contrôle IBAN à vérifier.`;
-        } else if (ibanCountry) {
+          feedback.textContent = ibanCheck.status === 'length_mismatch' && ibanCheck.expectedLength
+            ? `Longueur IBAN attendue pour ${ibanCheck.country} : ${ibanCheck.expectedLength} caractères.`
+            : 'Format ou clé de contrôle IBAN à vérifier.';
+        } else if (ibanCheck.status === 'unknown_country_length') {
+          feedback.style.background = '#FEF3C7'; feedback.style.color = '#92400E'; feedback.style.border = '1px solid #FCD34D';
+          feedback.textContent = `Clé mod-97 valide (${ibanCheck.country}), longueur non figée au référentiel : vérification manuelle possible.`;
+        } else if (ibanCheck.valid) {
           feedback.style.background = '#DCFCE7'; feedback.style.color = '#15803D'; feedback.style.border = '1px solid #86EFAC';
-          feedback.textContent = `Coordonnées bancaires valides (${ibanCountry}).`;
+          feedback.textContent = `Coordonnées bancaires valides (${ibanCheck.country}).`;
         } else {
           feedback.style.background = '#FEF3C7'; feedback.style.color = '#92400E'; feedback.style.border = '1px solid #FCD34D';
-          feedback.textContent = `Renseignez l'IBAN et les informations KYC.`;
+          feedback.textContent = "Renseignez l'IBAN et les informations KYC.";
         }
       }
     }
@@ -1678,9 +1740,9 @@
         return;
       }
 
-      setBankFeedback('warn', 'Finalisation requise — un e-mail avec le lien d’activation a été demandé.');
-      if (statusMsg) statusMsg.textContent = result.stripe_requirements_summary || `Vérifiez votre boîte mail (${emailUsed}) pour finaliser vos versements.`;
-      if (resendBtn) resendBtn.style.display = 'inline-flex';
+      setBankFeedback('warn', 'Finalisation requise pour activer les versements Stripe Connect.');
+      if (statusMsg) statusMsg.textContent = result.stripe_requirements_summary || `Finalisez votre activation Stripe Connect (${emailUsed}).`;
+      if (resendBtn && result.id) resendBtn.style.display = 'inline-flex';
       if (result.connect_onboarding_url && fallbackLink) {
         fallbackLink.href = result.connect_onboarding_url;
         fallbackLink.style.display = 'inline-flex';
@@ -1688,18 +1750,22 @@
     }
 
     document.getElementById('resend-onboarding-btn')?.addEventListener('click', async () => {
-      if (!lastCreatedProfile?.id && !lastCreatedProfile?.email) return;
+      if (!lastCreatedProfile?.id) return;
       const btn = document.getElementById('resend-onboarding-btn');
       btn.disabled = true;
       try {
-        const res = await fetch(`${CLOUDFLARE_API_BASE}/api/stripe/connect/resend-onboarding`, {
+        const res = await fetch(`${CLOUDFLARE_API_BASE}/api/profs/${lastCreatedProfile.id}/connect-session`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ annonce_id: lastCreatedProfile.id, email: lastCreatedProfile.email })
+          headers: { 'Content-Type': 'application/json' }
         });
-        alert(res.ok ? 'Lien renvoyé par e-mail.' : 'Impossible de renvoyer le lien pour le moment.');
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.client_secret) {
+          setBankFeedback('ok', 'Nouvelle session Stripe Connect générée.');
+        } else {
+          alert(data.error || 'Impossible de générer une session Connect pour le moment.');
+        }
       } catch (_) {
-        alert('Erreur réseau lors du renvoi.');
+        alert('Erreur réseau lors de la génération de session.');
       } finally {
         btn.disabled = false;
       }
@@ -1722,12 +1788,13 @@
       const nom = document.getElementById('nom').value.trim();
       const email = document.getElementById('email').value.trim().toLowerCase();
       const country = document.getElementById('pays_residence').value;
-      const phoneNormalized = toE164Phone(document.getElementById('phone').value, country);
+      const phoneNormalized = toE164Phone(document.getElementById('phone').value);
       const ville = document.getElementById('ville').value.trim();
       const etablissement = document.getElementById('etablissement').value.trim();
       const matieres = document.getElementById('matieres').value.trim();
       const titre = document.getElementById('titre_accroche').value.trim();
       const methodologie = document.getElementById('methodologie').value.trim();
+      const proposeEssai = document.getElementById('propose_essai')?.checked ? '1' : '0';
 
       if (prenom.length < 2) markInvalid('prenom', 'Prénom requis (min 2 caractères).');
       if (nom.length < 1) markInvalid('nom', 'Nom requis.');
@@ -1783,17 +1850,26 @@
       }
 
       const paid = hasPaidTarifSelected();
-      const supported = STRIPE_CONNECT_COUNTRIES.has(country);
+      const supported = dynamicConnectCountries.has(country);
       if (paid && supported) {
+        await loadDynamicIbanRegistry();
         const ibanRaw = document.getElementById('iban').value;
-        const ibanCountry = extractIbanCountry(ibanRaw);
+        const ibanCheck = validateIbanDynamic(ibanRaw);
         const dobVal = document.getElementById('kyc_dob').value;
         const maxDob = document.getElementById('kyc_dob').max;
-        if (!isValidIbanMod97(ibanRaw)) { alert('IBAN invalide (clé de contrôle ou format incorrect).'); return; }
-        if (ibanCountry && ibanCountry !== country) { alert(`L'IBAN (${ibanCountry}) ne correspond pas au pays sélectionné (${country}).`); return; }
+        if (!ibanCheck.valid) {
+          alert(ibanCheck.status === 'length_mismatch' && ibanCheck.expectedLength
+            ? `Longueur IBAN invalide pour ${ibanCheck.country} (${ibanCheck.expectedLength} caractères attendus).`
+            : 'IBAN invalide (clé de contrôle ou format incorrect).');
+          return;
+        }
+        if (ibanCheck.country && ibanCheck.country !== country) {
+          alert(`L'IBAN (${ibanCheck.country}) ne correspond pas au pays sélectionné (${country}).`);
+          return;
+        }
         if (!dobVal || (maxDob && dobVal > maxDob)) { alert('Vous devez avoir au moins 18 ans.'); return; }
         const kycIdFile = document.getElementById('kyc_id_file').files[0];
-        if (kycIdFile && kycIdFile.size > 8 * 1024 * 1024) { alert('La pièce d’identité ne doit pas dépasser 8 Mo.'); return; }
+        if (kycIdFile && kycIdFile.size > 5 * 1024 * 1024) { alert('La pièce d’identité ne doit pas dépasser 5 Mo.'); return; }
       }
 
       if (firstInvalid) { firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
@@ -1819,6 +1895,7 @@
       formData.append('matieres', matieres);
       formData.append('titre_accroche', titre);
       formData.append('methodologie', methodologie);
+      formData.append('propose_essai', proposeEssai);
       formData.append('tarif_primaire', document.getElementById('tarif_primaire').value);
       formData.append('tarif_college', document.getElementById('tarif_college').value);
       formData.append('tarif_lycee', document.getElementById('tarif_lycee').value);
