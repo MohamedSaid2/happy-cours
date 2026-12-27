@@ -198,12 +198,6 @@
       gap: 24px;
     }
 
-    .header-actions-mobile {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
     .nav-link {
       text-decoration: none;
       color: var(--happy-text-dark);
@@ -607,7 +601,8 @@
       transition: background 0.3s;
     }
 
-    .btn-submit:hover { background: var(--happy-purple-hover); }
+    .btn-submit:hover:not(:disabled) { background: var(--happy-purple-hover); }
+    .btn-submit:disabled { opacity: 0.65; cursor: not-allowed; }
 
     .happy-footer {
       background-color: var(--happy-dark-bg);
@@ -968,7 +963,7 @@
         <button type="button" class="btn-add" onclick="addExperience()"><i class="fa-solid fa-plus"></i> <span data-i18n="btn_add_exp">Ajouter une expérience</span></button>
       </div>
 
-      <button type="submit" class="btn-submit" data-i18n="btn_submit">Publier mon annonce</button>
+      <button type="submit" class="btn-submit" id="submitBtn" data-i18n="btn_submit">Publier mon annonce</button>
     </form>
 
     <!-- RÉSUMÉ POST-PUBLICATION (SANS DOUBLE SAISIE RIB) -->
@@ -1199,8 +1194,6 @@
         footer_rights: 'Tous droits réservés',
         alert_select_slot: 'Veuillez sélectionner au moins un créneau horaire.',
         confirm_no_slots: "Vous n'avez configuré aucun créneau de disponibilité. Les élèves ne pourront pas réserver de cours d'essai directement depuis votre profil. Voulez-vous quand même publier l'annonce sans disponibilités ?",
-        alert_dispo_fail: "Votre annonce a été créée, mais l'enregistrement de vos disponibilités a échoué. Vous pourrez les configurer à nouveau depuis votre profil.",
-        alert_dispo_conn_fail: "Votre annonce a été créée, mais vos disponibilités n'ont pas pu être enregistrées (problème de connexion). Vous pourrez les configurer à nouveau depuis votre profil.",
         alert_success: 'Annonce créée avec succès !',
         alert_create_err: "Erreur lors de la création de l'annonce.",
         alert_server_err: 'Erreur de connexion au serveur.'
@@ -1295,8 +1288,6 @@
         footer_rights: 'All rights reserved',
         alert_select_slot: 'Please select at least one time slot.',
         confirm_no_slots: 'You have not set any availability slots. Students will not be able to book a trial lesson directly from your profile. Do you still want to publish without availability?',
-        alert_dispo_fail: 'Your listing was created, but saving your availability failed. You can set it again from your profile.',
-        alert_dispo_conn_fail: 'Your listing was created, but your availability could not be saved (connection issue). You can set it again from your profile.',
         alert_success: 'Listing created successfully!',
         alert_create_err: 'Error creating the listing.',
         alert_server_err: 'Server connection error.'
@@ -1391,8 +1382,6 @@
         footer_rights: 'Todos los derechos reservados',
         alert_select_slot: 'Por favor, selecciona al menos una franja horaria.',
         confirm_no_slots: 'No has configurado ninguna franja de disponibilidad. Los alumnos no podrán reservar una clase de prueba directamente desde tu perfil. ¿Quieres publicar el anuncio igualmente?',
-        alert_dispo_fail: 'Tu anuncio fue creado, pero falló el guardado de tu disponibilidad. Podrás configurarla de nuevo desde tu perfil.',
-        alert_dispo_conn_fail: 'Tu anuncio fue creado, pero tu disponibilidad no pudo guardarse (problema de conexión). Podrás configurarla de nuevo desde tu perfil.',
         alert_success: '¡Anuncio creado con éxito!',
         alert_create_err: 'Error al crear el anuncio.',
         alert_server_err: 'Error de conexión con el servidor.'
@@ -1487,8 +1476,6 @@
         footer_rights: 'جميع الحقوق محفوظة',
         alert_select_slot: 'عفاك اختار على الأقل ساعة وحدة.',
         confirm_no_slots: 'ما حددتي حتى توقيت متاح. التلاميذ ما غاديش يقدرو يحجزو حصة تجريبية مباشرة من البروفيل ديالك. واش بغيتي تنشر الإعلان واخا هكاك؟',
-        alert_dispo_fail: 'تم نشر الإعلان ديالك، ولكن وقع مشكل فـ تسجيل الأوقات المتاحة. تقدر تعدلهم من بعد فـ البروفيل ديالك.',
-        alert_dispo_conn_fail: 'تم نشر الإعلان ديالك، ولكن الأوقات المتاحة ما تسجلاتش بسبب مشكل فـ الكونيكسيون. تقدر تعدلهم من البروفيل ديالك.',
         alert_success: 'تم نشر الإعلان بنجاح!',
         alert_create_err: 'وقع خطأ أثناء إنشاء الإعلان.',
         alert_server_err: 'وقع مشكل فـ الاتصال بالسيرفر.'
@@ -1824,6 +1811,26 @@
 
     const CLOUDFLARE_API_BASE = 'https://courslive-api.courslive-api.workers.dev';
     const STRIPE_CONNECT_COUNTRIES = new Set(['FR', 'BE', 'DE', 'ES', 'IT', 'NL', 'PT', 'GB', 'CH']);
+    const DIAL_CODES = {
+      FR: '+33', BE: '+32', DE: '+49', ES: '+34', IT: '+39',
+      NL: '+31', PT: '+351', GB: '+44', CH: '+41', MA: '+212', TN: '+216'
+    };
+
+    function toE164Phone(raw, countryCode) {
+      let s = String(raw || '').trim().replace(/[\s().-]/g, '');
+      if (!s) return '';
+      if (s.startsWith('00')) s = '+' + s.slice(2);
+      if (s.startsWith('+')) {
+        const digits = s.slice(1).replace(/\D/g, '');
+        return digits.length >= 8 && digits.length <= 15 ? '+' + digits : s;
+      }
+      const digits = s.replace(/\D/g, '');
+      const dial = DIAL_CODES[countryCode] || '+33';
+      if (digits.startsWith('0') && digits.length >= 9 && digits.length <= 11) {
+        return `${dial}${digits.slice(1)}`;
+      }
+      return digits ? `${dial}${digits}` : '';
+    }
 
     // RIB conditionnel (> 0 €) + KYC direct sans double saisie
     const TARIF_INPUT_IDS = [
@@ -1904,7 +1911,6 @@
     document.getElementById('iban')?.addEventListener('input', syncRibSectionVisibility);
     syncRibSectionVisibility();
 
-    // Message de statut (succès / avertissement / erreur) pour le professeur
     function setBankFeedback(type, message) {
       const box = document.getElementById('connect-bank-feedback');
       if (!box) return;
@@ -1925,7 +1931,6 @@
       box.textContent = message;
     }
 
-    // Résumé post-publication sans ressaisie RIB (lien Stripe uniquement si vérification complémentaire demandée)
     function renderPostPublishPayoutStatus(result) {
       const section = document.getElementById('connect-embedded-section');
       const container = document.getElementById('stripe-connect-container');
@@ -1972,6 +1977,9 @@
     document.getElementById('formAnnonce').addEventListener('submit', async (e) => {
         e.preventDefault();
 
+        const submitBtn = document.getElementById('submitBtn');
+        if (submitBtn && submitBtn.disabled) return;
+
         const pendingPills = document.querySelectorAll('.time-slot-pill.selected');
         if (pendingPills.length > 0) {
           const pendingJour = document.getElementById('dispo-jour-select').value;
@@ -2001,12 +2009,13 @@
           }
         }
 
+        const phoneNormalized = toE164Phone(document.getElementById('phone').value, country);
         const formData = new FormData();
 
         formData.append('prenom', document.getElementById('prenom').value);
         formData.append('nom', document.getElementById('nom').value);
         formData.append('email', document.getElementById('email').value);
-        formData.append('phone', document.getElementById('phone').value);
+        formData.append('phone', phoneNormalized);
         formData.append('pays_residence', country);
         formData.append('ville', document.getElementById('ville').value);
         formData.append('etablissement', document.getElementById('etablissement').value);
@@ -2028,9 +2037,11 @@
         if (paid) {
           formData.append('payout_mode', supported ? 'stripe_connect_direct' : 'pending_external_rail');
           if (supported) {
-            ['titulaire_compte', 'kyc_dob', 'iban', 'bic_swift', 'kyc_adresse', 'kyc_cp', 'kyc_ville'].forEach((id) => {
+            ['titulaire_compte', 'kyc_dob', 'bic_swift', 'kyc_adresse', 'kyc_cp', 'kyc_ville'].forEach((id) => {
               formData.append(id, document.getElementById(id).value.trim());
             });
+            const ibanClean = document.getElementById('iban').value.replace(/\s+/g, '').toUpperCase();
+            formData.append('iban', ibanClean);
             const kycIdFile = document.getElementById('kyc_id_file').files[0];
             if (kycIdFile) formData.append('kyc_id_file', kycIdFile);
           }
@@ -2070,6 +2081,11 @@
 
         formData.append('slots', JSON.stringify(registeredSlots));
 
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Publication en cours...';
+        }
+
         try {
           const response = await fetch(`${CLOUDFLARE_API_BASE}/api/annonces`, {
               method: 'POST',
@@ -2092,6 +2108,11 @@
         } catch (err) {
           console.error(err);
           alert(t('alert_server_err'));
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = t('btn_submit');
+          }
         }
     });
   </script>
