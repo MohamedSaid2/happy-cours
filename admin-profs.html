@@ -43,9 +43,10 @@
     .status-actif { background: var(--ok-bg); color: var(--ok-text); }
     .status-en_attente { background: var(--warn-bg); color: var(--warn-text); }
     .status-suspendu { background: var(--bad-bg); color: var(--bad-text); }
+    .payout-pill { padding: 3px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; background: #eef2ff; color: #3730a3; }
     .meta { color: var(--muted); font-size: 0.87rem; display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; }
     .doc-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-    .prof-actions { display: flex; flex-direction: column; gap: 7px; min-width: 150px; }
+    .prof-actions { display: flex; flex-direction: column; gap: 7px; min-width: 175px; }
     .alert { padding: 12px 14px; border-radius: 10px; margin-bottom: 14px; font-size: 0.9rem; }
     .alert-err { background: var(--bad-bg); color: var(--bad-text); }
     .alert-ok { background: var(--ok-bg); color: var(--ok-text); }
@@ -219,6 +220,8 @@
           const key = d.justificatif_key || d.fichier_cle;
           return `<button class="btn-secondary" type="button" data-doc-key="${esc(key)}">📄 ${esc(d.titre || `Justificatif ${i+1}`)}</button>`;
         }).join("");
+        const country = p.pays_residence || "FR";
+        const payoutState = p.payout_accelerated ? "Paiement accéléré" : (p.payout_mode || "standard");
 
         return `
           <article class="prof-card" data-id="${esc(p.id)}">
@@ -227,6 +230,7 @@
               <div class="prof-top">
                 <strong>${esc(p.prenom)} ${esc(p.nom)}</strong>
                 <span class="status status-${esc(p.statut || "en_attente")}">${esc(p.statut || "en_attente")}</span>
+                <span class="payout-pill">${esc(country)} • ${esc(payoutState)}</span>
                 <span style="color:var(--muted);font-size:0.82rem;">#${esc(p.id)}</span>
               </div>
               <div class="meta">
@@ -240,6 +244,8 @@
               <button class="btn-secondary" type="button" data-action="edit">Modifier</button>
               <button class="btn-ok" type="button" data-action="status" data-status="actif">Valider</button>
               <button class="btn-warn" type="button" data-action="status" data-status="suspendu">Suspendre</button>
+              <button class="btn-primary" type="button" data-action="accelerate-payout">Accélérer paiement</button>
+              <button class="btn-warn" type="button" data-action="delete-payout">Supprimer paiement</button>
               <button class="btn-danger" type="button" data-action="delete">Supprimer</button>
             </div>
           </article>`;
@@ -330,6 +336,18 @@
           });
           if (!res.ok) throw new Error(await readErr(res, `Échec statut (${res.status})`));
           showFeedback(`Profil #${id} -> ${btn.dataset.status}.`);
+          await loadProfs();
+        } else if (action === "accelerate-payout") {
+          if (!confirm(`Accélérer le paiement du profil #${id} ?`)) return;
+          const res = await apiFetch(`/api/admin/profs/${encodeURIComponent(id)}/payout/accelerate`, { method: "POST" });
+          if (!res.ok) throw new Error(await readErr(res, `Échec accélération paiement (${res.status})`));
+          showFeedback(`Paiement accéléré pour le profil #${id}.`);
+          await loadProfs();
+        } else if (action === "delete-payout") {
+          if (!confirm(`Supprimer la configuration de paiement du profil #${id} ?`)) return;
+          const res = await apiFetch(`/api/admin/profs/${encodeURIComponent(id)}/payout`, { method: "DELETE" });
+          if (!res.ok) throw new Error(await readErr(res, `Échec suppression paiement (${res.status})`));
+          showFeedback(`Paiement supprimé pour le profil #${id}.`);
           await loadProfs();
         } else if (action === "delete") {
           if (!confirm(`Supprimer définitivement le profil #${id} ?`)) return;
